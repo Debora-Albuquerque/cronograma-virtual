@@ -37,6 +37,14 @@
       --cat-descanso: #2DD4BF;
       --cat-descanso-bg: rgba(20, 184, 166, 0.14);
       --cat-descanso-border: rgba(20, 184, 166, 0.28);
+
+      --cat-faculdade: #818CF8;
+      --cat-faculdade-bg: rgba(99, 102, 241, 0.14);
+      --cat-faculdade-border: rgba(99, 102, 241, 0.28);
+
+      --cat-pessoal: #F472B6;
+      --cat-pessoal-bg: rgba(236, 72, 153, 0.14);
+      --cat-pessoal-border: rgba(236, 72, 153, 0.28);
     }
 
     /* Dark Mode (Default) */
@@ -133,6 +141,14 @@
       --cat-descanso: #0F766E;
       --cat-descanso-bg: rgba(15, 118, 110, 0.10);
       --cat-descanso-border: rgba(15, 118, 110, 0.22);
+
+      --cat-faculdade: #4338CA;
+      --cat-faculdade-bg: rgba(67, 56, 202, 0.10);
+      --cat-faculdade-border: rgba(67, 56, 202, 0.22);
+
+      --cat-pessoal: #BE185D;
+      --cat-pessoal-bg: rgba(190, 24, 93, 0.10);
+      --cat-pessoal-border: rgba(190, 24, 93, 0.22);
     }
 
     *, *::before, *::after {
@@ -586,7 +602,7 @@
 
     .task-form-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
     }
 
@@ -1074,6 +1090,175 @@
       border-color: var(--cat-descanso-border);
     }
 
+    .cat-faculdade {
+      color: var(--cat-faculdade);
+      background: var(--cat-faculdade-bg);
+      border-color: var(--cat-faculdade-border);
+    }
+
+    .cat-pessoal {
+      color: var(--cat-pessoal);
+      background: var(--cat-pessoal-bg);
+      border-color: var(--cat-pessoal-border);
+    }
+
+    .category-tag.is-custom-cat {
+      color: var(--custom-cat);
+      background: var(--custom-cat-bg);
+      border-color: var(--custom-cat-border);
+    }
+
+    /* Inline Custom Category Creator */
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .inline-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent-primary);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 650;
+      cursor: pointer;
+      padding: 0 2px;
+      border-radius: 6px;
+      transition: opacity 150ms ease;
+    }
+
+    .inline-link-btn:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    .category-creator {
+      grid-column: 1 / -1;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: panelSlideIn 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .category-creator[hidden] {
+      display: none;
+    }
+
+    .category-creator-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .category-creator-row .form-input {
+      flex: 1 1 200px;
+      height: 35px;
+    }
+
+    .color-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .color-swatch.is-selected {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 2px var(--surface-card);
+      transform: scale(1.12);
+    }
+
+    .custom-cat-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .custom-cat-chip-remove {
+      border: none;
+      background: transparent;
+      color: currentColor;
+      font-size: 0.9rem;
+      line-height: 1;
+      cursor: pointer;
+      margin-left: 2px;
+      opacity: 0.72;
+      padding: 0 2px;
+    }
+
+    .custom-cat-chip-remove:hover {
+      opacity: 1;
+    }
+
+    .time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      border: 1px solid var(--cat-cs50-border);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .return-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 650;
+      color: var(--cat-faculdade);
+      background: var(--cat-faculdade-bg);
+      border: 1px solid var(--cat-faculdade-border);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .empty-state-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .goals-month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 15px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
     .task-actions {
       display: inline-flex;
       align-items: center;
@@ -1514,25 +1699,30 @@
 
       <form class="task-form-panel" id="taskForm" hidden>
         <div class="task-form-header">
-          <span class="task-form-title" id="taskFormHeading">Adicionar tarefa personalizada</span>
+          <span class="task-form-title" id="taskFormHeading">Agendar tarefa / compromisso</span>
         </div>
 
         <div class="task-form-grid">
           <div class="form-field full-width">
-            <label class="form-label" for="taskTitleInput">Descrição da tarefa</label>
+            <label class="form-label" for="taskTitleInput">Descrição da tarefa ou compromisso</label>
             <input
               type="text"
               id="taskTitleInput"
               class="form-input"
-              placeholder="Ex.: Revisar exercícios do CS50 ou ajustar tela do SaaS"
+              placeholder="Ex.: Revisar exercícios do CS50, entrega da faculdade ou consulta"
               maxlength="160"
               required
             />
           </div>
 
           <div class="form-field">
-            <label class="form-label" for="taskDaySelect">Dia da semana</label>
-            <select id="taskDaySelect" class="form-select"></select>
+            <label class="form-label" for="taskDateInput">Data</label>
+            <input type="date" id="taskDateInput" class="form-input" required />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="taskTimeInput">Horário (opcional)</label>
+            <input type="time" id="taskTimeInput" class="form-input" />
           </div>
 
           <div class="form-field">
@@ -1546,20 +1736,37 @@
           </div>
 
           <div class="form-field">
-            <label class="form-label" for="taskCategorySelect">Categoria</label>
-            <select id="taskCategorySelect" class="form-select">
-              <option value="cs50">CS50 Harvard</option>
-              <option value="saas">SaaS Prato em Ordem</option>
-              <option value="cursos">Cursos Alura / DIO</option>
-              <option value="academia">Academia</option>
-              <option value="descanso">Leitura &amp; Descanso</option>
-            </select>
+            <div class="label-row">
+              <label class="form-label" for="taskCategorySelect">Categoria</label>
+              <button type="button" class="inline-link-btn" id="toggleNewCategoryBtn">+ Nova categoria</button>
+            </div>
+            <select id="taskCategorySelect" class="form-select"></select>
+          </div>
+
+          <div class="category-creator" id="categoryCreatorPanel" hidden>
+            <div class="label-row">
+              <span class="form-label">Criar nova categoria personalizada</span>
+              <button type="button" class="inline-link-btn" id="closeCategoryCreatorBtn">Fechar</button>
+            </div>
+            <div class="category-creator-row">
+              <input
+                type="text"
+                id="newCategoryNameInput"
+                class="form-input"
+                placeholder="Ex.: Inglês, Saúde, Finanças, Projetos..."
+                maxlength="40"
+                aria-label="Nome da nova categoria"
+              />
+              <div class="color-swatches" id="categoryColorSwatches" role="radiogroup" aria-label="Cor da nova categoria"></div>
+              <button type="button" class="primary-btn" id="createCategoryBtn" style="height: 35px; padding: 0 12px;">Criar categoria</button>
+            </div>
+            <div class="custom-cat-chips" id="customCategoriesList" hidden></div>
           </div>
         </div>
 
         <div class="task-form-actions">
           <button type="button" class="icon-btn" id="cancelTaskFormBtn">Cancelar</button>
-          <button type="submit" class="primary-btn" id="submitTaskFormBtn">Adicionar tarefa</button>
+          <button type="submit" class="primary-btn" id="submitTaskFormBtn">Adicionar à agenda</button>
         </div>
       </form>
 
@@ -1599,13 +1806,13 @@
   <!-- Modal de Confirmação: Resetar Semana -->
   <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" hidden>
     <div class="modal-sheet">
-      <h2 class="modal-title" id="resetModalTitle">Resetar Semana?</h2>
+      <h2 class="modal-title" id="resetModalTitle">Resetar esta semana?</h2>
       <p class="modal-desc">
-        Todas as tarefas marcadas como concluídas no cronograma semanal serão desmarcadas para iniciar uma nova semana.
+        Todas as tarefas concluídas da <strong>semana atualmente exibida</strong> serão desmarcadas. As demais semanas e metas mensais permanecem intactas.
       </p>
       <label class="modal-option">
         <input type="checkbox" id="resetRemoveCustomCheck" />
-        <span>Também remover tarefas personalizadas e restaurar o padrão</span>
+        <span>Restaurar apenas os itens padrão desta semana (remover extras)</span>
       </label>
       <div class="modal-actions">
         <button type="button" class="icon-btn" id="cancelResetBtn">Cancelar</button>
@@ -1639,8 +1846,29 @@
         cs50: { label: 'CS50 Harvard', className: 'cat-cs50' },
         saas: { label: 'SaaS Prato em Ordem', className: 'cat-saas' },
         cursos: { label: 'Cursos Alura / DIO', className: 'cat-cursos' },
+        faculdade: { label: 'Faculdade / ADS', className: 'cat-faculdade' },
         academia: { label: 'Academia', className: 'cat-academia' },
+        pessoal: { label: 'Compromissos & Pessoal', className: 'cat-pessoal' },
         descanso: { label: 'Leitura & Descanso', className: 'cat-descanso' }
+      };
+
+      const CATEGORY_COLOR_PALETTE = [
+        { name: 'Azul', hex: '#3B82F6', lightHex: '#1D4ED8', rgb: '59, 130, 246' },
+        { name: 'Esmeralda', hex: '#10B981', lightHex: '#047857', rgb: '16, 185, 129' },
+        { name: 'Roxo', hex: '#A855F7', lightHex: '#7E22CE', rgb: '168, 85, 247' },
+        { name: 'Índigo', hex: '#6366F1', lightHex: '#4338CA', rgb: '99, 102, 241' },
+        { name: 'Laranja', hex: '#F97316', lightHex: '#C2410C', rgb: '249, 115, 22' },
+        { name: 'Rosa', hex: '#EC4899', lightHex: '#BE185D', rgb: '236, 72, 153' },
+        { name: 'Âmbar', hex: '#EAB308', lightHex: '#A16207', rgb: '234, 179, 8' },
+        { name: 'Coral', hex: '#EF4444', lightHex: '#B91C1C', rgb: '239, 68, 68' },
+        { name: 'Ciano', hex: '#06B6D4', lightHex: '#0E7490', rgb: '6, 182, 212' }
+      ];
+
+      const PERIOD_ORDER = {
+        'Manhã': 1,
+        'Tarde': 2,
+        'Noite': 3,
+        'Dia Todo': 4
       };
 
       const DEFAULT_TASKS = [
@@ -1729,9 +1957,17 @@
         taskForm: document.getElementById('taskForm'),
         taskFormHeading: document.getElementById('taskFormHeading'),
         taskTitleInput: document.getElementById('taskTitleInput'),
-        taskDaySelect: document.getElementById('taskDaySelect'),
+        taskDateInput: document.getElementById('taskDateInput'),
+        taskTimeInput: document.getElementById('taskTimeInput'),
         taskPeriodSelect: document.getElementById('taskPeriodSelect'),
         taskCategorySelect: document.getElementById('taskCategorySelect'),
+        toggleNewCategoryBtn: document.getElementById('toggleNewCategoryBtn'),
+        closeCategoryCreatorBtn: document.getElementById('closeCategoryCreatorBtn'),
+        categoryCreatorPanel: document.getElementById('categoryCreatorPanel'),
+        newCategoryNameInput: document.getElementById('newCategoryNameInput'),
+        categoryColorSwatches: document.getElementById('categoryColorSwatches'),
+        createCategoryBtn: document.getElementById('createCategoryBtn'),
+        customCategoriesList: document.getElementById('customCategoriesList'),
         cancelTaskFormBtn: document.getElementById('cancelTaskFormBtn'),
         submitTaskFormBtn: document.getElementById('submitTaskFormBtn'),
         dayTabs: document.getElementById('dayTabs'),
@@ -1745,6 +1981,9 @@
       };
 
       let editingTaskId = null;
+      let editingTaskWeekIso = null;
+      let selectedNewCategoryColor = CATEGORY_COLOR_PALETTE[0].hex;
+      let lastValidTaskCategory = 'saas';
       let toastTimer = null;
       let lastKnownTodayIso = '';
 
@@ -1874,20 +2113,61 @@
         return parseIsoDate(state.selectedDateIso) || getTodayDate();
       }
 
-      function cloneDefaultTasks() {
-        return DEFAULT_TASKS.map((t) => ({ ...t }));
+      function getMonthKey(date) {
+        return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}`;
       }
 
-      function cloneDefaultGoals() {
-        return DEFAULT_GOALS.map((g) => ({ ...g }));
+      function getWeekStartIso(date) {
+        return formatIsoDate(getMondayOfWeek(date));
+      }
+
+      function isReturnFromVacationDate(date) {
+        return date.getMonth() === 1 && date.getDate() === 4;
+      }
+
+      function buildDefaultTasksForWeek(weekStartIso, forceAllDays = false) {
+        const start = parseIsoDate(weekStartIso) || getMondayOfWeek(getTodayDate());
+        const weekDays = getWeekDays(start);
+        const generated = [];
+
+        weekDays.forEach((dayMeta) => {
+          if (!forceAllDays && !dayMeta.isVacation) return;
+          const dayDefaults = DEFAULT_TASKS.filter((t) => t.day === dayMeta.key);
+          dayDefaults.forEach((t) => {
+            generated.push({
+              ...t,
+              id: `${weekStartIso}-${t.id}`,
+              dateIso: dayMeta.iso,
+              time: ''
+            });
+          });
+        });
+
+        return generated;
+      }
+
+      function cloneDefaultGoalsForMonth(monthKey) {
+        if (monthKey.endsWith('-12')) {
+          return DEFAULT_GOALS.map((g) => ({ ...g }));
+        }
+        return [];
       }
 
       function loadState() {
-        const todayIso = getTodayIso();
-        const todayKey = getTodayKey();
+        const todayDate = getTodayDate();
+        const todayIso = formatIsoDate(todayDate);
+        const todayKey = getDayKeyFromDate(todayDate);
+        const currentWeekIso = getWeekStartIso(todayDate);
+        const currentMonthKey = getMonthKey(todayDate);
+
         const fallback = {
-          tasks: cloneDefaultTasks(),
-          goals: cloneDefaultGoals(),
+          weeks: {
+            [currentWeekIso]: buildDefaultTasksForWeek(currentWeekIso)
+          },
+          goalsByMonth: {
+            [currentMonthKey]: cloneDefaultGoalsForMonth(currentMonthKey)
+          },
+          customCategories: [],
           activeView: 'day',
           selectedDay: todayKey,
           selectedDateIso: todayIso
@@ -1900,21 +2180,42 @@
 
           const validDays = new Set(DAYS.map((d) => d.key));
           const validViews = new Set(['day', 'week', 'goals']);
-          const tasks = Array.isArray(parsed.tasks) && parsed.tasks.length > 0
-            ? parsed.tasks
-            : cloneDefaultTasks();
-          const goals = Array.isArray(parsed.goals) && parsed.goals.length > 0
-            ? parsed.goals
-            : cloneDefaultGoals();
+
+          const weeks = parsed.weeks && typeof parsed.weeks === 'object' ? { ...parsed.weeks } : {};
+          // Migração automática do formato v1 (state.tasks -> state.weeks[currentWeekIso])
+          if (Object.keys(weeks).length === 0 && Array.isArray(parsed.tasks) && parsed.tasks.length > 0) {
+            const currentWeekDays = getWeekDays(todayDate);
+            const dayToIso = Object.fromEntries(currentWeekDays.map((d) => [d.key, d.iso]));
+            weeks[currentWeekIso] = parsed.tasks.map((t) => ({
+              ...t,
+              dateIso: t.dateIso || dayToIso[t.day] || todayIso,
+              time: t.time || ''
+            }));
+          }
+
+          const goalsByMonth = parsed.goalsByMonth && typeof parsed.goalsByMonth === 'object'
+            ? { ...parsed.goalsByMonth }
+            : {};
+          // Migração automática do formato v1 (state.goals -> state.goalsByMonth[YYYY-12])
+          if (Object.keys(goalsByMonth).length === 0 && Array.isArray(parsed.goals) && parsed.goals.length > 0) {
+            const decKey = `${todayDate.getFullYear()}-12`;
+            goalsByMonth[decKey] = parsed.goals;
+          }
+
           const parsedDate = parseIsoDate(parsed.selectedDateIso);
           const selectedDateIso = parsedDate ? formatIsoDate(parsedDate) : todayIso;
           const selectedDay = parsedDate
             ? getDayKeyFromDate(parsedDate)
             : (validDays.has(parsed.selectedDay) ? parsed.selectedDay : todayKey);
 
+          const customCategories = Array.isArray(parsed.customCategories)
+            ? parsed.customCategories.filter((c) => c && c.id && c.label)
+            : [];
+
           return {
-            tasks,
-            goals,
+            weeks,
+            goalsByMonth,
+            customCategories,
             activeView: validViews.has(parsed.activeView) ? parsed.activeView : 'day',
             selectedDay,
             selectedDateIso
@@ -1922,6 +2223,31 @@
         } catch {
           return fallback;
         }
+      }
+
+      function getWeekTasks(weekStartIso) {
+        if (!Array.isArray(state.weeks[weekStartIso])) {
+          state.weeks[weekStartIso] = buildDefaultTasksForWeek(weekStartIso);
+        }
+        return state.weeks[weekStartIso];
+      }
+
+      function getMonthGoals(monthKey) {
+        if (!Array.isArray(state.goalsByMonth[monthKey])) {
+          state.goalsByMonth[monthKey] = cloneDefaultGoalsForMonth(monthKey);
+        }
+        return state.goalsByMonth[monthKey];
+      }
+
+      function sortTasks(tasks) {
+        return [...tasks].sort((a, b) => {
+          const pA = PERIOD_ORDER[a.period] || 9;
+          const pB = PERIOD_ORDER[b.period] || 9;
+          if (a.time && b.time) return a.time.localeCompare(b.time);
+          if (a.time && !b.time) return -1;
+          if (!a.time && b.time) return 1;
+          return pA - pB;
+        });
       }
 
       function saveState() {
@@ -2026,23 +2352,15 @@
         lastKnownTodayIso = currentTodayIso;
       }
 
-      function populateDaySelect(weekDays = getWeekDays(getSelectedDate())) {
-        const currentValue = dom.taskDaySelect.value;
-        dom.taskDaySelect.innerHTML = weekDays
-          .map((d) => `<option value="${d.key}">${d.label} (${d.dayMonth})</option>`)
-          .join('');
-        if (currentValue && weekDays.some((d) => d.key === currentValue)) {
-          dom.taskDaySelect.value = currentValue;
-        }
+      function getTasksByDay(weekStartIso, dayKey) {
+        const weekTasks = getWeekTasks(weekStartIso);
+        return sortTasks(weekTasks.filter((t) => t.day === dayKey));
       }
 
-      function getTasksByDay(dayKey) {
-        return state.tasks.filter((t) => t.day === dayKey);
-      }
-
-      function renderProgress() {
-        const totalWeek = state.tasks.length;
-        const doneWeek = state.tasks.filter((t) => t.done).length;
+      function renderProgress(selectedWeekStartIso) {
+        const weekTasks = getWeekTasks(selectedWeekStartIso);
+        const totalWeek = weekTasks.length;
+        const doneWeek = weekTasks.filter((t) => t.done).length;
         const pctWeek = totalWeek > 0 ? Math.round((doneWeek / totalWeek) * 100) : 0;
 
         dom.weekProgressText.textContent = `${doneWeek} de ${totalWeek} concluídas • ${pctWeek}%`;
@@ -2050,9 +2368,10 @@
         dom.weekProgressBar.setAttribute('aria-valuenow', String(pctWeek));
 
         const todayDate = getTodayDate();
+        const todayWeekIso = getWeekStartIso(todayDate);
         const todayKey = getDayKeyFromDate(todayDate);
         const todayMeta = DAYS.find((d) => d.key === todayKey) || DAYS[0];
-        const todayTasks = getTasksByDay(todayKey);
+        const todayTasks = getTasksByDay(todayWeekIso, todayKey);
         const totalToday = todayTasks.length;
         const doneToday = todayTasks.filter((t) => t.done).length;
         const pctToday = totalToday > 0 ? Math.round((doneToday / totalToday) * 100) : 0;
@@ -2063,22 +2382,183 @@
         dom.todayProgressBar.setAttribute('aria-valuenow', String(pctToday));
       }
 
-      function renderTaskCard(task) {
-        const cat = CATEGORIES[task.category] || CATEGORIES.descanso;
-        const checkedAttr = task.done ? 'checked' : '';
-        const doneClass = task.done ? 'is-done' : '';
-        const customBadge = task.isDefault ? '' : '<span class="custom-pill">Extra</span>';
-        const deleteBtn = task.isDefault
-          ? ''
-          : `
+      function getAllCategories() {
+        const list = Object.entries(CATEGORIES).map(([id, meta]) => ({
+          id,
+          label: meta.label,
+          className: meta.className,
+          isCustom: false
+        }));
+        const custom = Array.isArray(state.customCategories) ? state.customCategories : [];
+        custom.forEach((c) => {
+          list.push({
+            id: c.id,
+            label: c.label,
+            color: c.color || CATEGORY_COLOR_PALETTE[0].hex,
+            isCustom: true
+          });
+        });
+        return list;
+      }
+
+      function getCategoryById(categoryId) {
+        if (CATEGORIES[categoryId]) {
+          return { id: categoryId, ...CATEGORIES[categoryId], isCustom: false };
+        }
+        const custom = (state.customCategories || []).find((c) => c.id === categoryId);
+        if (custom) {
+          return {
+            id: custom.id,
+            label: custom.label,
+            color: custom.color || CATEGORY_COLOR_PALETTE[0].hex,
+            isCustom: true
+          };
+        }
+        return { id: 'descanso', ...CATEGORIES.descanso, isCustom: false };
+      }
+
+      function getPaletteColor(hex) {
+        return CATEGORY_COLOR_PALETTE.find((p) => p.hex === hex) || CATEGORY_COLOR_PALETTE[0];
+      }
+
+      function renderCategoryBadge(categoryId, extraContent = '') {
+        const cat = getCategoryById(categoryId);
+        if (!cat.isCustom) {
+          return `
+            <span class="category-tag ${cat.className}">
+              <span class="category-dot" aria-hidden="true"></span>
+              ${escapeHtml(cat.label)}${extraContent}
+            </span>
+          `;
+        }
+        const palette = getPaletteColor(cat.color);
+        const isLight = dom.root.getAttribute('data-theme') === 'light';
+        const fg = isLight ? palette.lightHex : palette.hex;
+        const bgAlpha = isLight ? '0.11' : '0.15';
+        const borderAlpha = isLight ? '0.24' : '0.32';
+        return `
+          <span class="category-tag is-custom-cat" style="--custom-cat: ${fg}; --custom-cat-bg: rgba(${palette.rgb}, ${bgAlpha}); --custom-cat-border: rgba(${palette.rgb}, ${borderAlpha});">
+            <span class="category-dot" aria-hidden="true"></span>
+            ${escapeHtml(cat.label)}${extraContent}
+          </span>
+        `;
+      }
+
+      function renderCategoryOptionsHtml(includeAddNew = false) {
+        const all = getAllCategories();
+        const options = all
+          .map((cat) => `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</option>`)
+          .join('');
+        return includeAddNew
+          ? `${options}<option value="__new__">+ Criar nova categoria...</option>`
+          : options;
+      }
+
+      function populateCategorySelect(selectedValue = null) {
+        const targetVal = selectedValue || dom.taskCategorySelect.value || lastValidTaskCategory || 'saas';
+        dom.taskCategorySelect.innerHTML = renderCategoryOptionsHtml(true);
+        const exists = getAllCategories().some((c) => c.id === targetVal);
+        const finalVal = exists ? targetVal : 'saas';
+        dom.taskCategorySelect.value = finalVal;
+        lastValidTaskCategory = finalVal;
+      }
+
+      function renderCategoryCreatorControls() {
+        dom.categoryColorSwatches.innerHTML = CATEGORY_COLOR_PALETTE.map((c) => {
+          const selected = c.hex === selectedNewCategoryColor;
+          return `
             <button
               type="button"
-              class="card-action-btn is-delete"
-              data-delete-task="${escapeHtml(task.id)}"
-              aria-label="Excluir tarefa personalizada"
-              title="Excluir tarefa"
-            >${ICONS.trash}</button>
+              class="color-swatch ${selected ? 'is-selected' : ''}"
+              style="background: ${c.hex};"
+              data-pick-cat-color="${c.hex}"
+              role="radio"
+              aria-checked="${selected}"
+              aria-label="Cor ${c.name}"
+              title="${c.name}"
+            ></button>
           `;
+        }).join('');
+
+        const custom = state.customCategories || [];
+        if (custom.length === 0) {
+          dom.customCategoriesList.hidden = true;
+          dom.customCategoriesList.innerHTML = '';
+        } else {
+          dom.customCategoriesList.hidden = false;
+          dom.customCategoriesList.innerHTML = custom
+            .map((c) =>
+              renderCategoryBadge(
+                c.id,
+                `<button type="button" class="custom-cat-chip-remove" data-remove-custom-cat="${escapeHtml(c.id)}" aria-label="Remover categoria ${escapeHtml(c.label)}" title="Remover categoria">×</button>`
+              )
+            )
+            .join('');
+        }
+      }
+
+      function openCategoryCreator() {
+        renderCategoryCreatorControls();
+        dom.categoryCreatorPanel.hidden = false;
+        dom.newCategoryNameInput.focus();
+      }
+
+      function closeCategoryCreator() {
+        dom.categoryCreatorPanel.hidden = true;
+        dom.newCategoryNameInput.value = '';
+      }
+
+      function createCustomCategory() {
+        const label = dom.newCategoryNameInput.value.trim();
+        if (!label) {
+          dom.newCategoryNameInput.focus();
+          return;
+        }
+        const duplicate = getAllCategories().find(
+          (c) => c.label.toLowerCase() === label.toLowerCase()
+        );
+        if (duplicate) {
+          populateCategorySelect(duplicate.id);
+          closeCategoryCreator();
+          showToast(`Categoria "${duplicate.label}" selecionada`);
+          return;
+        }
+        const newCat = {
+          id: `custom-cat-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          label,
+          color: selectedNewCategoryColor
+        };
+        if (!Array.isArray(state.customCategories)) state.customCategories = [];
+        state.customCategories.push(newCat);
+        saveState();
+        populateCategorySelect(newCat.id);
+        renderCategoryCreatorControls();
+        dom.newCategoryNameInput.value = '';
+        dom.categoryCreatorPanel.hidden = true;
+        render();
+        showToast(`Categoria "${label}" criada`);
+      }
+
+      function removeCustomCategory(catId) {
+        if (!Array.isArray(state.customCategories)) return;
+        const idx = state.customCategories.findIndex((c) => c.id === catId);
+        if (idx === -1) return;
+        const removedLabel = state.customCategories[idx].label;
+        state.customCategories.splice(idx, 1);
+        saveState();
+        populateCategorySelect(dom.taskCategorySelect.value === catId ? 'pessoal' : dom.taskCategorySelect.value);
+        renderCategoryCreatorControls();
+        render();
+        showToast(`Categoria "${removedLabel}" removida`);
+      }
+
+      function renderTaskCard(task, weekStartIso) {
+        const checkedAttr = task.done ? 'checked' : '';
+        const doneClass = task.done ? 'is-done' : '';
+        const timePill = task.time
+          ? `<span class="time-pill">${escapeHtml(task.time)}</span>`
+          : '';
+        const customBadge = task.isDefault ? '' : '<span class="custom-pill">Agendada</span>';
 
         return `
           <li>
@@ -2089,6 +2569,7 @@
                     type="checkbox"
                     class="task-checkbox-input"
                     data-toggle-task="${escapeHtml(task.id)}"
+                    data-week-iso="${escapeHtml(weekStartIso)}"
                     ${checkedAttr}
                   />
                   <span class="task-checkbox-visual" aria-hidden="true">${ICONS.check}</span>
@@ -2096,11 +2577,9 @@
                 <span class="task-content">
                   <span class="task-title">${escapeHtml(task.title)}</span>
                   <span class="task-meta">
+                    ${timePill}
                     <span class="period-pill">${escapeHtml(task.period)}</span>
-                    <span class="category-tag ${cat.className}">
-                      <span class="category-dot" aria-hidden="true"></span>
-                      ${escapeHtml(cat.label)}
-                    </span>
+                    ${renderCategoryBadge(task.category)}
                     ${customBadge}
                   </span>
                 </span>
@@ -2111,10 +2590,18 @@
                   type="button"
                   class="card-action-btn"
                   data-edit-task="${escapeHtml(task.id)}"
+                  data-week-iso="${escapeHtml(weekStartIso)}"
                   aria-label="Editar tarefa"
                   title="Editar tarefa"
                 >${ICONS.edit}</button>
-                ${deleteBtn}
+                <button
+                  type="button"
+                  class="card-action-btn is-delete"
+                  data-delete-task="${escapeHtml(task.id)}"
+                  data-week-iso="${escapeHtml(weekStartIso)}"
+                  aria-label="Excluir tarefa"
+                  title="Excluir tarefa"
+                >${ICONS.trash}</button>
               </div>
             </div>
           </li>
@@ -2138,14 +2625,14 @@
         dom.datePickerInput.value = formatIsoDate(selectedDate);
       }
 
-      function renderDayTabs(weekDays) {
+      function renderDayTabs(weekDays, weekStartIso) {
         const showTabs = state.activeView === 'day';
         dom.dayTabs.hidden = !showTabs;
 
         if (!showTabs) return;
 
         dom.dayTabs.innerHTML = weekDays.map((day) => {
-          const dayTasks = getTasksByDay(day.key);
+          const dayTasks = getTasksByDay(weekStartIso, day.key);
           const doneCount = dayTasks.filter((t) => t.done).length;
           const isActive = day.iso === state.selectedDateIso;
 
@@ -2167,14 +2654,23 @@
         }).join('');
       }
 
-      function renderDayView(weekDays) {
+      function renderDayView(weekDays, weekStartIso) {
         const dayMeta = weekDays.find((d) => d.iso === state.selectedDateIso) || weekDays[0];
-        const dayTasks = getTasksByDay(dayMeta.key);
+        const dayTasks = getTasksByDay(weekStartIso, dayMeta.key);
         const doneCount = dayTasks.filter((t) => t.done).length;
+        const isReturnDay = isReturnFromVacationDate(dayMeta.date);
 
         const listMarkup = dayTasks.length > 0
-          ? `<ul class="task-list">${dayTasks.map(renderTaskCard).join('')}</ul>`
-          : `<div class="empty-state">Nenhuma tarefa cadastrada para ${dayMeta.label}, ${dayMeta.fullDateLabel}. Clique em <strong>Nova tarefa</strong> para adicionar.</div>`;
+          ? `<ul class="task-list">${dayTasks.map((t) => renderTaskCard(t, weekStartIso)).join('')}</ul>`
+          : `
+            <div class="empty-state">
+              <p>Nenhum compromisso agendado para <strong>${dayMeta.label}, ${dayMeta.fullDateLabel}</strong>.</p>
+              <div class="empty-state-actions">
+                <button type="button" class="primary-btn" data-quick-add-day="true">Agendar neste dia</button>
+                <button type="button" class="icon-btn" data-load-template-week="${escapeHtml(weekStartIso)}">Carregar rotina base na semana</button>
+              </div>
+            </div>
+          `;
 
         dom.scheduleContainer.innerHTML = `
           <div style="display: flex; flex-direction: column; gap: 14px;">
@@ -2182,6 +2678,7 @@
               <div class="day-title-group">
                 <h2 class="day-heading">${dayMeta.label}, ${dayMeta.fullDateLabel}</h2>
                 ${dayMeta.isToday ? '<span class="today-pill">Hoje</span>' : ''}
+                ${isReturnDay ? '<span class="return-pill">Volta das férias</span>' : ''}
               </div>
               <span class="day-counter">${doneCount} de ${dayTasks.length} concluídas</span>
             </div>
@@ -2190,13 +2687,31 @@
         `;
       }
 
-      function renderWeekView(weekDays) {
+      function renderWeekView(weekDays, weekStartIso) {
+        const weekTasks = getWeekTasks(weekStartIso);
+        const loadTemplateBanner = weekTasks.length === 0
+          ? `
+            <div class="empty-state" style="margin-bottom: 14px;">
+              <p>Esta semana está livre na sua agenda mensal. Você pode agendar compromissos ou carregar sua rotina base.</p>
+              <div class="empty-state-actions">
+                <button type="button" class="icon-btn" data-load-template-week="${escapeHtml(weekStartIso)}">Carregar rotina base nesta semana</button>
+              </div>
+            </div>
+          `
+          : '';
+
         dom.scheduleContainer.innerHTML = `
+          ${loadTemplateBanner}
           <div class="week-grid">
             ${weekDays.map((day) => {
-              const dayTasks = getTasksByDay(day.key);
+              const dayTasks = getTasksByDay(weekStartIso, day.key);
               const doneCount = dayTasks.filter((t) => t.done).length;
               const fullSpan = day.key === 'dom' ? 'is-full-span' : '';
+              const isReturnDay = isReturnFromVacationDate(day.date);
+
+              const itemsHtml = dayTasks.length > 0
+                ? `<ul class="task-list">${dayTasks.map((t) => renderTaskCard(t, weekStartIso)).join('')}</ul>`
+                : `<p style="font-size: 0.8rem; color: var(--text-tertiary); padding: 6px 2px;">Sem compromissos neste dia</p>`;
 
               return `
                 <article class="week-day-group ${day.isToday ? 'is-today' : ''} ${fullSpan}">
@@ -2204,12 +2719,11 @@
                     <button type="button" class="week-day-btn" data-open-day="${day.key}" data-open-iso="${day.iso}" title="Abrir aba de ${day.label}, ${day.fullDateLabel}">
                       <span>${day.label} • ${day.dayMonth}</span>
                       ${day.isToday ? '<span class="today-pill">Hoje</span>' : ''}
+                      ${isReturnDay ? '<span class="return-pill">Volta das férias</span>' : ''}
                     </button>
                     <span class="day-counter">${doneCount}/${dayTasks.length}</span>
                   </header>
-                  <ul class="task-list">
-                    ${dayTasks.map(renderTaskCard).join('')}
-                  </ul>
+                  ${itemsHtml}
                 </article>
               `;
             }).join('')}
@@ -2217,95 +2731,110 @@
         `;
       }
 
-      function renderGoalsView() {
-        const totalGoals = state.goals.length;
-        const doneGoals = state.goals.filter((g) => g.done).length;
+      function renderGoalsView(selectedDate) {
+        const monthKey = getMonthKey(selectedDate);
+        const monthName = getMonthName(selectedDate);
+        const year = selectedDate.getFullYear();
+        const goals = getMonthGoals(monthKey);
+        const totalGoals = goals.length;
+        const doneGoals = goals.filter((g) => g.done).length;
         const pctGoals = totalGoals > 0 ? Math.round((doneGoals / totalGoals) * 100) : 0;
+        const isCurrentMonth = monthKey === getMonthKey(getTodayDate());
 
-        const goalItemsMarkup = state.goals.map((goal) => {
-          const cat = CATEGORIES[goal.category] || CATEGORIES.descanso;
-          const checkedAttr = goal.done ? 'checked' : '';
-          const doneClass = goal.done ? 'is-done' : '';
-          const customBadge = goal.isDefault ? '' : '<span class="custom-pill">Extra</span>';
-          const deleteBtn = goal.isDefault
-            ? ''
-            : `
-              <div class="task-actions">
-                <button
-                  type="button"
-                  class="card-action-btn is-delete"
-                  data-delete-goal="${escapeHtml(goal.id)}"
-                  aria-label="Excluir meta extra"
-                  title="Excluir meta"
-                >${ICONS.trash}</button>
-              </div>
-            `;
+        const goalItemsMarkup = goals.length > 0
+          ? `
+            <ul class="task-list">
+              ${goals.map((goal) => {
+                const checkedAttr = goal.done ? 'checked' : '';
+                const doneClass = goal.done ? 'is-done' : '';
+                const customBadge = goal.isDefault ? '' : '<span class="custom-pill">Meta</span>';
 
-          return `
-            <li>
-              <div class="task-card ${doneClass}">
-                <label class="task-main-trigger">
-                  <span class="task-checkbox-wrap">
-                    <input
-                      type="checkbox"
-                      class="task-checkbox-input"
-                      data-toggle-goal="${escapeHtml(goal.id)}"
-                      ${checkedAttr}
-                    />
-                    <span class="task-checkbox-visual" aria-hidden="true">${ICONS.check}</span>
-                  </span>
-                  <span class="task-content">
-                    <span class="task-title">${escapeHtml(goal.title)}</span>
-                    <span class="task-meta">
-                      <span class="category-tag ${cat.className}">
-                        <span class="category-dot" aria-hidden="true"></span>
-                        ${escapeHtml(cat.label)}
-                      </span>
-                      ${customBadge}
-                    </span>
-                  </span>
-                </label>
-                ${deleteBtn}
-              </div>
-            </li>
-          `;
-        }).join('');
+                return `
+                  <li>
+                    <div class="task-card ${doneClass}">
+                      <label class="task-main-trigger">
+                        <span class="task-checkbox-wrap">
+                          <input
+                            type="checkbox"
+                            class="task-checkbox-input"
+                            data-toggle-goal="${escapeHtml(goal.id)}"
+                            data-month-key="${escapeHtml(monthKey)}"
+                            ${checkedAttr}
+                          />
+                          <span class="task-checkbox-visual" aria-hidden="true">${ICONS.check}</span>
+                        </span>
+                        <span class="task-content">
+                          <span class="task-title">${escapeHtml(goal.title)}</span>
+                          <span class="task-meta">
+                            ${renderCategoryBadge(goal.category)}
+                            ${customBadge}
+                          </span>
+                        </span>
+                      </label>
+                      <div class="task-actions">
+                        <button
+                          type="button"
+                          class="card-action-btn is-delete"
+                          data-delete-goal="${escapeHtml(goal.id)}"
+                          data-month-key="${escapeHtml(monthKey)}"
+                          aria-label="Excluir meta"
+                          title="Excluir meta"
+                        >${ICONS.trash}</button>
+                      </div>
+                    </div>
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+          `
+          : `<div class="empty-state">Nenhuma meta cadastrada para <strong>${monthName} de ${year}</strong> ainda. Adicione sua primeira meta abaixo!</div>`;
 
         dom.scheduleContainer.innerHTML = `
           <div class="goals-wrapper">
+            <div class="goals-month-nav" aria-label="Navegação de meses para metas">
+              <div class="week-nav-group">
+                <button type="button" class="week-nav-btn" data-shift-month="-1" aria-label="Mês anterior" title="Mês anterior">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"/>
+                  </svg>
+                </button>
+                <span class="week-range-label">${monthName} de ${year}</span>
+                <button type="button" class="week-nav-btn" data-shift-month="1" aria-label="Próximo mês" title="Próximo mês">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"/>
+                  </svg>
+                </button>
+              </div>
+              ${isCurrentMonth ? '' : '<button type="button" class="today-jump-btn" data-jump-current-month="true">Mês atual</button>'}
+            </div>
+
             <div class="goals-hero">
               <div class="goals-hero-top">
                 <div>
-                  <h2 class="goals-hero-title">Metas de Dezembro</h2>
-                  <p class="goals-hero-subtitle">Checklist macro do mês — preservado mesmo ao resetar a semana</p>
+                  <h2 class="goals-hero-title">Metas de ${monthName}</h2>
+                  <p class="goals-hero-subtitle">Checklist macro de ${monthName.toLowerCase()} de ${year} — preservado mesmo ao resetar semanas</p>
                 </div>
                 <span class="progress-stats">${doneGoals} de ${totalGoals} metas concluídas • ${pctGoals}%</span>
               </div>
-              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pctGoals}" aria-label="Progresso das metas de dezembro">
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pctGoals}" aria-label="Progresso das metas de ${monthName}">
                 <div class="progress-fill goals-fill" style="width: ${pctGoals}%"></div>
               </div>
             </div>
 
-            <ul class="task-list">
-              ${goalItemsMarkup}
-            </ul>
+            ${goalItemsMarkup}
 
-            <form class="goal-add-form" id="goalAddForm">
+            <form class="goal-add-form" id="goalAddForm" data-month-key="${escapeHtml(monthKey)}">
               <input
                 type="text"
                 id="newGoalInput"
                 class="form-input"
-                placeholder="Adicionar nova meta para dezembro..."
+                placeholder="Adicionar nova meta para ${monthName.toLowerCase()}..."
                 maxlength="160"
-                aria-label="Descrição da nova meta de dezembro"
+                aria-label="Descrição da nova meta de ${monthName}"
                 required
               />
               <select id="newGoalCategory" class="form-select" aria-label="Categoria da meta">
-                <option value="cs50">CS50 Harvard</option>
-                <option value="saas">SaaS Prato em Ordem</option>
-                <option value="cursos">Cursos Alura / DIO</option>
-                <option value="academia">Academia</option>
-                <option value="descanso">Leitura &amp; Descanso</option>
+                ${renderCategoryOptionsHtml(false)}
               </select>
               <button type="submit" class="primary-btn">Adicionar meta</button>
             </form>
@@ -2316,6 +2845,7 @@
       function render() {
         const selectedDate = getSelectedDate();
         const weekDays = getWeekDays(selectedDate);
+        const selectedWeekStartIso = weekDays[0].iso;
         const todayIso = getTodayIso();
         const isDayView = state.activeView === 'day';
         const isWeekView = state.activeView === 'week';
@@ -2337,39 +2867,46 @@
           closeTaskForm();
         }
 
-        populateDaySelect(weekDays);
         renderCalendarHeader(selectedDate, weekDays);
-        renderProgress();
-        renderDayTabs(weekDays);
+        renderProgress(selectedWeekStartIso);
+        renderDayTabs(weekDays, selectedWeekStartIso);
 
         if (isDayView) {
-          renderDayView(weekDays);
+          renderDayView(weekDays, selectedWeekStartIso);
         } else if (isWeekView) {
-          renderWeekView(weekDays);
+          renderWeekView(weekDays, selectedWeekStartIso);
         } else {
-          renderGoalsView();
+          renderGoalsView(selectedDate);
         }
       }
 
-      function openTaskForm(taskToEdit = null) {
+      function openTaskForm(taskToEdit = null, weekIso = null) {
         if (taskToEdit) {
           editingTaskId = taskToEdit.id;
-          dom.taskFormHeading.textContent = 'Editar tarefa';
+          editingTaskWeekIso = weekIso || getWeekStartIso(getSelectedDate());
+          dom.taskFormHeading.textContent = 'Editar compromisso';
           dom.submitTaskFormBtn.textContent = 'Salvar alterações';
           dom.taskTitleInput.value = taskToEdit.title;
-          dom.taskDaySelect.value = taskToEdit.day;
+
+          const weekDays = getWeekDays(parseIsoDate(editingTaskWeekIso) || getSelectedDate());
+          const fallbackIso = (weekDays.find((d) => d.key === taskToEdit.day) || weekDays[0]).iso;
+          dom.taskDateInput.value = taskToEdit.dateIso || fallbackIso;
+          dom.taskTimeInput.value = taskToEdit.time || '';
           dom.taskPeriodSelect.value = taskToEdit.period;
-          dom.taskCategorySelect.value = taskToEdit.category;
+          populateCategorySelect(taskToEdit.category);
         } else {
           editingTaskId = null;
-          dom.taskFormHeading.textContent = 'Adicionar tarefa personalizada';
-          dom.submitTaskFormBtn.textContent = 'Adicionar tarefa';
+          editingTaskWeekIso = null;
+          dom.taskFormHeading.textContent = 'Agendar tarefa / compromisso';
+          dom.submitTaskFormBtn.textContent = 'Adicionar à agenda';
           dom.taskTitleInput.value = '';
-          dom.taskDaySelect.value = state.selectedDay;
+          dom.taskDateInput.value = state.selectedDateIso || getTodayIso();
+          dom.taskTimeInput.value = '';
           dom.taskPeriodSelect.value = 'Manhã';
-          dom.taskCategorySelect.value = 'saas';
+          populateCategorySelect(isVacationDate(getSelectedDate()) ? 'saas' : 'faculdade');
         }
 
+        closeCategoryCreator();
         dom.taskForm.hidden = false;
         dom.taskTitleInput.focus();
         dom.taskForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2377,40 +2914,46 @@
 
       function closeTaskForm() {
         editingTaskId = null;
+        editingTaskWeekIso = null;
+        closeCategoryCreator();
         dom.taskForm.hidden = true;
         dom.taskForm.reset();
       }
 
-      function toggleTask(taskId) {
-        const target = state.tasks.find((t) => t.id === taskId);
+      function toggleTask(taskId, weekIso) {
+        const list = getWeekTasks(weekIso);
+        const target = list.find((t) => t.id === taskId);
         if (!target) return;
         target.done = !target.done;
         saveState();
         render();
       }
 
-      function deleteTask(taskId) {
-        const index = state.tasks.findIndex((t) => t.id === taskId && !t.isDefault);
+      function deleteTask(taskId, weekIso) {
+        const list = getWeekTasks(weekIso);
+        const index = list.findIndex((t) => t.id === taskId);
         if (index === -1) return;
-        state.tasks.splice(index, 1);
+        list.splice(index, 1);
         if (editingTaskId === taskId) closeTaskForm();
         saveState();
         render();
         showToast('Tarefa removida');
       }
 
-      function toggleGoal(goalId) {
-        const target = state.goals.find((g) => g.id === goalId);
+      function toggleGoal(goalId, monthKey) {
+        const list = getMonthGoals(monthKey);
+        const target = list.find((g) => g.id === goalId);
         if (!target) return;
         target.done = !target.done;
         saveState();
         render();
       }
 
-      function deleteGoal(goalId) {
-        const index = state.goals.findIndex((g) => g.id === goalId && !g.isDefault);
+      function deleteGoal(goalId, monthKey) {
+        const list = getMonthGoals(monthKey);
+        const index = list.findIndex((g) => g.id === goalId);
         if (index === -1) return;
-        state.goals.splice(index, 1);
+        list.splice(index, 1);
         saveState();
         render();
         showToast('Meta removida');
@@ -2427,17 +2970,18 @@
       }
 
       function performResetWeek() {
+        const weekIso = getWeekStartIso(getSelectedDate());
         const removeCustom = dom.resetRemoveCustomCheck.checked;
         if (removeCustom) {
-          state.tasks = cloneDefaultTasks();
+          state.weeks[weekIso] = buildDefaultTasksForWeek(weekIso);
         } else {
-          state.tasks = state.tasks.map((t) => ({ ...t, done: false }));
+          state.weeks[weekIso] = getWeekTasks(weekIso).map((t) => ({ ...t, done: false }));
         }
         closeTaskForm();
         closeResetModal();
         saveState();
         render();
-        showToast(removeCustom ? 'Cronograma restaurado para o padrão' : 'Semana resetada com sucesso');
+        showToast(removeCustom ? 'Semana restaurada para o padrão' : 'Semana resetada com sucesso');
       }
 
       function bindEvents() {
@@ -2445,6 +2989,49 @@
           const next = dom.root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           applyTheme(next);
           saveTheme(next);
+          renderCategoryCreatorControls();
+          render();
+        });
+
+        dom.toggleNewCategoryBtn.addEventListener('click', () => {
+          if (dom.categoryCreatorPanel.hidden) {
+            openCategoryCreator();
+          } else {
+            closeCategoryCreator();
+          }
+        });
+
+        dom.closeCategoryCreatorBtn.addEventListener('click', closeCategoryCreator);
+
+        dom.taskCategorySelect.addEventListener('change', () => {
+          if (dom.taskCategorySelect.value === '__new__') {
+            dom.taskCategorySelect.value = lastValidTaskCategory;
+            openCategoryCreator();
+          } else {
+            lastValidTaskCategory = dom.taskCategorySelect.value;
+          }
+        });
+
+        dom.categoryColorSwatches.addEventListener('click', (event) => {
+          const btn = event.target.closest('[data-pick-cat-color]');
+          if (!btn) return;
+          selectedNewCategoryColor = btn.getAttribute('data-pick-cat-color');
+          renderCategoryCreatorControls();
+        });
+
+        dom.createCategoryBtn.addEventListener('click', createCustomCategory);
+
+        dom.newCategoryNameInput.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            createCustomCategory();
+          }
+        });
+
+        dom.customCategoriesList.addEventListener('click', (event) => {
+          const removeBtn = event.target.closest('[data-remove-custom-cat]');
+          if (!removeBtn) return;
+          removeCustomCategory(removeBtn.getAttribute('data-remove-custom-cat'));
         });
 
         dom.resetWeekBtn.addEventListener('click', openResetModal);
@@ -2532,34 +3119,51 @@
             return;
           }
 
-          const day = dom.taskDaySelect.value;
+          const pickedDate = parseIsoDate(dom.taskDateInput.value) || getSelectedDate();
+          const targetDateIso = formatIsoDate(pickedDate);
+          const targetWeekIso = getWeekStartIso(pickedDate);
+          const targetDayKey = getDayKeyFromDate(pickedDate);
+          const time = dom.taskTimeInput.value || '';
           const period = dom.taskPeriodSelect.value;
           const category = dom.taskCategorySelect.value;
 
-          if (editingTaskId) {
-            const target = state.tasks.find((t) => t.id === editingTaskId);
-            if (target) {
-              target.title = title;
-              target.day = day;
-              target.period = period;
-              target.category = category;
+          if (editingTaskId && editingTaskWeekIso) {
+            const oldList = getWeekTasks(editingTaskWeekIso);
+            const oldIndex = oldList.findIndex((t) => t.id === editingTaskId);
+            if (oldIndex !== -1) {
+              const updated = {
+                ...oldList[oldIndex],
+                title,
+                day: targetDayKey,
+                dateIso: targetDateIso,
+                time,
+                period,
+                category
+              };
+              if (editingTaskWeekIso === targetWeekIso) {
+                oldList[oldIndex] = updated;
+              } else {
+                oldList.splice(oldIndex, 1);
+                getWeekTasks(targetWeekIso).push(updated);
+              }
             }
-            showToast('Tarefa atualizada');
+            showToast('Compromisso atualizado');
           } else {
             const newTask = {
               id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-              day,
+              day: targetDayKey,
+              dateIso: targetDateIso,
+              time,
               period,
               category,
               title,
               done: false,
               isDefault: false
             };
-            state.tasks.push(newTask);
-            if (state.activeView === 'day') {
-              state.selectedDay = day;
-            }
-            showToast('Tarefa adicionada');
+            getWeekTasks(targetWeekIso).push(newTask);
+            state.selectedDateIso = targetDateIso;
+            state.selectedDay = targetDayKey;
+            showToast('Agendado com sucesso');
           }
 
           closeTaskForm();
@@ -2580,13 +3184,19 @@
         dom.scheduleContainer.addEventListener('change', (event) => {
           const checkbox = event.target.closest('[data-toggle-task]');
           if (checkbox) {
-            toggleTask(checkbox.getAttribute('data-toggle-task'));
+            toggleTask(
+              checkbox.getAttribute('data-toggle-task'),
+              checkbox.getAttribute('data-week-iso') || getWeekStartIso(getSelectedDate())
+            );
             return;
           }
 
           const goalCheckbox = event.target.closest('[data-toggle-goal]');
           if (goalCheckbox) {
-            toggleGoal(goalCheckbox.getAttribute('data-toggle-goal'));
+            toggleGoal(
+              goalCheckbox.getAttribute('data-toggle-goal'),
+              goalCheckbox.getAttribute('data-month-key') || getMonthKey(getSelectedDate())
+            );
           }
         });
 
@@ -2598,7 +3208,8 @@
           const title = input ? input.value.trim() : '';
           if (!title) return;
 
-          state.goals.push({
+          const monthKey = event.target.getAttribute('data-month-key') || getMonthKey(getSelectedDate());
+          getMonthGoals(monthKey).push({
             id: `goal-custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
             category: select ? select.value : 'descanso',
             title,
@@ -2611,6 +3222,48 @@
         });
 
         dom.scheduleContainer.addEventListener('click', (event) => {
+          const quickAddBtn = event.target.closest('[data-quick-add-day]');
+          if (quickAddBtn) {
+            openTaskForm(null);
+            return;
+          }
+
+          const loadTemplateBtn = event.target.closest('[data-load-template-week]');
+          if (loadTemplateBtn) {
+            const weekIso = loadTemplateBtn.getAttribute('data-load-template-week');
+            if (weekIso) {
+              const existing = getWeekTasks(weekIso);
+              const template = buildDefaultTasksForWeek(weekIso, true);
+              state.weeks[weekIso] = [...existing, ...template];
+              saveState();
+              render();
+              showToast('Rotina base carregada nesta semana');
+            }
+            return;
+          }
+
+          const shiftMonthBtn = event.target.closest('[data-shift-month]');
+          if (shiftMonthBtn) {
+            const delta = Number(shiftMonthBtn.getAttribute('data-shift-month')) || 0;
+            const current = getSelectedDate();
+            const shifted = new Date(current.getFullYear(), current.getMonth() + delta, 1, 12, 0, 0, 0);
+            state.selectedDateIso = formatIsoDate(shifted);
+            state.selectedDay = getDayKeyFromDate(shifted);
+            saveState();
+            render();
+            return;
+          }
+
+          const jumpCurrentMonthBtn = event.target.closest('[data-jump-current-month]');
+          if (jumpCurrentMonthBtn) {
+            const today = getTodayDate();
+            state.selectedDateIso = formatIsoDate(today);
+            state.selectedDay = getDayKeyFromDate(today);
+            saveState();
+            render();
+            return;
+          }
+
           const openDayBtn = event.target.closest('[data-open-day]');
           if (openDayBtn) {
             state.activeView = 'day';
@@ -2625,27 +3278,35 @@
           const editBtn = event.target.closest('[data-edit-task]');
           if (editBtn) {
             const taskId = editBtn.getAttribute('data-edit-task');
-            const task = state.tasks.find((t) => t.id === taskId);
-            if (task) openTaskForm(task);
+            const weekIso = editBtn.getAttribute('data-week-iso') || getWeekStartIso(getSelectedDate());
+            const task = getWeekTasks(weekIso).find((t) => t.id === taskId);
+            if (task) openTaskForm(task, weekIso);
             return;
           }
 
           const deleteBtn = event.target.closest('[data-delete-task]');
           if (deleteBtn) {
-            deleteTask(deleteBtn.getAttribute('data-delete-task'));
+            deleteTask(
+              deleteBtn.getAttribute('data-delete-task'),
+              deleteBtn.getAttribute('data-week-iso') || getWeekStartIso(getSelectedDate())
+            );
             return;
           }
 
           const deleteGoalBtn = event.target.closest('[data-delete-goal]');
           if (deleteGoalBtn) {
-            deleteGoal(deleteGoalBtn.getAttribute('data-delete-goal'));
+            deleteGoal(
+              deleteGoalBtn.getAttribute('data-delete-goal'),
+              deleteGoalBtn.getAttribute('data-month-key') || getMonthKey(getSelectedDate())
+            );
           }
         });
       }
 
       function init() {
         applyTheme(readTheme());
-        populateDaySelect();
+        populateCategorySelect('saas');
+        renderCategoryCreatorControls();
         updateGreetingAndDate();
         setInterval(updateGreetingAndDate, 30000);
         bindEvents();
