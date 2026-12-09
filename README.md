@@ -12,7 +12,9 @@
 
 <br />
 
-Aplicação web minimalista de planejamento pessoal inspirada em **widgets do macOS**, construída em **arquivo único (`index.html`)** com HTML5, CSS3 e JavaScript puro — ideal para organizar tarefas diárias, semanas e metas mensais durante o ano todo, com **Modo Férias** ativável a qualquer momento.
+Aplicação web minimalista de planejamento pessoal inspirada em **widgets do macOS**, construída em **arquivo único (`index.html`)** com HTML5, CSS3 e JavaScript puro.
+
+> 💡 **Sobre o projeto:** Projeto pessoal desenvolvido pensando em trazer mais clareza e leveza para a **organização de rotina, construção de hábitos e acompanhamento de metas** durante o ano todo — com alternância rápida entre **Modo Férias** e rotina normal, sem distrações e com dados 100% privados no seu navegador.
 
 ---
 
@@ -23,7 +25,7 @@ Aplicação web minimalista de planejamento pessoal inspirada em **widgets do ma
 - **Calendário Anual Real:** navegação por semanas de **Segunda a Domingo** (`‹` / `›`), seletor **Ir para data**, botão **Ir para hoje**, visão **Dia a Dia** e visão **Semana Completa**.
 - **Cabeçalho Inteligente:** saudação dinâmica conforme o horário do dia (*Bom dia*, *Boa tarde*, *Boa noite*), data atual formatada em português, **Barra de Progresso Geral da Semana** e **Barra de Progresso do Dia Atual**.
 - **Agenda por Data & Horário:** agendamento de tarefas/compromissos para qualquer data do ano com horário opcional, edição, exclusão e modal de confirmação para **Resetar Semana**.
-- **Personalize suas categorias:** gerenciador dedicado (**Personalize suas categorias**) onde você pode adicionar novas categorias com paleta de 9 cores e remover qualquer categoria — inclusive as 5 iniciais (`Estudos`, `Trabalho & Projetos`, `Saúde & Treino`, `Pessoal & Compromissos`, `Lazer & Descanso`) — com opção para restaurar o padrão.
+- **Personalize suas categorias:** janela flutuante estilo macOS (acessível em *Nova tarefa → Personalizar*) para criar categorias com paleta de 9 cores e remover qualquer categoria — inclusive as 5 iniciais (`Estudos`, `Trabalho & Projetos`, `Saúde & Treino`, `Pessoal & Compromissos`, `Lazer & Descanso`) — com opção para restaurar o padrão.
 - **Metas Mensais (`Metas de <Mês>`):** checklist macro independente por mês (`YYYY-MM`), com navegação entre meses, barra de progresso própria e persistência preservada ao resetar semanas.
 - **Pronto para começar (limpo + exemplo):** inicia apenas com 1 tarefa e 1 meta de exemplo demonstrando como usar o app, sem dados pessoais pré-carregados.
 - **Offline-First & Privacidade:** todo o progresso é salvo localmente no `localStorage` do seu navegador, sem dependências externas nem envio de dados para servidores.
