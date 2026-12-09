@@ -351,6 +351,64 @@
       background: linear-gradient(90deg, #10B981 0%, #14B8A6 100%);
     }
 
+    .progress-fill.goals-fill {
+      background: linear-gradient(90deg, #A855F7 0%, #0A84FF 55%, #10B981 100%);
+    }
+
+    /* Metas de Dezembro View */
+    .goals-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .goals-hero {
+      background: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .goals-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .goals-hero-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .goals-hero-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .goal-add-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .goal-add-form .form-input {
+      flex: 1 1 240px;
+    }
+
+    .goal-add-form .form-select {
+      width: auto;
+      min-width: 175px;
+    }
+
     /* Main Workspace Body */
     .widget-body {
       padding: 20px 26px 26px;
@@ -1203,6 +1261,21 @@
       .day-tab-short {
         font-size: 0.76rem;
       }
+
+      .segmented-control {
+        width: 100%;
+      }
+
+      .segment-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 0 8px;
+        font-size: 0.78rem;
+      }
+
+      .segment-btn svg {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -1288,6 +1361,14 @@
               <rect x="14" y="14" width="7" height="7" rx="1.5"/>
             </svg>
             Semana Completa
+          </button>
+          <button type="button" class="segment-btn" id="viewGoalsBtn" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="5"/>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+            </svg>
+            Metas de Dezembro
           </button>
         </div>
 
@@ -1451,6 +1532,15 @@
         { id: 'dom-1', day: 'dom', period: 'Dia Todo', category: 'descanso', title: 'Folga total do cronograma técnico (descanso, violão, família e leitura livre)', done: false, isDefault: true }
       ];
 
+      const DEFAULT_GOALS = [
+        { id: 'goal-1', category: 'cs50', title: 'Avançar no CS50 de Harvard até pelo menos a Aula 5', done: false, isDefault: true },
+        { id: 'goal-2', category: 'saas', title: 'Finalizar o fluxo principal e preparar o lançamento do SaaS de introdução alimentar', done: false, isDefault: true },
+        { id: 'goal-3', category: 'cursos', title: 'Concluir o curso de SDD (Alura)', done: false, isDefault: true },
+        { id: 'goal-4', category: 'cursos', title: 'Concluir o curso de Criar Assistente de IA (DIO)', done: false, isDefault: true },
+        { id: 'goal-5', category: 'cursos', title: 'Avançar nos cursos de Power Automate, Dev FullStack (Alura) e Java com IA (DIO)', done: false, isDefault: true },
+        { id: 'goal-6', category: 'descanso', title: 'Aproveitar os dias de folga de Natal (24 e 25/12) e Ano Novo (31/12) sem culpa', done: false, isDefault: true }
+      ];
+
       const ICONS = {
         sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`,
         moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
@@ -1476,6 +1566,7 @@
         todayProgressFill: document.getElementById('todayProgressFill'),
         viewDayBtn: document.getElementById('viewDayBtn'),
         viewWeekBtn: document.getElementById('viewWeekBtn'),
+        viewGoalsBtn: document.getElementById('viewGoalsBtn'),
         jumpTodayBtn: document.getElementById('jumpTodayBtn'),
         toggleTaskFormBtn: document.getElementById('toggleTaskFormBtn'),
         taskForm: document.getElementById('taskForm'),
@@ -1509,10 +1600,15 @@
         return DEFAULT_TASKS.map((t) => ({ ...t }));
       }
 
+      function cloneDefaultGoals() {
+        return DEFAULT_GOALS.map((g) => ({ ...g }));
+      }
+
       function loadState() {
         const todayKey = getTodayKey();
         const fallback = {
           tasks: cloneDefaultTasks(),
+          goals: cloneDefaultGoals(),
           activeView: 'day',
           selectedDay: todayKey
         };
@@ -1523,13 +1619,18 @@
           const parsed = JSON.parse(raw);
 
           const validDays = new Set(DAYS.map((d) => d.key));
+          const validViews = new Set(['day', 'week', 'goals']);
           const tasks = Array.isArray(parsed.tasks) && parsed.tasks.length > 0
             ? parsed.tasks
             : cloneDefaultTasks();
+          const goals = Array.isArray(parsed.goals) && parsed.goals.length > 0
+            ? parsed.goals
+            : cloneDefaultGoals();
 
           return {
             tasks,
-            activeView: parsed.activeView === 'week' ? 'week' : 'day',
+            goals,
+            activeView: validViews.has(parsed.activeView) ? parsed.activeView : 'day',
             selectedDay: validDays.has(parsed.selectedDay) ? parsed.selectedDay : todayKey
           };
         } catch {
@@ -1802,25 +1903,132 @@
         `;
       }
 
+      function renderGoalsView() {
+        const totalGoals = state.goals.length;
+        const doneGoals = state.goals.filter((g) => g.done).length;
+        const pctGoals = totalGoals > 0 ? Math.round((doneGoals / totalGoals) * 100) : 0;
+
+        const goalItemsMarkup = state.goals.map((goal) => {
+          const cat = CATEGORIES[goal.category] || CATEGORIES.descanso;
+          const checkedAttr = goal.done ? 'checked' : '';
+          const doneClass = goal.done ? 'is-done' : '';
+          const customBadge = goal.isDefault ? '' : '<span class="custom-pill">Extra</span>';
+          const deleteBtn = goal.isDefault
+            ? ''
+            : `
+              <div class="task-actions">
+                <button
+                  type="button"
+                  class="card-action-btn is-delete"
+                  data-delete-goal="${escapeHtml(goal.id)}"
+                  aria-label="Excluir meta extra"
+                  title="Excluir meta"
+                >${ICONS.trash}</button>
+              </div>
+            `;
+
+          return `
+            <li>
+              <div class="task-card ${doneClass}">
+                <label class="task-main-trigger">
+                  <span class="task-checkbox-wrap">
+                    <input
+                      type="checkbox"
+                      class="task-checkbox-input"
+                      data-toggle-goal="${escapeHtml(goal.id)}"
+                      ${checkedAttr}
+                    />
+                    <span class="task-checkbox-visual" aria-hidden="true">${ICONS.check}</span>
+                  </span>
+                  <span class="task-content">
+                    <span class="task-title">${escapeHtml(goal.title)}</span>
+                    <span class="task-meta">
+                      <span class="category-tag ${cat.className}">
+                        <span class="category-dot" aria-hidden="true"></span>
+                        ${escapeHtml(cat.label)}
+                      </span>
+                      ${customBadge}
+                    </span>
+                  </span>
+                </label>
+                ${deleteBtn}
+              </div>
+            </li>
+          `;
+        }).join('');
+
+        dom.scheduleContainer.innerHTML = `
+          <div class="goals-wrapper">
+            <div class="goals-hero">
+              <div class="goals-hero-top">
+                <div>
+                  <h2 class="goals-hero-title">Metas de Dezembro</h2>
+                  <p class="goals-hero-subtitle">Checklist macro do mês — preservado mesmo ao resetar a semana</p>
+                </div>
+                <span class="progress-stats">${doneGoals} de ${totalGoals} metas concluídas • ${pctGoals}%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pctGoals}" aria-label="Progresso das metas de dezembro">
+                <div class="progress-fill goals-fill" style="width: ${pctGoals}%"></div>
+              </div>
+            </div>
+
+            <ul class="task-list">
+              ${goalItemsMarkup}
+            </ul>
+
+            <form class="goal-add-form" id="goalAddForm">
+              <input
+                type="text"
+                id="newGoalInput"
+                class="form-input"
+                placeholder="Adicionar nova meta para dezembro..."
+                maxlength="160"
+                aria-label="Descrição da nova meta de dezembro"
+                required
+              />
+              <select id="newGoalCategory" class="form-select" aria-label="Categoria da meta">
+                <option value="cs50">CS50 Harvard</option>
+                <option value="saas">SaaS Prato em Ordem</option>
+                <option value="cursos">Cursos Alura / DIO</option>
+                <option value="academia">Academia</option>
+                <option value="descanso">Leitura &amp; Descanso</option>
+              </select>
+              <button type="submit" class="primary-btn">Adicionar meta</button>
+            </form>
+          </div>
+        `;
+      }
+
       function render() {
         const todayKey = getTodayKey();
         const isDayView = state.activeView === 'day';
+        const isWeekView = state.activeView === 'week';
+        const isGoalsView = state.activeView === 'goals';
 
         dom.viewDayBtn.classList.toggle('is-active', isDayView);
         dom.viewDayBtn.setAttribute('aria-selected', String(isDayView));
 
-        dom.viewWeekBtn.classList.toggle('is-active', !isDayView);
-        dom.viewWeekBtn.setAttribute('aria-selected', String(!isDayView));
+        dom.viewWeekBtn.classList.toggle('is-active', isWeekView);
+        dom.viewWeekBtn.setAttribute('aria-selected', String(isWeekView));
+
+        dom.viewGoalsBtn.classList.toggle('is-active', isGoalsView);
+        dom.viewGoalsBtn.setAttribute('aria-selected', String(isGoalsView));
 
         dom.jumpTodayBtn.hidden = !(isDayView && state.selectedDay !== todayKey);
+        dom.toggleTaskFormBtn.hidden = isGoalsView;
+        if (isGoalsView && !dom.taskForm.hidden) {
+          closeTaskForm();
+        }
 
         renderProgress();
         renderDayTabs();
 
         if (isDayView) {
           renderDayView();
-        } else {
+        } else if (isWeekView) {
           renderWeekView();
+        } else {
+          renderGoalsView();
         }
       }
 
@@ -1870,6 +2078,23 @@
         saveState();
         render();
         showToast('Tarefa removida');
+      }
+
+      function toggleGoal(goalId) {
+        const target = state.goals.find((g) => g.id === goalId);
+        if (!target) return;
+        target.done = !target.done;
+        saveState();
+        render();
+      }
+
+      function deleteGoal(goalId) {
+        const index = state.goals.findIndex((g) => g.id === goalId && !g.isDefault);
+        if (index === -1) return;
+        state.goals.splice(index, 1);
+        saveState();
+        render();
+        showToast('Meta removida');
       }
 
       function openResetModal() {
@@ -1926,6 +2151,12 @@
 
         dom.viewWeekBtn.addEventListener('click', () => {
           state.activeView = 'week';
+          saveState();
+          render();
+        });
+
+        dom.viewGoalsBtn.addEventListener('click', () => {
+          state.activeView = 'goals';
           saveState();
           render();
         });
@@ -2000,8 +2231,35 @@
 
         dom.scheduleContainer.addEventListener('change', (event) => {
           const checkbox = event.target.closest('[data-toggle-task]');
-          if (!checkbox) return;
-          toggleTask(checkbox.getAttribute('data-toggle-task'));
+          if (checkbox) {
+            toggleTask(checkbox.getAttribute('data-toggle-task'));
+            return;
+          }
+
+          const goalCheckbox = event.target.closest('[data-toggle-goal]');
+          if (goalCheckbox) {
+            toggleGoal(goalCheckbox.getAttribute('data-toggle-goal'));
+          }
+        });
+
+        dom.scheduleContainer.addEventListener('submit', (event) => {
+          if (event.target.id !== 'goalAddForm') return;
+          event.preventDefault();
+          const input = document.getElementById('newGoalInput');
+          const select = document.getElementById('newGoalCategory');
+          const title = input ? input.value.trim() : '';
+          if (!title) return;
+
+          state.goals.push({
+            id: `goal-custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            category: select ? select.value : 'descanso',
+            title,
+            done: false,
+            isDefault: false
+          });
+          saveState();
+          render();
+          showToast('Meta adicionada');
         });
 
         dom.scheduleContainer.addEventListener('click', (event) => {
@@ -2025,6 +2283,12 @@
           const deleteBtn = event.target.closest('[data-delete-task]');
           if (deleteBtn) {
             deleteTask(deleteBtn.getAttribute('data-delete-task'));
+            return;
+          }
+
+          const deleteGoalBtn = event.target.closest('[data-delete-goal]');
+          if (deleteGoalBtn) {
+            deleteGoal(deleteGoalBtn.getAttribute('data-delete-goal'));
           }
         });
       }
