@@ -652,8 +652,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 10px 6px;
+      gap: 2px;
+      padding: 9px 6px;
       border-radius: 14px;
       border: 1px solid var(--border-hairline);
       background: var(--surface-card);
@@ -661,6 +661,133 @@
       font-family: inherit;
       cursor: pointer;
       transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth), transform 140ms ease, box-shadow var(--transition-smooth);
+    }
+
+    .day-tab-date {
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.88;
+    }
+
+    /* Calendar Week Navigator */
+    .calendar-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 15px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .calendar-bar[hidden] {
+      display: none;
+    }
+
+    .week-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .week-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth), transform 120ms ease;
+    }
+
+    .week-nav-btn:hover {
+      background: var(--surface-card-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .week-nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    .week-nav-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .week-nav-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .week-range-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+      font-variant-numeric: tabular-nums;
+      padding: 0 4px;
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 650;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+    }
+
+    .mode-pill.is-vacation {
+      color: var(--cat-descanso);
+      background: var(--cat-descanso-bg);
+      border-color: var(--cat-descanso-border);
+    }
+
+    .mode-pill.is-monthly {
+      color: var(--cat-cs50);
+      background: var(--cat-cs50-bg);
+      border-color: var(--cat-cs50-border);
+    }
+
+    .date-jump-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .date-jump-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .date-picker-input {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .date-picker-input:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-soft);
     }
 
     .day-tab:hover {
@@ -1284,9 +1411,9 @@
     <header class="widget-header">
       <div class="header-top">
         <div class="greeting-block">
-          <span class="widget-badge">
+          <span class="widget-badge" id="scheduleBadge">
             <span class="status-dot" aria-hidden="true"></span>
-            Cronograma de Férias • Dezembro
+            <span id="scheduleBadgeText">Cronograma de Férias • Dezembro</span>
           </span>
           <h1 class="greeting-title" id="greetingTitle">Olá!</h1>
           <p class="current-date" id="currentDate">Carregando data...</p>
@@ -1368,7 +1495,7 @@
               <circle cx="12" cy="12" r="5"/>
               <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
             </svg>
-            Metas de Dezembro
+            <span id="goalsTabLabel">Metas de Dezembro</span>
           </button>
         </div>
 
@@ -1435,6 +1562,28 @@
           <button type="submit" class="primary-btn" id="submitTaskFormBtn">Adicionar tarefa</button>
         </div>
       </form>
+
+      <div class="calendar-bar" id="calendarBar" aria-label="Navegação de semanas e datas">
+        <div class="week-nav-group">
+          <button type="button" class="week-nav-btn" id="prevWeekBtn" aria-label="Semana anterior" title="Semana anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <span class="week-range-label" id="weekRangeLabel">Carregando semana...</span>
+          <button type="button" class="week-nav-btn" id="nextWeekBtn" aria-label="Próxima semana" title="Próxima semana">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+          <span class="mode-pill is-vacation" id="scheduleModePill">Férias</span>
+        </div>
+
+        <label class="date-jump-wrap">
+          <span class="date-jump-label">Ir para data:</span>
+          <input type="date" id="datePickerInput" class="date-picker-input" aria-label="Escolher data no calendário" />
+        </label>
+      </div>
 
       <nav class="day-tabs" id="dayTabs" aria-label="Dias da semana"></nav>
 
@@ -1551,6 +1700,7 @@
 
       const dom = {
         root: document.documentElement,
+        scheduleBadgeText: document.getElementById('scheduleBadgeText'),
         greetingTitle: document.getElementById('greetingTitle'),
         currentDate: document.getElementById('currentDate'),
         themeToggle: document.getElementById('themeToggle'),
@@ -1567,8 +1717,15 @@
         viewDayBtn: document.getElementById('viewDayBtn'),
         viewWeekBtn: document.getElementById('viewWeekBtn'),
         viewGoalsBtn: document.getElementById('viewGoalsBtn'),
+        goalsTabLabel: document.getElementById('goalsTabLabel'),
         jumpTodayBtn: document.getElementById('jumpTodayBtn'),
         toggleTaskFormBtn: document.getElementById('toggleTaskFormBtn'),
+        calendarBar: document.getElementById('calendarBar'),
+        prevWeekBtn: document.getElementById('prevWeekBtn'),
+        nextWeekBtn: document.getElementById('nextWeekBtn'),
+        weekRangeLabel: document.getElementById('weekRangeLabel'),
+        scheduleModePill: document.getElementById('scheduleModePill'),
+        datePickerInput: document.getElementById('datePickerInput'),
         taskForm: document.getElementById('taskForm'),
         taskFormHeading: document.getElementById('taskFormHeading'),
         taskTitleInput: document.getElementById('taskTitleInput'),
@@ -1589,11 +1746,132 @@
 
       let editingTaskId = null;
       let toastTimer = null;
+      let lastKnownTodayIso = '';
 
-      function getTodayKey() {
-        const jsDay = new Date().getDay();
+      function pad2(num) {
+        return String(num).padStart(2, '0');
+      }
+
+      function formatIsoDate(date) {
+        return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+      }
+
+      function parseIsoDate(iso) {
+        if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+        const [year, month, day] = iso.split('-').map(Number);
+        const parsed = new Date(year, month - 1, day, 12, 0, 0, 0);
+        if (
+          parsed.getFullYear() !== year ||
+          parsed.getMonth() !== month - 1 ||
+          parsed.getDate() !== day
+        ) {
+          return null;
+        }
+        return parsed;
+      }
+
+      function getTodayDate() {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12, 0, 0, 0);
+      }
+
+      function getTodayIso() {
+        return formatIsoDate(getTodayDate());
+      }
+
+      function addDays(date, amount) {
+        const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12, 0, 0, 0);
+        copy.setDate(copy.getDate() + amount);
+        return copy;
+      }
+
+      function getMondayOfWeek(date) {
+        const jsDay = date.getDay();
+        const diffToMonday = jsDay === 0 ? -6 : 1 - jsDay;
+        return addDays(date, diffToMonday);
+      }
+
+      function getDayKeyFromDate(date) {
+        const jsDay = date.getDay();
         const found = DAYS.find((d) => d.jsDay === jsDay);
         return found ? found.key : 'seg';
+      }
+
+      function getTodayKey() {
+        return getDayKeyFromDate(getTodayDate());
+      }
+
+      // Férias: dezembro inteiro, janeiro inteiro e dias 1 a 3 de fevereiro.
+      // Volta das férias em 4 de fevereiro -> a partir de 04/02 muda para Cronograma Mensal.
+      function isVacationDate(date) {
+        const month = date.getMonth();
+        const day = date.getDate();
+        return month === 11 || month === 0 || (month === 1 && day < 4);
+      }
+
+      function getMonthName(date) {
+        const raw = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(date);
+        return capitalizeFirst(raw);
+      }
+
+      function getShortMonthName(date) {
+        return new Intl.DateTimeFormat('pt-BR', { month: 'short' })
+          .format(date)
+          .replace(/\.$/, '');
+      }
+
+      function getScheduleContext(date) {
+        const monthName = getMonthName(date);
+        const vacation = isVacationDate(date);
+        return {
+          monthName,
+          isVacation: vacation,
+          badgeText: vacation
+            ? `Cronograma de Férias • ${monthName}`
+            : `Cronograma Mensal • ${monthName}`,
+          pageTitle: vacation
+            ? `Cronograma de Férias — ${monthName}`
+            : `Cronograma Mensal — ${monthName}`,
+          modeLabel: vacation ? 'Férias (até 03/02)' : 'Cronograma Mensal'
+        };
+      }
+
+      function getWeekDays(referenceDate) {
+        const monday = getMondayOfWeek(referenceDate);
+        const todayIso = getTodayIso();
+
+        return DAYS.map((dayMeta, index) => {
+          const date = addDays(monday, index);
+          const iso = formatIsoDate(date);
+          return {
+            ...dayMeta,
+            date,
+            iso,
+            dayMonth: `${pad2(date.getDate())}/${pad2(date.getMonth() + 1)}`,
+            fullDateLabel: `${date.getDate()} de ${getMonthName(date).toLowerCase()}`,
+            isToday: iso === todayIso,
+            isVacation: isVacationDate(date)
+          };
+        });
+      }
+
+      function formatWeekRange(weekDays) {
+        const first = weekDays[0].date;
+        const last = weekDays[6].date;
+        const firstMonth = getShortMonthName(first);
+        const lastMonth = getShortMonthName(last);
+
+        if (first.getFullYear() !== last.getFullYear()) {
+          return `${first.getDate()} ${firstMonth} ${first.getFullYear()} – ${last.getDate()} ${lastMonth} ${last.getFullYear()}`;
+        }
+        if (first.getMonth() !== last.getMonth()) {
+          return `${first.getDate()} ${firstMonth} – ${last.getDate()} ${lastMonth} ${last.getFullYear()}`;
+        }
+        return `${first.getDate()} – ${last.getDate()} ${lastMonth} ${last.getFullYear()}`;
+      }
+
+      function getSelectedDate() {
+        return parseIsoDate(state.selectedDateIso) || getTodayDate();
       }
 
       function cloneDefaultTasks() {
@@ -1605,12 +1883,14 @@
       }
 
       function loadState() {
+        const todayIso = getTodayIso();
         const todayKey = getTodayKey();
         const fallback = {
           tasks: cloneDefaultTasks(),
           goals: cloneDefaultGoals(),
           activeView: 'day',
-          selectedDay: todayKey
+          selectedDay: todayKey,
+          selectedDateIso: todayIso
         };
 
         try {
@@ -1626,12 +1906,18 @@
           const goals = Array.isArray(parsed.goals) && parsed.goals.length > 0
             ? parsed.goals
             : cloneDefaultGoals();
+          const parsedDate = parseIsoDate(parsed.selectedDateIso);
+          const selectedDateIso = parsedDate ? formatIsoDate(parsedDate) : todayIso;
+          const selectedDay = parsedDate
+            ? getDayKeyFromDate(parsedDate)
+            : (validDays.has(parsed.selectedDay) ? parsed.selectedDay : todayKey);
 
           return {
             tasks,
             goals,
             activeView: validViews.has(parsed.activeView) ? parsed.activeView : 'day',
-            selectedDay: validDays.has(parsed.selectedDay) ? parsed.selectedDay : todayKey
+            selectedDay,
+            selectedDateIso
           };
         } catch {
           return fallback;
@@ -1727,12 +2013,27 @@
             minute: '2-digit'
           }).format(now);
         }
+
+        const currentTodayIso = getTodayIso();
+        if (lastKnownTodayIso && lastKnownTodayIso !== currentTodayIso) {
+          if (state.selectedDateIso === lastKnownTodayIso) {
+            state.selectedDateIso = currentTodayIso;
+            state.selectedDay = getTodayKey();
+            saveState();
+          }
+          render();
+        }
+        lastKnownTodayIso = currentTodayIso;
       }
 
-      function populateDaySelect() {
-        dom.taskDaySelect.innerHTML = DAYS.map(
-          (d) => `<option value="${d.key}">${d.label}</option>`
-        ).join('');
+      function populateDaySelect(weekDays = getWeekDays(getSelectedDate())) {
+        const currentValue = dom.taskDaySelect.value;
+        dom.taskDaySelect.innerHTML = weekDays
+          .map((d) => `<option value="${d.key}">${d.label} (${d.dayMonth})</option>`)
+          .join('');
+        if (currentValue && weekDays.some((d) => d.key === currentValue)) {
+          dom.taskDaySelect.value = currentValue;
+        }
       }
 
       function getTasksByDay(dayKey) {
@@ -1748,14 +2049,15 @@
         dom.weekProgressFill.style.width = `${pctWeek}%`;
         dom.weekProgressBar.setAttribute('aria-valuenow', String(pctWeek));
 
-        const todayKey = getTodayKey();
+        const todayDate = getTodayDate();
+        const todayKey = getDayKeyFromDate(todayDate);
         const todayMeta = DAYS.find((d) => d.key === todayKey) || DAYS[0];
         const todayTasks = getTasksByDay(todayKey);
         const totalToday = todayTasks.length;
         const doneToday = todayTasks.filter((t) => t.done).length;
         const pctToday = totalToday > 0 ? Math.round((doneToday / totalToday) * 100) : 0;
 
-        dom.todayProgressLabel.textContent = `Progresso de Hoje (${todayMeta.short})`;
+        dom.todayProgressLabel.textContent = `Progresso de Hoje (${todayMeta.short} ${pad2(todayDate.getDate())}/${pad2(todayDate.getMonth() + 1)})`;
         dom.todayProgressText.textContent = `${doneToday} de ${totalToday} concluídas • ${pctToday}%`;
         dom.todayProgressFill.style.width = `${pctToday}%`;
         dom.todayProgressBar.setAttribute('aria-valuenow', String(pctToday));
@@ -1819,52 +2121,67 @@
         `;
       }
 
-      function renderDayTabs() {
-        const todayKey = getTodayKey();
+      function renderCalendarHeader(selectedDate, weekDays) {
+        const ctx = getScheduleContext(selectedDate);
+        dom.scheduleBadgeText.textContent = ctx.badgeText;
+        document.title = ctx.pageTitle;
+        dom.goalsTabLabel.textContent = `Metas de ${ctx.monthName}`;
+
+        const showCalendarBar = state.activeView !== 'goals';
+        dom.calendarBar.hidden = !showCalendarBar;
+        if (!showCalendarBar) return;
+
+        dom.weekRangeLabel.textContent = formatWeekRange(weekDays);
+        dom.scheduleModePill.textContent = ctx.modeLabel;
+        dom.scheduleModePill.classList.toggle('is-vacation', ctx.isVacation);
+        dom.scheduleModePill.classList.toggle('is-monthly', !ctx.isVacation);
+        dom.datePickerInput.value = formatIsoDate(selectedDate);
+      }
+
+      function renderDayTabs(weekDays) {
         const showTabs = state.activeView === 'day';
         dom.dayTabs.hidden = !showTabs;
 
         if (!showTabs) return;
 
-        dom.dayTabs.innerHTML = DAYS.map((day) => {
+        dom.dayTabs.innerHTML = weekDays.map((day) => {
           const dayTasks = getTasksByDay(day.key);
           const doneCount = dayTasks.filter((t) => t.done).length;
-          const isToday = day.key === todayKey;
-          const isActive = day.key === state.selectedDay;
+          const isActive = day.iso === state.selectedDateIso;
 
           return `
             <button
               type="button"
-              class="day-tab ${isActive ? 'is-active' : ''} ${isToday ? 'is-today' : ''}"
+              class="day-tab ${isActive ? 'is-active' : ''} ${day.isToday ? 'is-today' : ''}"
               data-day-key="${day.key}"
+              data-day-iso="${day.iso}"
               aria-pressed="${isActive}"
-              title="${day.label}${isToday ? ' (Hoje)' : ''}"
+              title="${day.label}, ${day.fullDateLabel}${day.isToday ? ' (Hoje)' : ''}"
             >
-              ${isToday ? '<span class="day-tab-today-dot" aria-hidden="true"></span>' : ''}
+              ${day.isToday ? '<span class="day-tab-today-dot" aria-hidden="true"></span>' : ''}
               <span class="day-tab-short">${day.short}</span>
+              <span class="day-tab-date">${day.dayMonth}</span>
               <span class="day-tab-count">${doneCount}/${dayTasks.length}</span>
             </button>
           `;
         }).join('');
       }
 
-      function renderDayView() {
-        const todayKey = getTodayKey();
-        const dayMeta = DAYS.find((d) => d.key === state.selectedDay) || DAYS[0];
+      function renderDayView(weekDays) {
+        const dayMeta = weekDays.find((d) => d.iso === state.selectedDateIso) || weekDays[0];
         const dayTasks = getTasksByDay(dayMeta.key);
         const doneCount = dayTasks.filter((t) => t.done).length;
-        const isToday = dayMeta.key === todayKey;
 
         const listMarkup = dayTasks.length > 0
           ? `<ul class="task-list">${dayTasks.map(renderTaskCard).join('')}</ul>`
-          : `<div class="empty-state">Nenhuma tarefa cadastrada para ${dayMeta.label}. Clique em <strong>Nova tarefa</strong> para adicionar.</div>`;
+          : `<div class="empty-state">Nenhuma tarefa cadastrada para ${dayMeta.label}, ${dayMeta.fullDateLabel}. Clique em <strong>Nova tarefa</strong> para adicionar.</div>`;
 
         dom.scheduleContainer.innerHTML = `
           <div style="display: flex; flex-direction: column; gap: 14px;">
             <div class="day-section-header">
               <div class="day-title-group">
-                <h2 class="day-heading">${dayMeta.label}</h2>
-                ${isToday ? '<span class="today-pill">Hoje</span>' : ''}
+                <h2 class="day-heading">${dayMeta.label}, ${dayMeta.fullDateLabel}</h2>
+                ${dayMeta.isToday ? '<span class="today-pill">Hoje</span>' : ''}
               </div>
               <span class="day-counter">${doneCount} de ${dayTasks.length} concluídas</span>
             </div>
@@ -1873,23 +2190,20 @@
         `;
       }
 
-      function renderWeekView() {
-        const todayKey = getTodayKey();
-
+      function renderWeekView(weekDays) {
         dom.scheduleContainer.innerHTML = `
           <div class="week-grid">
-            ${DAYS.map((day) => {
+            ${weekDays.map((day) => {
               const dayTasks = getTasksByDay(day.key);
               const doneCount = dayTasks.filter((t) => t.done).length;
-              const isToday = day.key === todayKey;
               const fullSpan = day.key === 'dom' ? 'is-full-span' : '';
 
               return `
-                <article class="week-day-group ${isToday ? 'is-today' : ''} ${fullSpan}">
+                <article class="week-day-group ${day.isToday ? 'is-today' : ''} ${fullSpan}">
                   <header class="week-day-header">
-                    <button type="button" class="week-day-btn" data-open-day="${day.key}" title="Abrir aba de ${day.label}">
-                      <span>${day.label}</span>
-                      ${isToday ? '<span class="today-pill">Hoje</span>' : ''}
+                    <button type="button" class="week-day-btn" data-open-day="${day.key}" data-open-iso="${day.iso}" title="Abrir aba de ${day.label}, ${day.fullDateLabel}">
+                      <span>${day.label} • ${day.dayMonth}</span>
+                      ${day.isToday ? '<span class="today-pill">Hoje</span>' : ''}
                     </button>
                     <span class="day-counter">${doneCount}/${dayTasks.length}</span>
                   </header>
@@ -2000,7 +2314,9 @@
       }
 
       function render() {
-        const todayKey = getTodayKey();
+        const selectedDate = getSelectedDate();
+        const weekDays = getWeekDays(selectedDate);
+        const todayIso = getTodayIso();
         const isDayView = state.activeView === 'day';
         const isWeekView = state.activeView === 'week';
         const isGoalsView = state.activeView === 'goals';
@@ -2014,19 +2330,22 @@
         dom.viewGoalsBtn.classList.toggle('is-active', isGoalsView);
         dom.viewGoalsBtn.setAttribute('aria-selected', String(isGoalsView));
 
-        dom.jumpTodayBtn.hidden = !(isDayView && state.selectedDay !== todayKey);
+        const isViewingToday = state.selectedDateIso === todayIso;
+        dom.jumpTodayBtn.hidden = isGoalsView || isViewingToday;
         dom.toggleTaskFormBtn.hidden = isGoalsView;
         if (isGoalsView && !dom.taskForm.hidden) {
           closeTaskForm();
         }
 
+        populateDaySelect(weekDays);
+        renderCalendarHeader(selectedDate, weekDays);
         renderProgress();
-        renderDayTabs();
+        renderDayTabs(weekDays);
 
         if (isDayView) {
-          renderDayView();
+          renderDayView(weekDays);
         } else if (isWeekView) {
-          renderWeekView();
+          renderWeekView(weekDays);
         } else {
           renderGoalsView();
         }
@@ -2162,8 +2481,35 @@
         });
 
         dom.jumpTodayBtn.addEventListener('click', () => {
+          const today = getTodayDate();
           state.activeView = 'day';
-          state.selectedDay = getTodayKey();
+          state.selectedDateIso = formatIsoDate(today);
+          state.selectedDay = getDayKeyFromDate(today);
+          saveState();
+          render();
+        });
+
+        dom.prevWeekBtn.addEventListener('click', () => {
+          const target = addDays(getSelectedDate(), -7);
+          state.selectedDateIso = formatIsoDate(target);
+          state.selectedDay = getDayKeyFromDate(target);
+          saveState();
+          render();
+        });
+
+        dom.nextWeekBtn.addEventListener('click', () => {
+          const target = addDays(getSelectedDate(), 7);
+          state.selectedDateIso = formatIsoDate(target);
+          state.selectedDay = getDayKeyFromDate(target);
+          saveState();
+          render();
+        });
+
+        dom.datePickerInput.addEventListener('change', (event) => {
+          const picked = parseIsoDate(event.target.value);
+          if (!picked) return;
+          state.selectedDateIso = formatIsoDate(picked);
+          state.selectedDay = getDayKeyFromDate(picked);
           saveState();
           render();
         });
@@ -2225,6 +2571,8 @@
           const btn = event.target.closest('[data-day-key]');
           if (!btn) return;
           state.selectedDay = btn.getAttribute('data-day-key');
+          const dayIso = btn.getAttribute('data-day-iso');
+          if (dayIso) state.selectedDateIso = dayIso;
           saveState();
           render();
         });
@@ -2267,6 +2615,8 @@
           if (openDayBtn) {
             state.activeView = 'day';
             state.selectedDay = openDayBtn.getAttribute('data-open-day');
+            const openIso = openDayBtn.getAttribute('data-open-iso');
+            if (openIso) state.selectedDateIso = openIso;
             saveState();
             render();
             return;
