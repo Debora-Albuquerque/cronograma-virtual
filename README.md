@@ -1,4 +1,4 @@
-# 🗓️ Cronograma de Férias — Dezembro (Widget macOS)
+# 🗓️ Cronograma & Agenda Anual (Widget macOS)
 
 <div align="left">
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
@@ -9,24 +9,28 @@
 
 <br />
 
-Painel/widget pessoal minimalista inspirado na estética de **widgets do macOS**, desenvolvido em **arquivo único (`index.html`)** com HTML5, CSS3 e JavaScript puro para acompanhar estudos, desenvolvimento de SaaS, treinos e descanso durante o mês de dezembro.
+Painel/agenda pessoal minimalista inspirado na estética de **widgets do macOS**, desenvolvido em **arquivo único (`index.html`)** com HTML5, CSS3 e JavaScript puro para uso durante o ano todo — acompanhando automaticamente a transição entre o período de férias (dezembro a 03/02) e o cronograma mensal (a partir de 04/02).
 
 ---
 
 ## ✨ Funcionalidades
 
 - **Visual macOS Widget:** superfícies translúcidas (`backdrop-filter`), sombras suaves, tipografia nativa SF Pro e alternância entre **Dark Mode** (padrão) e **Light Mode** salva no `localStorage`.
+- **Calendário Anual & Título Dinâmico:** exibe datas reais de **Segunda a Domingo** (incluindo semanas de virada de mês/ano, como dezembro → janeiro), navegação por semanas (`‹` / `›`), seletor *Ir para data* e mudança automática do título:
+  - **01/12 a 03/02:** `Cronograma de Férias • <Mês>` (ex.: *Dezembro*, *Janeiro*, *Fevereiro*)
+  - **A partir de 04/02:** `Cronograma Mensal • <Mês>` (ex.: *Fevereiro*, *Março*, ..., *Novembro*)
 - **Cabeçalho Inteligente:** saudação dinâmica conforme o horário do dia (*Bom dia*, *Boa tarde*, *Boa noite*), data atual formatada em português, **Barra de Progresso Geral da Semana** e **Barra de Progresso do Dia Atual**.
-- **Cronograma Semanal:** abas de **Segunda a Domingo** com detecção e destaque automático do dia atual, botão *Ir para hoje* e visão **Semana Completa**.
+- **Agenda por Data & Horário:** agendamento de tarefas/compromissos para qualquer data do ano com horário opcional, edição, exclusão, opção de carregar a rotina base em semanas mensais e reset isolado por semana.
 - **Tags Coloridas por Categoria:**
   - `CS50 Harvard` (Azul)
   - `SaaS Prato em Ordem` (Verde Esmeralda)
   - `Cursos Alura / DIO` (Roxo)
+  - `Faculdade / ADS` (Índigo)
   - `Academia` (Laranja)
+  - `Compromissos & Pessoal` (Rosa)
   - `Leitura & Descanso` (Teal / Ciano)
-- **Gerenciamento de Tarefas:** formulário rápido para adicionar novas tarefas personalizadas, edição de tarefas, exclusão de itens extras e modal de confirmação para **Resetar Semana**.
-- **Aba Metas de Dezembro:** checklist macro do mês com barra de progresso própria e persistência independente (preservada ao resetar a semana).
-- **Offline-First & Persistência Local:** todo o estado (checkboxes diários e mensais, tarefas extras, aba selecionada e tema) é salvo automaticamente no `localStorage`, sem dependências externas.
+- **Metas Mensais Dinâmicas (`Metas de <Mês>`):** checklist macro independente por mês (`YYYY-MM`), com navegação entre meses, barra de progresso própria e persistência preservada ao resetar semanas.
+- **Offline-First & Persistência Local:** todo o estado (semanas, datas, metas mensais, aba selecionada e tema) é salvo automaticamente no `localStorage`, sem dependências externas.
 
 ---
 
@@ -50,6 +54,8 @@ O projeto foi construído de forma incremental usando branches dedicadas por fun
 - `feat/cronograma-semanal`: abas dos dias da semana, visão Semana Completa, tags por categoria e `localStorage`
 - `feat/gerenciamento-e-progresso`: barras de progresso, criação/edição/exclusão de tarefas e reset semanal com confirmação
 - `feat/metas-dezembro`: aba dedicada com checklist macro de dezembro e barra de progresso própria
+- `feat/calendario-anual-e-titulo`: calendário anual com datas reais da semana, navegação de datas e transição automática de título (*Férias* até 03/02 → *Mensal* a partir de 04/02)
+- `feat/agenda-por-data-e-metas-mensais`: agenda persistida por semana/data com horário opcional, categorias anuais e metas mensais independentes por mês
 
 ---
 
