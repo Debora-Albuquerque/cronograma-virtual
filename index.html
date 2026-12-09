@@ -18,23 +18,23 @@
       --transition-smooth: 220ms cubic-bezier(0.22, 1, 0.36, 1);
 
       /* Category Accent Tokens */
-      --cat-cs50: #0A84FF;
+      --cat-cs50: #3B9EFF;
       --cat-cs50-bg: rgba(10, 132, 255, 0.14);
       --cat-cs50-border: rgba(10, 132, 255, 0.28);
 
-      --cat-saas: #10B981;
+      --cat-saas: #34D399;
       --cat-saas-bg: rgba(16, 185, 129, 0.14);
       --cat-saas-border: rgba(16, 185, 129, 0.28);
 
-      --cat-cursos: #A855F7;
+      --cat-cursos: #C084FC;
       --cat-cursos-bg: rgba(168, 85, 247, 0.14);
       --cat-cursos-border: rgba(168, 85, 247, 0.28);
 
-      --cat-academia: #F97316;
+      --cat-academia: #FB923C;
       --cat-academia-bg: rgba(249, 115, 22, 0.14);
       --cat-academia-border: rgba(249, 115, 22, 0.28);
 
-      --cat-descanso: #14B8A6;
+      --cat-descanso: #2DD4BF;
       --cat-descanso-bg: rgba(20, 184, 166, 0.14);
       --cat-descanso-border: rgba(20, 184, 166, 0.28);
     }
@@ -48,9 +48,11 @@
 
       --surface-widget: rgba(24, 26, 32, 0.78);
       --surface-elevated: rgba(36, 39, 48, 0.72);
-      --surface-card: rgba(38, 41, 51, 0.62);
+      --surface-card: rgba(38, 41, 51, 0.58);
       --surface-card-hover: rgba(48, 52, 65, 0.78);
-      --surface-subtle: rgba(255, 255, 255, 0.05);
+      --surface-subtle: rgba(255, 255, 255, 0.055);
+      --surface-segment: rgba(12, 14, 18, 0.55);
+      --surface-segment-active: rgba(255, 255, 255, 0.12);
       --surface-input: rgba(18, 20, 26, 0.75);
 
       --border-hairline: rgba(255, 255, 255, 0.09);
@@ -61,6 +63,7 @@
       --text-tertiary: #6E768A;
 
       --accent-primary: #0A84FF;
+      --accent-primary-soft: rgba(10, 132, 255, 0.16);
       --accent-success: #30D158;
       --accent-danger: #FF453A;
 
@@ -68,7 +71,7 @@
         0 24px 60px rgba(0, 0, 0, 0.55),
         0 2px 12px rgba(0, 0, 0, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.20);
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.18);
     }
 
     /* Light Mode */
@@ -78,11 +81,13 @@
       --bg-glow-2: rgba(16, 185, 129, 0.12);
       --bg-glow-3: rgba(168, 85, 247, 0.09);
 
-      --surface-widget: rgba(255, 255, 255, 0.78);
-      --surface-elevated: rgba(255, 255, 255, 0.88);
-      --surface-card: rgba(255, 255, 255, 0.72);
-      --surface-card-hover: rgba(255, 255, 255, 0.96);
+      --surface-widget: rgba(255, 255, 255, 0.80);
+      --surface-elevated: rgba(255, 255, 255, 0.90);
+      --surface-card: rgba(255, 255, 255, 0.74);
+      --surface-card-hover: rgba(255, 255, 255, 0.98);
       --surface-subtle: rgba(15, 23, 42, 0.045);
+      --surface-segment: rgba(15, 23, 42, 0.06);
+      --surface-segment-active: #FFFFFF;
       --surface-input: rgba(244, 246, 250, 0.9);
 
       --border-hairline: rgba(15, 23, 42, 0.08);
@@ -93,6 +98,7 @@
       --text-tertiary: #6B7280;
 
       --accent-primary: #007AFF;
+      --accent-primary-soft: rgba(0, 122, 255, 0.12);
       --accent-success: #248A3D;
       --accent-danger: #D70015;
 
@@ -152,7 +158,7 @@
 
     .widget-shell {
       width: 100%;
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       background: var(--surface-widget);
       backdrop-filter: blur(28px) saturate(180%);
@@ -187,17 +193,11 @@
       min-width: 0;
     }
 
-    .badge-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-    }
-
     .widget-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      width: fit-content;
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.03em;
@@ -229,9 +229,6 @@
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .header-actions {
@@ -282,20 +279,443 @@
 
     /* Main Workspace Body */
     .widget-body {
-      padding: 22px 26px 26px;
+      padding: 20px 26px 26px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    .placeholder-surface {
-      background: var(--surface-card);
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-card);
-      padding: 28px 20px;
-      text-align: center;
+    /* Navigation Bar */
+    .nav-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-segment);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+    }
+
+    .segment-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
       color: var(--text-secondary);
-      font-size: 0.92rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-smooth), color var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .segment-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .segment-btn.is-active {
+      background: var(--surface-segment-active);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+    }
+
+    .segment-btn:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .segment-btn svg {
+      width: 15px;
+      height: 15px;
+      opacity: 0.85;
+    }
+
+    .today-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--cat-cs50-border);
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-smooth), transform 140ms ease;
+    }
+
+    .today-jump-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .today-jump-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Day Tabs Strip */
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .day-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      cursor: pointer;
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth), transform 140ms ease, box-shadow var(--transition-smooth);
+    }
+
+    .day-tab:hover {
+      background: var(--surface-card-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .day-tab:active {
+      transform: scale(0.97);
+    }
+
+    .day-tab:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .day-tab.is-today {
+      border-color: var(--cat-cs50-border);
+    }
+
+    .day-tab.is-active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(10, 132, 255, 0.28);
+    }
+
+    .day-tab-short {
+      font-size: 0.84rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .day-tab-count {
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.78;
+    }
+
+    .day-tab-today-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    .day-tab.is-active .day-tab-today-dot {
+      background: #FFFFFF;
+    }
+
+    /* Section Header */
+    .day-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .day-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .today-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 650;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      border: 1px solid var(--cat-cs50-border);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .day-counter {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Task Cards List */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .task-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-card);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), transform 160ms ease, opacity var(--transition-smooth);
+    }
+
+    .task-card:hover {
+      background: var(--surface-card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .task-card.is-done {
+      opacity: 0.72;
+    }
+
+    .task-checkbox-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .task-checkbox-input {
+      position: absolute;
+      opacity: 0;
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .task-checkbox-visual {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.8px solid var(--border-strong);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), transform 140ms ease, color var(--transition-smooth);
+    }
+
+    .task-checkbox-input:focus-visible + .task-checkbox-visual {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .task-checkbox-input:checked + .task-checkbox-visual {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: #FFFFFF;
+      transform: scale(1.02);
+    }
+
+    .task-checkbox-visual svg {
+      width: 13px;
+      height: 13px;
+      stroke-width: 2.8;
+    }
+
+    .task-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-title {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.4;
+      word-break: break-word;
+      transition: color var(--transition-smooth);
+    }
+
+    .task-card.is-done .task-title {
+      text-decoration: line-through;
+      color: var(--text-tertiary);
+    }
+
+    .task-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .period-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .category-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+    }
+
+    .category-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .cat-cs50 {
+      color: var(--cat-cs50);
+      background: var(--cat-cs50-bg);
+      border-color: var(--cat-cs50-border);
+    }
+
+    .cat-saas {
+      color: var(--cat-saas);
+      background: var(--cat-saas-bg);
+      border-color: var(--cat-saas-border);
+    }
+
+    .cat-cursos {
+      color: var(--cat-cursos);
+      background: var(--cat-cursos-bg);
+      border-color: var(--cat-cursos-border);
+    }
+
+    .cat-academia {
+      color: var(--cat-academia);
+      background: var(--cat-academia-bg);
+      border-color: var(--cat-academia-border);
+    }
+
+    .cat-descanso {
+      color: var(--cat-descanso);
+      background: var(--cat-descanso-bg);
+      border-color: var(--cat-descanso-border);
+    }
+
+    /* Full Week View */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .week-day-group {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .week-day-group.is-today {
+      border-color: var(--cat-cs50-border);
+      box-shadow: inset 0 0 0 1px var(--cat-cs50-border);
+    }
+
+    .week-day-group.is-full-span {
+      grid-column: 1 / -1;
+    }
+
+    .week-day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .week-day-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .week-day-btn:hover {
+      color: var(--accent-primary);
+    }
+
+    .week-day-group .task-card {
+      padding: 11px 12px;
+      gap: 11px;
+    }
+
+    .week-day-group .task-title {
+      font-size: 0.87rem;
     }
 
     /* Footer */
@@ -317,6 +737,16 @@
       gap: 6px;
     }
 
+    @media (max-width: 760px) {
+      .week-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .week-day-group.is-full-span {
+        grid-column: auto;
+      }
+    }
+
     @media (max-width: 600px) {
       .widget-header,
       .widget-body {
@@ -335,6 +765,19 @@
       .icon-btn {
         padding: 0 10px;
       }
+
+      .day-tabs {
+        gap: 5px;
+      }
+
+      .day-tab {
+        padding: 8px 3px;
+        border-radius: 12px;
+      }
+
+      .day-tab-short {
+        font-size: 0.76rem;
+      }
     }
   </style>
 </head>
@@ -343,12 +786,10 @@
     <header class="widget-header">
       <div class="header-top">
         <div class="greeting-block">
-          <div class="badge-row">
-            <span class="widget-badge">
-              <span class="status-dot" aria-hidden="true"></span>
-              Cronograma de Férias • Dezembro
-            </span>
-          </div>
+          <span class="widget-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Cronograma de Férias • Dezembro
+          </span>
           <h1 class="greeting-title" id="greetingTitle">Olá!</h1>
           <p class="current-date" id="currentDate">Carregando data...</p>
         </div>
@@ -362,16 +803,41 @@
             title="Alternar tema"
           >
             <span id="themeIcon" aria-hidden="true"></span>
-            <span class="theme-label" id="themeLabel">Modo Claro</span>
+            <span class="theme-label" id="themeLabel">Claro</span>
           </button>
         </div>
       </div>
     </header>
 
     <main class="widget-body" id="widgetBody">
-      <section class="placeholder-surface">
-        Estrutura base do widget macOS configurada com sucesso. Pronto para integrar o cronograma semanal.
-      </section>
+      <div class="nav-toolbar">
+        <div class="segmented-control" role="tablist" aria-label="Modo de visualização">
+          <button type="button" class="segment-btn is-active" id="viewDayBtn" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="3"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            Dia a Dia
+          </button>
+          <button type="button" class="segment-btn" id="viewWeekBtn" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            Semana Completa
+          </button>
+        </div>
+
+        <button type="button" class="today-jump-btn" id="jumpTodayBtn" hidden>
+          Ir para hoje
+        </button>
+      </div>
+
+      <nav class="day-tabs" id="dayTabs" aria-label="Dias da semana"></nav>
+
+      <section id="scheduleContainer" aria-live="polite"></section>
     </main>
 
     <footer class="widget-footer">
@@ -385,12 +851,70 @@
       'use strict';
 
       const STORAGE_KEYS = {
-        theme: 'cronograma_dezembro_theme_v1'
+        theme: 'cronograma_dezembro_theme_v1',
+        state: 'cronograma_dezembro_state_v1'
       };
+
+      const DAYS = [
+        { key: 'seg', short: 'Seg', label: 'Segunda-feira', jsDay: 1 },
+        { key: 'ter', short: 'Ter', label: 'Terça-feira', jsDay: 2 },
+        { key: 'qua', short: 'Qua', label: 'Quarta-feira', jsDay: 3 },
+        { key: 'qui', short: 'Qui', label: 'Quinta-feira', jsDay: 4 },
+        { key: 'sex', short: 'Sex', label: 'Sexta-feira', jsDay: 5 },
+        { key: 'sab', short: 'Sáb', label: 'Sábado', jsDay: 6 },
+        { key: 'dom', short: 'Dom', label: 'Domingo', jsDay: 0 }
+      ];
+
+      const CATEGORIES = {
+        cs50: { label: 'CS50 Harvard', className: 'cat-cs50' },
+        saas: { label: 'SaaS Prato em Ordem', className: 'cat-saas' },
+        cursos: { label: 'Cursos Alura / DIO', className: 'cat-cursos' },
+        academia: { label: 'Academia', className: 'cat-academia' },
+        descanso: { label: 'Leitura & Descanso', className: 'cat-descanso' }
+      };
+
+      const DEFAULT_TASKS = [
+        // Segunda-feira
+        { id: 'seg-1', day: 'seg', period: 'Manhã', category: 'cs50', title: 'Assistir 1h30 da aula atual + anotações', done: false, isDefault: true },
+        { id: 'seg-2', day: 'seg', period: 'Tarde', category: 'saas', title: 'Desenvolver funcionalidades principais', done: false, isDefault: true },
+        { id: 'seg-3', day: 'seg', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
+        { id: 'seg-4', day: 'seg', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
+
+        // Terça-feira
+        { id: 'ter-1', day: 'ter', period: 'Manhã', category: 'cursos', title: 'Avançar no curso da semana (Alura: SDD ou Dev FullStack)', done: false, isDefault: true },
+        { id: 'ter-2', day: 'ter', period: 'Tarde', category: 'saas', title: 'Ajustes de UX, regras de negócio e listas/alertas', done: false, isDefault: true },
+        { id: 'ter-3', day: 'ter', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
+        { id: 'ter-4', day: 'ter', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
+
+        // Quarta-feira
+        { id: 'qua-1', day: 'qua', period: 'Manhã', category: 'cs50', title: 'Concluir aula da semana (1h30) + exercícios práticos', done: false, isDefault: true },
+        { id: 'qua-2', day: 'qua', period: 'Tarde', category: 'cursos', title: 'Avançar no curso da DIO (Criar Assistente de IA ou Java com IA)', done: false, isDefault: true },
+        { id: 'qua-3', day: 'qua', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
+        { id: 'qua-4', day: 'qua', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
+
+        // Quinta-feira
+        { id: 'qui-1', day: 'qui', period: 'Manhã', category: 'cursos', title: 'Avançar no curso da Alura (Power Automate ou Dev FullStack)', done: false, isDefault: true },
+        { id: 'qui-2', day: 'qui', period: 'Tarde', category: 'saas', title: 'Testes, revisão de fluxo e preparação para lançamento', done: false, isDefault: true },
+        { id: 'qui-3', day: 'qui', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
+        { id: 'qui-4', day: 'qui', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
+
+        // Sexta-feira
+        { id: 'sex-1', day: 'sex', period: 'Manhã', category: 'cs50', title: 'Iniciar próxima aula (~1h30) ou revisar exercícios', done: false, isDefault: true },
+        { id: 'sex-2', day: 'sex', period: 'Tarde', category: 'cursos', title: 'Bloco livre entre os cursos da Alura ou DIO em andamento', done: false, isDefault: true },
+        { id: 'sex-3', day: 'sex', period: 'Noite', category: 'descanso', title: 'Noite livre para descanso, lazer e leitura', done: false, isDefault: true },
+
+        // Sábado
+        { id: 'sab-1', day: 'sab', period: 'Manhã', category: 'saas', title: 'Sprint leve de polimento e melhorias visuais', done: false, isDefault: true },
+        { id: 'sab-2', day: 'sab', period: 'Tarde', category: 'descanso', title: 'Leitura por prazer + tempo livre / família', done: false, isDefault: true },
+
+        // Domingo
+        { id: 'dom-1', day: 'dom', period: 'Dia Todo', category: 'descanso', title: 'Folga total do cronograma técnico (descanso, violão, família e leitura livre)', done: false, isDefault: true }
+      ];
 
       const ICONS = {
         sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`,
-        moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+        moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+        check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
       };
 
       const dom = {
@@ -400,8 +924,70 @@
         themeToggle: document.getElementById('themeToggle'),
         themeIcon: document.getElementById('themeIcon'),
         themeLabel: document.getElementById('themeLabel'),
-        footerClock: document.getElementById('footerClock')
+        footerClock: document.getElementById('footerClock'),
+        viewDayBtn: document.getElementById('viewDayBtn'),
+        viewWeekBtn: document.getElementById('viewWeekBtn'),
+        jumpTodayBtn: document.getElementById('jumpTodayBtn'),
+        dayTabs: document.getElementById('dayTabs'),
+        scheduleContainer: document.getElementById('scheduleContainer')
       };
+
+      function getTodayKey() {
+        const jsDay = new Date().getDay();
+        const found = DAYS.find((d) => d.jsDay === jsDay);
+        return found ? found.key : 'seg';
+      }
+
+      function cloneDefaultTasks() {
+        return DEFAULT_TASKS.map((t) => ({ ...t }));
+      }
+
+      function loadState() {
+        const todayKey = getTodayKey();
+        const fallback = {
+          tasks: cloneDefaultTasks(),
+          activeView: 'day',
+          selectedDay: todayKey
+        };
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.state);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+
+          const validDays = new Set(DAYS.map((d) => d.key));
+          const tasks = Array.isArray(parsed.tasks) && parsed.tasks.length > 0
+            ? parsed.tasks
+            : cloneDefaultTasks();
+
+          return {
+            tasks,
+            activeView: parsed.activeView === 'week' ? 'week' : 'day',
+            selectedDay: validDays.has(parsed.selectedDay) ? parsed.selectedDay : todayKey
+          };
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.state, JSON.stringify(state));
+        } catch {
+          // Ignore storage errors
+        }
+      }
+
+      let state = loadState();
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
       function readTheme() {
         try {
@@ -416,7 +1002,7 @@
         try {
           localStorage.setItem(STORAGE_KEYS.theme, theme);
         } catch {
-          // Ignore storage quota / privacy mode errors
+          // Ignore storage errors
         }
       }
 
@@ -466,16 +1052,209 @@
         }
       }
 
-      function init() {
-        applyTheme(readTheme());
-        updateGreetingAndDate();
-        setInterval(updateGreetingAndDate, 30000);
+      function getTasksByDay(dayKey) {
+        return state.tasks.filter((t) => t.day === dayKey);
+      }
 
+      function renderTaskCard(task) {
+        const cat = CATEGORIES[task.category] || CATEGORIES.descanso;
+        const checkedAttr = task.done ? 'checked' : '';
+        const doneClass = task.done ? 'is-done' : '';
+
+        return `
+          <li>
+            <label class="task-card ${doneClass}" data-task-id="${escapeHtml(task.id)}">
+              <span class="task-checkbox-wrap">
+                <input
+                  type="checkbox"
+                  class="task-checkbox-input"
+                  data-toggle-task="${escapeHtml(task.id)}"
+                  ${checkedAttr}
+                />
+                <span class="task-checkbox-visual" aria-hidden="true">${ICONS.check}</span>
+              </span>
+              <span class="task-content">
+                <span class="task-title">${escapeHtml(task.title)}</span>
+                <span class="task-meta">
+                  <span class="period-pill">${escapeHtml(task.period)}</span>
+                  <span class="category-tag ${cat.className}">
+                    <span class="category-dot" aria-hidden="true"></span>
+                    ${escapeHtml(cat.label)}
+                  </span>
+                </span>
+              </span>
+            </label>
+          </li>
+        `;
+      }
+
+      function renderDayTabs() {
+        const todayKey = getTodayKey();
+        const showTabs = state.activeView === 'day';
+        dom.dayTabs.hidden = !showTabs;
+
+        if (!showTabs) return;
+
+        dom.dayTabs.innerHTML = DAYS.map((day) => {
+          const dayTasks = getTasksByDay(day.key);
+          const doneCount = dayTasks.filter((t) => t.done).length;
+          const isToday = day.key === todayKey;
+          const isActive = day.key === state.selectedDay;
+
+          return `
+            <button
+              type="button"
+              class="day-tab ${isActive ? 'is-active' : ''} ${isToday ? 'is-today' : ''}"
+              data-day-key="${day.key}"
+              aria-pressed="${isActive}"
+              title="${day.label}${isToday ? ' (Hoje)' : ''}"
+            >
+              ${isToday ? '<span class="day-tab-today-dot" aria-hidden="true"></span>' : ''}
+              <span class="day-tab-short">${day.short}</span>
+              <span class="day-tab-count">${doneCount}/${dayTasks.length}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderDayView() {
+        const todayKey = getTodayKey();
+        const dayMeta = DAYS.find((d) => d.key === state.selectedDay) || DAYS[0];
+        const dayTasks = getTasksByDay(dayMeta.key);
+        const doneCount = dayTasks.filter((t) => t.done).length;
+        const isToday = dayMeta.key === todayKey;
+
+        dom.scheduleContainer.innerHTML = `
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="day-section-header">
+              <div class="day-title-group">
+                <h2 class="day-heading">${dayMeta.label}</h2>
+                ${isToday ? '<span class="today-pill">Hoje</span>' : ''}
+              </div>
+              <span class="day-counter">${doneCount} de ${dayTasks.length} concluídas</span>
+            </div>
+            <ul class="task-list">
+              ${dayTasks.map(renderTaskCard).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      function renderWeekView() {
+        const todayKey = getTodayKey();
+
+        dom.scheduleContainer.innerHTML = `
+          <div class="week-grid">
+            ${DAYS.map((day) => {
+              const dayTasks = getTasksByDay(day.key);
+              const doneCount = dayTasks.filter((t) => t.done).length;
+              const isToday = day.key === todayKey;
+              const fullSpan = day.key === 'dom' ? 'is-full-span' : '';
+
+              return `
+                <article class="week-day-group ${isToday ? 'is-today' : ''} ${fullSpan}">
+                  <header class="week-day-header">
+                    <button type="button" class="week-day-btn" data-open-day="${day.key}" title="Abrir aba de ${day.label}">
+                      <span>${day.label}</span>
+                      ${isToday ? '<span class="today-pill">Hoje</span>' : ''}
+                    </button>
+                    <span class="day-counter">${doneCount}/${dayTasks.length}</span>
+                  </header>
+                  <ul class="task-list">
+                    ${dayTasks.map(renderTaskCard).join('')}
+                  </ul>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function render() {
+        const todayKey = getTodayKey();
+        const isDayView = state.activeView === 'day';
+
+        dom.viewDayBtn.classList.toggle('is-active', isDayView);
+        dom.viewDayBtn.setAttribute('aria-selected', String(isDayView));
+
+        dom.viewWeekBtn.classList.toggle('is-active', !isDayView);
+        dom.viewWeekBtn.setAttribute('aria-selected', String(!isDayView));
+
+        dom.jumpTodayBtn.hidden = !(isDayView && state.selectedDay !== todayKey);
+
+        renderDayTabs();
+
+        if (isDayView) {
+          renderDayView();
+        } else {
+          renderWeekView();
+        }
+      }
+
+      function toggleTask(taskId) {
+        const target = state.tasks.find((t) => t.id === taskId);
+        if (!target) return;
+        target.done = !target.done;
+        saveState();
+        render();
+      }
+
+      function bindEvents() {
         dom.themeToggle.addEventListener('click', () => {
           const next = dom.root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           applyTheme(next);
           saveTheme(next);
         });
+
+        dom.viewDayBtn.addEventListener('click', () => {
+          state.activeView = 'day';
+          saveState();
+          render();
+        });
+
+        dom.viewWeekBtn.addEventListener('click', () => {
+          state.activeView = 'week';
+          saveState();
+          render();
+        });
+
+        dom.jumpTodayBtn.addEventListener('click', () => {
+          state.activeView = 'day';
+          state.selectedDay = getTodayKey();
+          saveState();
+          render();
+        });
+
+        dom.dayTabs.addEventListener('click', (event) => {
+          const btn = event.target.closest('[data-day-key]');
+          if (!btn) return;
+          state.selectedDay = btn.getAttribute('data-day-key');
+          saveState();
+          render();
+        });
+
+        dom.scheduleContainer.addEventListener('change', (event) => {
+          const checkbox = event.target.closest('[data-toggle-task]');
+          if (!checkbox) return;
+          toggleTask(checkbox.getAttribute('data-toggle-task'));
+        });
+
+        dom.scheduleContainer.addEventListener('click', (event) => {
+          const openDayBtn = event.target.closest('[data-open-day]');
+          if (!openDayBtn) return;
+          state.activeView = 'day';
+          state.selectedDay = openDayBtn.getAttribute('data-open-day');
+          saveState();
+          render();
+        });
+      }
+
+      function init() {
+        applyTheme(readTheme());
+        updateGreetingAndDate();
+        setInterval(updateGreetingAndDate, 30000);
+        bindEvents();
+        render();
       }
 
       init();
