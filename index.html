@@ -1820,13 +1820,6 @@
           <button type="button" class="today-jump-btn" id="jumpTodayBtn" hidden>
             Ir para hoje
           </button>
-          <button type="button" class="icon-btn" id="toggleCategoriesManagerBtn" title="Inserir ou remover categorias">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
-              <line x1="7" y1="7" x2="7.01" y2="7"/>
-            </svg>
-            Personalize suas categorias
-          </button>
           <button type="button" class="primary-btn" id="toggleTaskFormBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 5v14M5 12h14"/>
@@ -2072,7 +2065,6 @@
         viewGoalsBtn: document.getElementById('viewGoalsBtn'),
         goalsTabLabel: document.getElementById('goalsTabLabel'),
         jumpTodayBtn: document.getElementById('jumpTodayBtn'),
-        toggleCategoriesManagerBtn: document.getElementById('toggleCategoriesManagerBtn'),
         categoriesManagerPanel: document.getElementById('categoriesManagerPanel'),
         closeCategoriesManagerBtn: document.getElementById('closeCategoriesManagerBtn'),
         doneCategoriesManagerBtn: document.getElementById('doneCategoriesManagerBtn'),
@@ -2987,6 +2979,7 @@
       function closeTaskForm() {
         editingTaskId = null;
         editingTaskWeekIso = null;
+        closeCategoriesManager();
         dom.taskForm.hidden = true;
         dom.taskForm.reset();
       }
@@ -3074,15 +3067,13 @@
           render();
         });
 
-        dom.toggleCategoriesManagerBtn.addEventListener('click', () => {
+        dom.openCategoriesFromFormBtn.addEventListener('click', () => {
           if (dom.categoriesManagerPanel.hidden) {
             openCategoriesManager();
           } else {
             closeCategoriesManager();
           }
         });
-
-        dom.openCategoriesFromFormBtn.addEventListener('click', openCategoriesManager);
         dom.closeCategoriesManagerBtn.addEventListener('click', closeCategoriesManager);
         dom.doneCategoriesManagerBtn.addEventListener('click', closeCategoriesManager);
         dom.restoreDefaultCategoriesBtn.addEventListener('click', restoreDefaultCategories);
