@@ -373,7 +373,7 @@
       background: linear-gradient(90deg, #A855F7 0%, #0A84FF 55%, #10B981 100%);
     }
 
-    /* Metas de Dezembro View */
+    /* Metas Mensais View */
     .goals-wrapper {
       display: flex;
       flex-direction: column;
@@ -1775,7 +1775,7 @@
               <circle cx="12" cy="12" r="5"/>
               <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
             </svg>
-            <span id="goalsTabLabel">Metas de Dezembro</span>
+            <span id="goalsTabLabel">Metas do Mês</span>
           </button>
         </div>
 
@@ -1804,7 +1804,7 @@
               type="text"
               id="taskTitleInput"
               class="form-input"
-              placeholder="Ex.: Revisar exercícios do CS50, entrega da faculdade ou consulta"
+              placeholder="Ex.: Revisar conteúdo, reunião de projeto ou treino"
               maxlength="160"
               required
             />
@@ -1907,7 +1907,7 @@
       </p>
       <label class="modal-option">
         <input type="checkbox" id="resetRemoveCustomCheck" />
-        <span>Restaurar apenas os itens padrão desta semana (remover extras)</span>
+        <span>Remover também todas as tarefas desta semana</span>
       </label>
       <div class="modal-actions">
         <button type="button" class="icon-btn" id="cancelResetBtn">Cancelar</button>
@@ -1923,8 +1923,8 @@
       'use strict';
 
       const STORAGE_KEYS = {
-        theme: 'cronograma_dezembro_theme_v1',
-        state: 'cronograma_dezembro_state_v1'
+        theme: 'cronograma_virtual_theme_v1',
+        state: 'cronograma_virtual_state_v1'
       };
 
       const DAYS = [
@@ -1938,13 +1938,11 @@
       ];
 
       const CATEGORIES = {
-        cs50: { label: 'CS50 Harvard', className: 'cat-cs50' },
-        saas: { label: 'SaaS Prato em Ordem', className: 'cat-saas' },
-        cursos: { label: 'Cursos Alura / DIO', className: 'cat-cursos' },
-        faculdade: { label: 'Faculdade / ADS', className: 'cat-faculdade' },
-        academia: { label: 'Academia', className: 'cat-academia' },
-        pessoal: { label: 'Compromissos & Pessoal', className: 'cat-pessoal' },
-        descanso: { label: 'Leitura & Descanso', className: 'cat-descanso' }
+        estudos: { label: 'Estudos', className: 'cat-cs50' },
+        trabalho: { label: 'Trabalho & Projetos', className: 'cat-saas' },
+        saude: { label: 'Saúde & Treino', className: 'cat-academia' },
+        pessoal: { label: 'Pessoal & Compromissos', className: 'cat-pessoal' },
+        lazer: { label: 'Lazer & Descanso', className: 'cat-descanso' }
       };
 
       const CATEGORY_COLOR_PALETTE = [
@@ -1966,52 +1964,29 @@
         'Dia Todo': 4
       };
 
-      const DEFAULT_TASKS = [
-        // Segunda-feira
-        { id: 'seg-1', day: 'seg', period: 'Manhã', category: 'cs50', title: 'Assistir 1h30 da aula atual + anotações', done: false, isDefault: true },
-        { id: 'seg-2', day: 'seg', period: 'Tarde', category: 'saas', title: 'Desenvolver funcionalidades principais', done: false, isDefault: true },
-        { id: 'seg-3', day: 'seg', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
-        { id: 'seg-4', day: 'seg', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
+      function createInitialExampleTask(todayDate) {
+        return {
+          id: 'example-task-1',
+          day: getDayKeyFromDate(todayDate),
+          dateIso: formatIsoDate(todayDate),
+          time: '09:00',
+          period: 'Manhã',
+          category: 'estudos',
+          title: 'Exemplo: clique no círculo para concluir, no lápis para editar, na lixeira para remover ou em "+ Nova tarefa" para criar as suas',
+          done: false,
+          isExample: true
+        };
+      }
 
-        // Terça-feira
-        { id: 'ter-1', day: 'ter', period: 'Manhã', category: 'cursos', title: 'Avançar no curso da semana (Alura: SDD ou Dev FullStack)', done: false, isDefault: true },
-        { id: 'ter-2', day: 'ter', period: 'Tarde', category: 'saas', title: 'Ajustes de UX, regras de negócio e listas/alertas', done: false, isDefault: true },
-        { id: 'ter-3', day: 'ter', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
-        { id: 'ter-4', day: 'ter', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
-
-        // Quarta-feira
-        { id: 'qua-1', day: 'qua', period: 'Manhã', category: 'cs50', title: 'Concluir aula da semana (1h30) + exercícios práticos', done: false, isDefault: true },
-        { id: 'qua-2', day: 'qua', period: 'Tarde', category: 'cursos', title: 'Avançar no curso da DIO (Criar Assistente de IA ou Java com IA)', done: false, isDefault: true },
-        { id: 'qua-3', day: 'qua', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
-        { id: 'qua-4', day: 'qua', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
-
-        // Quinta-feira
-        { id: 'qui-1', day: 'qui', period: 'Manhã', category: 'cursos', title: 'Avançar no curso da Alura (Power Automate ou Dev FullStack)', done: false, isDefault: true },
-        { id: 'qui-2', day: 'qui', period: 'Tarde', category: 'saas', title: 'Testes, revisão de fluxo e preparação para lançamento', done: false, isDefault: true },
-        { id: 'qui-3', day: 'qui', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
-        { id: 'qui-4', day: 'qui', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
-
-        // Sexta-feira
-        { id: 'sex-1', day: 'sex', period: 'Manhã', category: 'cs50', title: 'Iniciar próxima aula (~1h30) ou revisar exercícios', done: false, isDefault: true },
-        { id: 'sex-2', day: 'sex', period: 'Tarde', category: 'cursos', title: 'Bloco livre entre os cursos da Alura ou DIO em andamento', done: false, isDefault: true },
-        { id: 'sex-3', day: 'sex', period: 'Noite', category: 'descanso', title: 'Noite livre para descanso, lazer e leitura', done: false, isDefault: true },
-
-        // Sábado
-        { id: 'sab-1', day: 'sab', period: 'Manhã', category: 'saas', title: 'Sprint leve de polimento e melhorias visuais', done: false, isDefault: true },
-        { id: 'sab-2', day: 'sab', period: 'Tarde', category: 'descanso', title: 'Leitura por prazer + tempo livre / família', done: false, isDefault: true },
-
-        // Domingo
-        { id: 'dom-1', day: 'dom', period: 'Dia Todo', category: 'descanso', title: 'Folga total do cronograma técnico (descanso, violão, família e leitura livre)', done: false, isDefault: true }
-      ];
-
-      const DEFAULT_GOALS = [
-        { id: 'goal-1', category: 'cs50', title: 'Avançar no CS50 de Harvard até pelo menos a Aula 5', done: false, isDefault: true },
-        { id: 'goal-2', category: 'saas', title: 'Finalizar o fluxo principal e preparar o lançamento do SaaS de introdução alimentar', done: false, isDefault: true },
-        { id: 'goal-3', category: 'cursos', title: 'Concluir o curso de SDD (Alura)', done: false, isDefault: true },
-        { id: 'goal-4', category: 'cursos', title: 'Concluir o curso de Criar Assistente de IA (DIO)', done: false, isDefault: true },
-        { id: 'goal-5', category: 'cursos', title: 'Avançar nos cursos de Power Automate, Dev FullStack (Alura) e Java com IA (DIO)', done: false, isDefault: true },
-        { id: 'goal-6', category: 'descanso', title: 'Aproveitar os dias de folga de Natal (24 e 25/12) e Ano Novo (31/12) sem culpa', done: false, isDefault: true }
-      ];
+      function createInitialExampleGoal() {
+        return {
+          id: 'example-goal-1',
+          category: 'trabalho',
+          title: 'Exemplo de meta mensal: adicione seus objetivos do mês no campo abaixo e acompanhe o progresso',
+          done: false,
+          isExample: true
+        };
+      }
 
       const ICONS = {
         sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`,
@@ -2079,7 +2054,7 @@
       let editingTaskId = null;
       let editingTaskWeekIso = null;
       let selectedNewCategoryColor = CATEGORY_COLOR_PALETTE[0].hex;
-      let lastValidTaskCategory = 'saas';
+      let lastValidTaskCategory = 'estudos';
       let toastTimer = null;
       let lastKnownTodayIso = '';
 
@@ -2212,34 +2187,6 @@
         return formatIsoDate(getMondayOfWeek(date));
       }
 
-      function buildDefaultTasksForWeek(weekStartIso, forceAllDays = false) {
-        const start = parseIsoDate(weekStartIso) || getMondayOfWeek(getTodayDate());
-        const weekDays = getWeekDays(start);
-        const generated = [];
-
-        weekDays.forEach((dayMeta) => {
-          if (!forceAllDays && !isVacationActive()) return;
-          const dayDefaults = DEFAULT_TASKS.filter((t) => t.day === dayMeta.key);
-          dayDefaults.forEach((t) => {
-            generated.push({
-              ...t,
-              id: `${weekStartIso}-${t.id}`,
-              dateIso: dayMeta.iso,
-              time: ''
-            });
-          });
-        });
-
-        return generated;
-      }
-
-      function cloneDefaultGoalsForMonth(monthKey) {
-        if (monthKey.endsWith('-12')) {
-          return DEFAULT_GOALS.map((g) => ({ ...g }));
-        }
-        return [];
-      }
-
       function loadState() {
         const todayDate = getTodayDate();
         const todayIso = formatIsoDate(todayDate);
@@ -2249,10 +2196,10 @@
 
         const fallback = {
           weeks: {
-            [currentWeekIso]: buildDefaultTasksForWeek(currentWeekIso)
+            [currentWeekIso]: [createInitialExampleTask(todayDate)]
           },
           goalsByMonth: {
-            [currentMonthKey]: cloneDefaultGoalsForMonth(currentMonthKey)
+            [currentMonthKey]: [createInitialExampleGoal()]
           },
           customCategories: [],
           isVacationMode: false,
@@ -2270,25 +2217,9 @@
           const validViews = new Set(['day', 'week', 'goals']);
 
           const weeks = parsed.weeks && typeof parsed.weeks === 'object' ? { ...parsed.weeks } : {};
-          // Migração automática do formato v1 (state.tasks -> state.weeks[currentWeekIso])
-          if (Object.keys(weeks).length === 0 && Array.isArray(parsed.tasks) && parsed.tasks.length > 0) {
-            const currentWeekDays = getWeekDays(todayDate);
-            const dayToIso = Object.fromEntries(currentWeekDays.map((d) => [d.key, d.iso]));
-            weeks[currentWeekIso] = parsed.tasks.map((t) => ({
-              ...t,
-              dateIso: t.dateIso || dayToIso[t.day] || todayIso,
-              time: t.time || ''
-            }));
-          }
-
           const goalsByMonth = parsed.goalsByMonth && typeof parsed.goalsByMonth === 'object'
             ? { ...parsed.goalsByMonth }
             : {};
-          // Migração automática do formato v1 (state.goals -> state.goalsByMonth[YYYY-12])
-          if (Object.keys(goalsByMonth).length === 0 && Array.isArray(parsed.goals) && parsed.goals.length > 0) {
-            const decKey = `${todayDate.getFullYear()}-12`;
-            goalsByMonth[decKey] = parsed.goals;
-          }
 
           const parsedDate = parseIsoDate(parsed.selectedDateIso);
           const selectedDateIso = parsedDate ? formatIsoDate(parsedDate) : todayIso;
@@ -2316,14 +2247,14 @@
 
       function getWeekTasks(weekStartIso) {
         if (!Array.isArray(state.weeks[weekStartIso])) {
-          state.weeks[weekStartIso] = buildDefaultTasksForWeek(weekStartIso);
+          state.weeks[weekStartIso] = [];
         }
         return state.weeks[weekStartIso];
       }
 
       function getMonthGoals(monthKey) {
         if (!Array.isArray(state.goalsByMonth[monthKey])) {
-          state.goalsByMonth[monthKey] = cloneDefaultGoalsForMonth(monthKey);
+          state.goalsByMonth[monthKey] = [];
         }
         return state.goalsByMonth[monthKey];
       }
@@ -2503,7 +2434,7 @@
             isCustom: true
           };
         }
-        return { id: 'descanso', ...CATEGORIES.descanso, isCustom: false };
+        return { id: 'lazer', ...CATEGORIES.lazer, isCustom: false };
       }
 
       function getPaletteColor(hex) {
@@ -2544,10 +2475,10 @@
       }
 
       function populateCategorySelect(selectedValue = null) {
-        const targetVal = selectedValue || dom.taskCategorySelect.value || lastValidTaskCategory || 'saas';
+        const targetVal = selectedValue || dom.taskCategorySelect.value || lastValidTaskCategory || 'estudos';
         dom.taskCategorySelect.innerHTML = renderCategoryOptionsHtml(true);
         const exists = getAllCategories().some((c) => c.id === targetVal);
-        const finalVal = exists ? targetVal : 'saas';
+        const finalVal = exists ? targetVal : 'estudos';
         dom.taskCategorySelect.value = finalVal;
         lastValidTaskCategory = finalVal;
       }
@@ -2647,7 +2578,7 @@
         const timePill = task.time
           ? `<span class="time-pill">${escapeHtml(task.time)}</span>`
           : '';
-        const customBadge = task.isDefault ? '' : '<span class="custom-pill">Agendada</span>';
+        const customBadge = task.isExample ? '<span class="custom-pill">Exemplo</span>' : '';
 
         return `
           <li>
@@ -2756,7 +2687,6 @@
               <p>Nenhum compromisso agendado para <strong>${dayMeta.label}, ${dayMeta.fullDateLabel}</strong>.</p>
               <div class="empty-state-actions">
                 <button type="button" class="primary-btn" data-quick-add-day="true">Agendar neste dia</button>
-                <button type="button" class="icon-btn" data-load-template-week="${escapeHtml(weekStartIso)}">Carregar rotina base na semana</button>
               </div>
             </div>
           `;
@@ -2776,20 +2706,7 @@
       }
 
       function renderWeekView(weekDays, weekStartIso) {
-        const weekTasks = getWeekTasks(weekStartIso);
-        const loadTemplateBanner = weekTasks.length === 0
-          ? `
-            <div class="empty-state" style="margin-bottom: 14px;">
-              <p>Esta semana está livre no seu cronograma. Você pode agendar compromissos ou carregar sua rotina base.</p>
-              <div class="empty-state-actions">
-                <button type="button" class="icon-btn" data-load-template-week="${escapeHtml(weekStartIso)}">Carregar rotina base nesta semana</button>
-              </div>
-            </div>
-          `
-          : '';
-
         dom.scheduleContainer.innerHTML = `
-          ${loadTemplateBanner}
           <div class="week-grid">
             ${weekDays.map((day) => {
               const dayTasks = getTasksByDay(weekStartIso, day.key);
@@ -2833,7 +2750,7 @@
               ${goals.map((goal) => {
                 const checkedAttr = goal.done ? 'checked' : '';
                 const doneClass = goal.done ? 'is-done' : '';
-                const customBadge = goal.isDefault ? '' : '<span class="custom-pill">Meta</span>';
+                const customBadge = goal.isExample ? '<span class="custom-pill">Exemplo</span>' : '';
 
                 return `
                   <li>
@@ -2989,7 +2906,7 @@
           dom.taskDateInput.value = state.selectedDateIso || getTodayIso();
           dom.taskTimeInput.value = '';
           dom.taskPeriodSelect.value = 'Manhã';
-          populateCategorySelect(isVacationActive() ? 'descanso' : 'faculdade');
+          populateCategorySelect(isVacationActive() ? 'lazer' : 'estudos');
         }
 
         closeCategoryCreator();
@@ -3057,9 +2974,9 @@
 
       function performResetWeek() {
         const weekIso = getWeekStartIso(getSelectedDate());
-        const removeCustom = dom.resetRemoveCustomCheck.checked;
-        if (removeCustom) {
-          state.weeks[weekIso] = buildDefaultTasksForWeek(weekIso);
+        const clearAll = dom.resetRemoveCustomCheck.checked;
+        if (clearAll) {
+          state.weeks[weekIso] = [];
         } else {
           state.weeks[weekIso] = getWeekTasks(weekIso).map((t) => ({ ...t, done: false }));
         }
@@ -3067,7 +2984,7 @@
         closeResetModal();
         saveState();
         render();
-        showToast(removeCustom ? 'Semana restaurada para o padrão' : 'Semana resetada com sucesso');
+        showToast(clearAll ? 'Tarefas da semana removidas' : 'Semana resetada com sucesso');
       }
 
       function toggleVacationMode() {
@@ -3307,10 +3224,10 @@
           const monthKey = event.target.getAttribute('data-month-key') || getMonthKey(getSelectedDate());
           getMonthGoals(monthKey).push({
             id: `goal-custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            category: select ? select.value : 'descanso',
+            category: select ? select.value : 'pessoal',
             title,
             done: false,
-            isDefault: false
+            isExample: false
           });
           saveState();
           render();
@@ -3321,20 +3238,6 @@
           const quickAddBtn = event.target.closest('[data-quick-add-day]');
           if (quickAddBtn) {
             openTaskForm(null);
-            return;
-          }
-
-          const loadTemplateBtn = event.target.closest('[data-load-template-week]');
-          if (loadTemplateBtn) {
-            const weekIso = loadTemplateBtn.getAttribute('data-load-template-week');
-            if (weekIso) {
-              const existing = getWeekTasks(weekIso);
-              const template = buildDefaultTasksForWeek(weekIso, true);
-              state.weeks[weekIso] = [...existing, ...template];
-              saveState();
-              render();
-              showToast('Rotina base carregada nesta semana');
-            }
             return;
           }
 
@@ -3401,7 +3304,7 @@
 
       function init() {
         applyTheme(readTheme());
-        populateCategorySelect('saas');
+        populateCategorySelect('estudos');
         renderCategoryCreatorControls();
         updateGreetingAndDate();
         setInterval(updateGreetingAndDate, 30000);
