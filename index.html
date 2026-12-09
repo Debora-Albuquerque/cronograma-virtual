@@ -1537,6 +1537,11 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      animation: panelSlideIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-sheet.is-wide {
+      max-width: 520px;
     }
 
     .modal-title {
@@ -1829,36 +1834,6 @@
         </div>
       </div>
 
-      <section class="categories-manager-panel" id="categoriesManagerPanel" aria-label="Personalize suas categorias" hidden>
-        <div class="task-form-header">
-          <div>
-            <span class="task-form-title">Personalize suas categorias</span>
-            <p class="categories-empty-hint" style="margin-top: 2px;">Adicione novas categorias com cor ou clique no × para remover qualquer uma (inclusive as iniciais).</p>
-          </div>
-          <button type="button" class="inline-link-btn" id="closeCategoriesManagerBtn">Fechar</button>
-        </div>
-
-        <div class="category-creator-row">
-          <input
-            type="text"
-            id="newCategoryNameInput"
-            class="form-input"
-            placeholder="Nome da nova categoria (ex.: Inglês, Finanças, Faculdade...)"
-            maxlength="40"
-            aria-label="Nome da nova categoria"
-          />
-          <div class="color-swatches" id="categoryColorSwatches" role="radiogroup" aria-label="Cor da nova categoria"></div>
-          <button type="button" class="primary-btn" id="createCategoryBtn" style="height: 35px; padding: 0 14px;">Adicionar</button>
-        </div>
-
-        <div class="custom-cat-chips" id="allCategoriesList"></div>
-
-        <div class="categories-manager-footer">
-          <button type="button" class="inline-link-btn" id="restoreDefaultCategoriesBtn">Restaurar categorias iniciais</button>
-          <button type="button" class="icon-btn" id="doneCategoriesManagerBtn" style="height: 32px;">Concluir</button>
-        </div>
-      </section>
-
       <form class="task-form-panel" id="taskForm" hidden>
         <div class="task-form-header">
           <span class="task-form-title" id="taskFormHeading">Agendar tarefa / compromisso</span>
@@ -1943,6 +1918,39 @@
       <span class="footer-pill">Offline-first • Salvo automaticamente no navegador</span>
       <span id="footerClock" aria-live="off"></span>
     </footer>
+  </div>
+
+  <!-- Modal Flutuante: Personalize suas categorias -->
+  <div class="modal-backdrop" id="categoriesManagerPanel" role="dialog" aria-modal="true" aria-labelledby="categoriesModalTitle" hidden>
+    <div class="modal-sheet is-wide">
+      <div class="task-form-header">
+        <div>
+          <h2 class="modal-title" id="categoriesModalTitle">Personalize suas categorias</h2>
+          <p class="categories-empty-hint" style="margin-top: 3px;">Adicione novas categorias com cor ou clique no × para remover qualquer uma (inclusive as iniciais).</p>
+        </div>
+        <button type="button" class="inline-link-btn" id="closeCategoriesManagerBtn">Fechar</button>
+      </div>
+
+      <div class="category-creator-row">
+        <input
+          type="text"
+          id="newCategoryNameInput"
+          class="form-input"
+          placeholder="Nome da nova categoria (ex.: Inglês, Finanças, Faculdade...)"
+          maxlength="40"
+          aria-label="Nome da nova categoria"
+        />
+        <div class="color-swatches" id="categoryColorSwatches" role="radiogroup" aria-label="Cor da nova categoria"></div>
+        <button type="button" class="primary-btn" id="createCategoryBtn" style="height: 35px; padding: 0 14px;">Adicionar</button>
+      </div>
+
+      <div class="custom-cat-chips" id="allCategoriesList"></div>
+
+      <div class="categories-manager-footer">
+        <button type="button" class="inline-link-btn" id="restoreDefaultCategoriesBtn">Restaurar categorias iniciais</button>
+        <button type="button" class="primary-btn" id="doneCategoriesManagerBtn" style="height: 34px;">Concluir</button>
+      </div>
+    </div>
   </div>
 
   <!-- Modal de Confirmação: Resetar Semana -->
@@ -2562,7 +2570,6 @@
         renderCategoriesManager();
         dom.categoriesManagerPanel.hidden = false;
         dom.newCategoryNameInput.focus();
-        dom.categoriesManagerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
       function closeCategoriesManager() {
@@ -3077,6 +3084,10 @@
         dom.closeCategoriesManagerBtn.addEventListener('click', closeCategoriesManager);
         dom.doneCategoriesManagerBtn.addEventListener('click', closeCategoriesManager);
         dom.restoreDefaultCategoriesBtn.addEventListener('click', restoreDefaultCategories);
+
+        dom.categoriesManagerPanel.addEventListener('click', (event) => {
+          if (event.target === dom.categoriesManagerPanel) closeCategoriesManager();
+        });
 
         dom.taskCategorySelect.addEventListener('change', () => {
           if (dom.taskCategorySelect.value === '__manage__') {
