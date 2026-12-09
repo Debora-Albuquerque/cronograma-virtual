@@ -1188,6 +1188,43 @@
       border-color: var(--custom-cat-border);
     }
 
+    .category-tag.is-neutral-cat {
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border-color: var(--border-hairline);
+    }
+
+    .categories-manager-panel {
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+      animation: panelSlideIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .categories-manager-panel[hidden] {
+      display: none;
+    }
+
+    .categories-manager-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .categories-empty-hint {
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+    }
+
     /* Inline Custom Category Creator */
     .label-row {
       display: flex;
@@ -1783,6 +1820,13 @@
           <button type="button" class="today-jump-btn" id="jumpTodayBtn" hidden>
             Ir para hoje
           </button>
+          <button type="button" class="icon-btn" id="toggleCategoriesManagerBtn" title="Inserir ou remover categorias">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+            Personalize suas categorias
+          </button>
           <button type="button" class="primary-btn" id="toggleTaskFormBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 5v14M5 12h14"/>
@@ -1791,6 +1835,36 @@
           </button>
         </div>
       </div>
+
+      <section class="categories-manager-panel" id="categoriesManagerPanel" aria-label="Personalize suas categorias" hidden>
+        <div class="task-form-header">
+          <div>
+            <span class="task-form-title">Personalize suas categorias</span>
+            <p class="categories-empty-hint" style="margin-top: 2px;">Adicione novas categorias com cor ou clique no × para remover qualquer uma (inclusive as iniciais).</p>
+          </div>
+          <button type="button" class="inline-link-btn" id="closeCategoriesManagerBtn">Fechar</button>
+        </div>
+
+        <div class="category-creator-row">
+          <input
+            type="text"
+            id="newCategoryNameInput"
+            class="form-input"
+            placeholder="Nome da nova categoria (ex.: Inglês, Finanças, Faculdade...)"
+            maxlength="40"
+            aria-label="Nome da nova categoria"
+          />
+          <div class="color-swatches" id="categoryColorSwatches" role="radiogroup" aria-label="Cor da nova categoria"></div>
+          <button type="button" class="primary-btn" id="createCategoryBtn" style="height: 35px; padding: 0 14px;">Adicionar</button>
+        </div>
+
+        <div class="custom-cat-chips" id="allCategoriesList"></div>
+
+        <div class="categories-manager-footer">
+          <button type="button" class="inline-link-btn" id="restoreDefaultCategoriesBtn">Restaurar categorias iniciais</button>
+          <button type="button" class="icon-btn" id="doneCategoriesManagerBtn" style="height: 32px;">Concluir</button>
+        </div>
+      </section>
 
       <form class="task-form-panel" id="taskForm" hidden>
         <div class="task-form-header">
@@ -1833,29 +1907,9 @@
           <div class="form-field">
             <div class="label-row">
               <label class="form-label" for="taskCategorySelect">Categoria</label>
-              <button type="button" class="inline-link-btn" id="toggleNewCategoryBtn">+ Nova categoria</button>
+              <button type="button" class="inline-link-btn" id="openCategoriesFromFormBtn">Personalizar</button>
             </div>
             <select id="taskCategorySelect" class="form-select"></select>
-          </div>
-
-          <div class="category-creator" id="categoryCreatorPanel" hidden>
-            <div class="label-row">
-              <span class="form-label">Criar nova categoria personalizada</span>
-              <button type="button" class="inline-link-btn" id="closeCategoryCreatorBtn">Fechar</button>
-            </div>
-            <div class="category-creator-row">
-              <input
-                type="text"
-                id="newCategoryNameInput"
-                class="form-input"
-                placeholder="Ex.: Inglês, Saúde, Finanças, Projetos..."
-                maxlength="40"
-                aria-label="Nome da nova categoria"
-              />
-              <div class="color-swatches" id="categoryColorSwatches" role="radiogroup" aria-label="Cor da nova categoria"></div>
-              <button type="button" class="primary-btn" id="createCategoryBtn" style="height: 35px; padding: 0 12px;">Criar categoria</button>
-            </div>
-            <div class="custom-cat-chips" id="customCategoriesList" hidden></div>
           </div>
         </div>
 
@@ -1937,13 +1991,13 @@
         { key: 'dom', short: 'Dom', label: 'Domingo', jsDay: 0 }
       ];
 
-      const CATEGORIES = {
-        estudos: { label: 'Estudos', className: 'cat-cs50' },
-        trabalho: { label: 'Trabalho & Projetos', className: 'cat-saas' },
-        saude: { label: 'Saúde & Treino', className: 'cat-academia' },
-        pessoal: { label: 'Pessoal & Compromissos', className: 'cat-pessoal' },
-        lazer: { label: 'Lazer & Descanso', className: 'cat-descanso' }
-      };
+      const DEFAULT_CATEGORIES = [
+        { id: 'estudos', label: 'Estudos', color: '#3B82F6' },
+        { id: 'trabalho', label: 'Trabalho & Projetos', color: '#10B981' },
+        { id: 'saude', label: 'Saúde & Treino', color: '#F97316' },
+        { id: 'pessoal', label: 'Pessoal & Compromissos', color: '#EC4899' },
+        { id: 'lazer', label: 'Lazer & Descanso', color: '#06B6D4' }
+      ];
 
       const CATEGORY_COLOR_PALETTE = [
         { name: 'Azul', hex: '#3B82F6', lightHex: '#1D4ED8', rgb: '59, 130, 246' },
@@ -2018,6 +2072,12 @@
         viewGoalsBtn: document.getElementById('viewGoalsBtn'),
         goalsTabLabel: document.getElementById('goalsTabLabel'),
         jumpTodayBtn: document.getElementById('jumpTodayBtn'),
+        toggleCategoriesManagerBtn: document.getElementById('toggleCategoriesManagerBtn'),
+        categoriesManagerPanel: document.getElementById('categoriesManagerPanel'),
+        closeCategoriesManagerBtn: document.getElementById('closeCategoriesManagerBtn'),
+        doneCategoriesManagerBtn: document.getElementById('doneCategoriesManagerBtn'),
+        restoreDefaultCategoriesBtn: document.getElementById('restoreDefaultCategoriesBtn'),
+        allCategoriesList: document.getElementById('allCategoriesList'),
         toggleTaskFormBtn: document.getElementById('toggleTaskFormBtn'),
         calendarBar: document.getElementById('calendarBar'),
         prevWeekBtn: document.getElementById('prevWeekBtn'),
@@ -2032,13 +2092,10 @@
         taskTimeInput: document.getElementById('taskTimeInput'),
         taskPeriodSelect: document.getElementById('taskPeriodSelect'),
         taskCategorySelect: document.getElementById('taskCategorySelect'),
-        toggleNewCategoryBtn: document.getElementById('toggleNewCategoryBtn'),
-        closeCategoryCreatorBtn: document.getElementById('closeCategoryCreatorBtn'),
-        categoryCreatorPanel: document.getElementById('categoryCreatorPanel'),
+        openCategoriesFromFormBtn: document.getElementById('openCategoriesFromFormBtn'),
         newCategoryNameInput: document.getElementById('newCategoryNameInput'),
         categoryColorSwatches: document.getElementById('categoryColorSwatches'),
         createCategoryBtn: document.getElementById('createCategoryBtn'),
-        customCategoriesList: document.getElementById('customCategoriesList'),
         cancelTaskFormBtn: document.getElementById('cancelTaskFormBtn'),
         submitTaskFormBtn: document.getElementById('submitTaskFormBtn'),
         dayTabs: document.getElementById('dayTabs'),
@@ -2187,6 +2244,10 @@
         return formatIsoDate(getMondayOfWeek(date));
       }
 
+      function cloneDefaultCategories() {
+        return DEFAULT_CATEGORIES.map((c) => ({ ...c }));
+      }
+
       function loadState() {
         const todayDate = getTodayDate();
         const todayIso = formatIsoDate(todayDate);
@@ -2201,7 +2262,7 @@
           goalsByMonth: {
             [currentMonthKey]: [createInitialExampleGoal()]
           },
-          customCategories: [],
+          categories: cloneDefaultCategories(),
           isVacationMode: false,
           activeView: 'day',
           selectedDay: todayKey,
@@ -2227,14 +2288,20 @@
             ? getDayKeyFromDate(parsedDate)
             : (validDays.has(parsed.selectedDay) ? parsed.selectedDay : todayKey);
 
-          const customCategories = Array.isArray(parsed.customCategories)
-            ? parsed.customCategories.filter((c) => c && c.id && c.label)
-            : [];
+          let categories;
+          if (Array.isArray(parsed.categories)) {
+            categories = parsed.categories.filter((c) => c && c.id && c.label);
+          } else {
+            const legacyCustom = Array.isArray(parsed.customCategories)
+              ? parsed.customCategories.filter((c) => c && c.id && c.label)
+              : [];
+            categories = [...cloneDefaultCategories(), ...legacyCustom];
+          }
 
           return {
             weeks,
             goalsByMonth,
-            customCategories,
+            categories,
             isVacationMode: Boolean(parsed.isVacationMode),
             activeView: validViews.has(parsed.activeView) ? parsed.activeView : 'day',
             selectedDay,
@@ -2403,38 +2470,20 @@
       }
 
       function getAllCategories() {
-        const list = Object.entries(CATEGORIES).map(([id, meta]) => ({
-          id,
-          label: meta.label,
-          className: meta.className,
-          isCustom: false
-        }));
-        const custom = Array.isArray(state.customCategories) ? state.customCategories : [];
-        custom.forEach((c) => {
-          list.push({
-            id: c.id,
-            label: c.label,
-            color: c.color || CATEGORY_COLOR_PALETTE[0].hex,
-            isCustom: true
-          });
-        });
-        return list;
+        return Array.isArray(state.categories) ? state.categories : [];
       }
 
       function getCategoryById(categoryId) {
-        if (CATEGORIES[categoryId]) {
-          return { id: categoryId, ...CATEGORIES[categoryId], isCustom: false };
-        }
-        const custom = (state.customCategories || []).find((c) => c.id === categoryId);
-        if (custom) {
+        const found = getAllCategories().find((c) => c.id === categoryId);
+        if (found) {
           return {
-            id: custom.id,
-            label: custom.label,
-            color: custom.color || CATEGORY_COLOR_PALETTE[0].hex,
-            isCustom: true
+            id: found.id,
+            label: found.label,
+            color: found.color || CATEGORY_COLOR_PALETTE[0].hex,
+            isMissing: false
           };
         }
-        return { id: 'lazer', ...CATEGORIES.lazer, isCustom: false };
+        return { id: '', label: 'Sem categoria', color: null, isMissing: true };
       }
 
       function getPaletteColor(hex) {
@@ -2443,9 +2492,9 @@
 
       function renderCategoryBadge(categoryId, extraContent = '') {
         const cat = getCategoryById(categoryId);
-        if (!cat.isCustom) {
+        if (cat.isMissing) {
           return `
-            <span class="category-tag ${cat.className}">
+            <span class="category-tag is-neutral-cat">
               <span class="category-dot" aria-hidden="true"></span>
               ${escapeHtml(cat.label)}${extraContent}
             </span>
@@ -2464,26 +2513,28 @@
         `;
       }
 
-      function renderCategoryOptionsHtml(includeAddNew = false) {
+      function renderCategoryOptionsHtml(includeManage = false) {
         const all = getAllCategories();
-        const options = all
-          .map((cat) => `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</option>`)
-          .join('');
-        return includeAddNew
-          ? `${options}<option value="__new__">+ Criar nova categoria...</option>`
+        const options = all.length > 0
+          ? all.map((cat) => `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</option>`).join('')
+          : '<option value="">Sem categoria</option>';
+        return includeManage
+          ? `${options}<option value="__manage__">⚙ Personalize suas categorias...</option>`
           : options;
       }
 
       function populateCategorySelect(selectedValue = null) {
-        const targetVal = selectedValue || dom.taskCategorySelect.value || lastValidTaskCategory || 'estudos';
+        const all = getAllCategories();
+        const firstId = all[0] ? all[0].id : '';
+        const targetVal = selectedValue !== null ? selectedValue : (dom.taskCategorySelect.value || lastValidTaskCategory || firstId);
         dom.taskCategorySelect.innerHTML = renderCategoryOptionsHtml(true);
-        const exists = getAllCategories().some((c) => c.id === targetVal);
-        const finalVal = exists ? targetVal : 'estudos';
+        const exists = all.some((c) => c.id === targetVal);
+        const finalVal = exists ? targetVal : firstId;
         dom.taskCategorySelect.value = finalVal;
         lastValidTaskCategory = finalVal;
       }
 
-      function renderCategoryCreatorControls() {
+      function renderCategoriesManager() {
         dom.categoryColorSwatches.innerHTML = CATEGORY_COLOR_PALETTE.map((c) => {
           const selected = c.hex === selectedNewCategoryColor;
           return `
@@ -2500,35 +2551,34 @@
           `;
         }).join('');
 
-        const custom = state.customCategories || [];
-        if (custom.length === 0) {
-          dom.customCategoriesList.hidden = true;
-          dom.customCategoriesList.innerHTML = '';
+        const all = getAllCategories();
+        if (all.length === 0) {
+          dom.allCategoriesList.innerHTML = '<span class="categories-empty-hint">Nenhuma categoria cadastrada. Adicione uma acima ou restaure as categorias iniciais.</span>';
         } else {
-          dom.customCategoriesList.hidden = false;
-          dom.customCategoriesList.innerHTML = custom
+          dom.allCategoriesList.innerHTML = all
             .map((c) =>
               renderCategoryBadge(
                 c.id,
-                `<button type="button" class="custom-cat-chip-remove" data-remove-custom-cat="${escapeHtml(c.id)}" aria-label="Remover categoria ${escapeHtml(c.label)}" title="Remover categoria">×</button>`
+                `<button type="button" class="custom-cat-chip-remove" data-remove-cat="${escapeHtml(c.id)}" aria-label="Excluir categoria ${escapeHtml(c.label)}" title="Excluir categoria">×</button>`
               )
             )
             .join('');
         }
       }
 
-      function openCategoryCreator() {
-        renderCategoryCreatorControls();
-        dom.categoryCreatorPanel.hidden = false;
+      function openCategoriesManager() {
+        renderCategoriesManager();
+        dom.categoriesManagerPanel.hidden = false;
         dom.newCategoryNameInput.focus();
+        dom.categoriesManagerPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      function closeCategoryCreator() {
-        dom.categoryCreatorPanel.hidden = true;
+      function closeCategoriesManager() {
+        dom.categoriesManagerPanel.hidden = true;
         dom.newCategoryNameInput.value = '';
       }
 
-      function createCustomCategory() {
+      function createCategory() {
         const label = dom.newCategoryNameInput.value.trim();
         if (!label) {
           dom.newCategoryNameInput.focus();
@@ -2539,37 +2589,57 @@
         );
         if (duplicate) {
           populateCategorySelect(duplicate.id);
-          closeCategoryCreator();
-          showToast(`Categoria "${duplicate.label}" selecionada`);
+          dom.newCategoryNameInput.value = '';
+          showToast(`Categoria "${duplicate.label}" já existe`);
           return;
         }
         const newCat = {
-          id: `custom-cat-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          id: `cat-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           label,
           color: selectedNewCategoryColor
         };
-        if (!Array.isArray(state.customCategories)) state.customCategories = [];
-        state.customCategories.push(newCat);
+        if (!Array.isArray(state.categories)) state.categories = [];
+        state.categories.push(newCat);
         saveState();
         populateCategorySelect(newCat.id);
-        renderCategoryCreatorControls();
+        renderCategoriesManager();
         dom.newCategoryNameInput.value = '';
-        dom.categoryCreatorPanel.hidden = true;
+        dom.newCategoryNameInput.focus();
         render();
-        showToast(`Categoria "${label}" criada`);
+        showToast(`Categoria "${label}" adicionada`);
       }
 
-      function removeCustomCategory(catId) {
-        if (!Array.isArray(state.customCategories)) return;
-        const idx = state.customCategories.findIndex((c) => c.id === catId);
+      function removeCategory(catId) {
+        if (!Array.isArray(state.categories)) return;
+        const idx = state.categories.findIndex((c) => c.id === catId);
         if (idx === -1) return;
-        const removedLabel = state.customCategories[idx].label;
-        state.customCategories.splice(idx, 1);
+        const removedLabel = state.categories[idx].label;
+        state.categories.splice(idx, 1);
         saveState();
-        populateCategorySelect(dom.taskCategorySelect.value === catId ? 'pessoal' : dom.taskCategorySelect.value);
-        renderCategoryCreatorControls();
+        populateCategorySelect(dom.taskCategorySelect.value === catId ? '' : dom.taskCategorySelect.value);
+        renderCategoriesManager();
         render();
         showToast(`Categoria "${removedLabel}" removida`);
+      }
+
+      function restoreDefaultCategories() {
+        const existingLower = new Set(getAllCategories().map((c) => c.label.toLowerCase()));
+        let added = 0;
+        DEFAULT_CATEGORIES.forEach((def) => {
+          if (!existingLower.has(def.label.toLowerCase())) {
+            state.categories.push({ ...def });
+            added += 1;
+          }
+        });
+        if (added === 0) {
+          showToast('As categorias iniciais já estão na lista');
+          return;
+        }
+        saveState();
+        populateCategorySelect();
+        renderCategoriesManager();
+        render();
+        showToast('Categorias iniciais restauradas');
       }
 
       function renderTaskCard(task, weekStartIso) {
@@ -2909,7 +2979,6 @@
           populateCategorySelect(isVacationActive() ? 'lazer' : 'estudos');
         }
 
-        closeCategoryCreator();
         dom.taskForm.hidden = false;
         dom.taskTitleInput.focus();
         dom.taskForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2918,7 +2987,6 @@
       function closeTaskForm() {
         editingTaskId = null;
         editingTaskWeekIso = null;
-        closeCategoryCreator();
         dom.taskForm.hidden = true;
         dom.taskForm.reset();
       }
@@ -3002,24 +3070,27 @@
           const next = dom.root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           applyTheme(next);
           saveTheme(next);
-          renderCategoryCreatorControls();
+          renderCategoriesManager();
           render();
         });
 
-        dom.toggleNewCategoryBtn.addEventListener('click', () => {
-          if (dom.categoryCreatorPanel.hidden) {
-            openCategoryCreator();
+        dom.toggleCategoriesManagerBtn.addEventListener('click', () => {
+          if (dom.categoriesManagerPanel.hidden) {
+            openCategoriesManager();
           } else {
-            closeCategoryCreator();
+            closeCategoriesManager();
           }
         });
 
-        dom.closeCategoryCreatorBtn.addEventListener('click', closeCategoryCreator);
+        dom.openCategoriesFromFormBtn.addEventListener('click', openCategoriesManager);
+        dom.closeCategoriesManagerBtn.addEventListener('click', closeCategoriesManager);
+        dom.doneCategoriesManagerBtn.addEventListener('click', closeCategoriesManager);
+        dom.restoreDefaultCategoriesBtn.addEventListener('click', restoreDefaultCategories);
 
         dom.taskCategorySelect.addEventListener('change', () => {
-          if (dom.taskCategorySelect.value === '__new__') {
+          if (dom.taskCategorySelect.value === '__manage__') {
             dom.taskCategorySelect.value = lastValidTaskCategory;
-            openCategoryCreator();
+            openCategoriesManager();
           } else {
             lastValidTaskCategory = dom.taskCategorySelect.value;
           }
@@ -3029,22 +3100,22 @@
           const btn = event.target.closest('[data-pick-cat-color]');
           if (!btn) return;
           selectedNewCategoryColor = btn.getAttribute('data-pick-cat-color');
-          renderCategoryCreatorControls();
+          renderCategoriesManager();
         });
 
-        dom.createCategoryBtn.addEventListener('click', createCustomCategory);
+        dom.createCategoryBtn.addEventListener('click', createCategory);
 
         dom.newCategoryNameInput.addEventListener('keydown', (event) => {
           if (event.key === 'Enter') {
             event.preventDefault();
-            createCustomCategory();
+            createCategory();
           }
         });
 
-        dom.customCategoriesList.addEventListener('click', (event) => {
-          const removeBtn = event.target.closest('[data-remove-custom-cat]');
+        dom.allCategoriesList.addEventListener('click', (event) => {
+          const removeBtn = event.target.closest('[data-remove-cat]');
           if (!removeBtn) return;
-          removeCustomCategory(removeBtn.getAttribute('data-remove-custom-cat'));
+          removeCategory(removeBtn.getAttribute('data-remove-cat'));
         });
 
         dom.resetWeekBtn.addEventListener('click', openResetModal);
@@ -3058,6 +3129,7 @@
         document.addEventListener('keydown', (event) => {
           if (event.key === 'Escape') {
             if (!dom.resetModal.hidden) closeResetModal();
+            else if (!dom.categoriesManagerPanel.hidden) closeCategoriesManager();
             else if (!dom.taskForm.hidden) closeTaskForm();
           }
         });
@@ -3304,8 +3376,8 @@
 
       function init() {
         applyTheme(readTheme());
-        populateCategorySelect('estudos');
-        renderCategoryCreatorControls();
+        populateCategorySelect();
+        renderCategoriesManager();
         updateGreetingAndDate();
         setInterval(updateGreetingAndDate, 30000);
         bindEvents();
