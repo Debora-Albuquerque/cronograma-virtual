@@ -1,6 +1,9 @@
 # 🗓️ Cronograma & Agenda Anual (Widget macOS)
 
 <div align="left">
+  <a href="https://debora-albuquerque.github.io/cronograma_ferias/">
+    <img src="https://img.shields.io/badge/Acessar%20ao%20vivo-0A84FF?style=for-the-badge&logo=githubpages&logoColor=white" alt="Acessar ao vivo no GitHub Pages" />
+  </a>
   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=111827" alt="JavaScript" />
@@ -29,12 +32,16 @@ Painel/agenda pessoal minimalista inspirado na estética de **widgets do macOS**
 
 ## 🚀 Como usar
 
+### 🌐 Acesso online (GitHub Pages)
+- Acesse diretamente pelo navegador: **[Acessar ao vivo](https://debora-albuquerque.github.io/cronograma_ferias/)**
+- *(Opcional no macOS)* Abra o link no **Safari** e selecione **Arquivo → Adicionar ao Dock** para usar como aplicativo/widget nativo (e adicione aos *Itens de Início* para abrir ao ligar o Mac).
+
+### 💻 Uso local (offline)
 1. Clone ou baixe este repositório:
    ```bash
    git clone https://github.com/Debora-Albuquerque/cronograma_ferias.git
    ```
 2. Abra o arquivo `index.html` diretamente no navegador.
-3. *(Opcional no macOS)* Para usar como aplicativo/widget no Dock: abra `index.html` no **Safari** e selecione **Arquivo → Adicionar ao Dock**.
 
 ---
 
