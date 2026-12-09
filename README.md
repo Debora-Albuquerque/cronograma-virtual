@@ -21,14 +21,7 @@ Painel/agenda pessoal minimalista inspirado na estética de **widgets do macOS**
   - **A partir de 04/02:** `Cronograma Mensal • <Mês>` (ex.: *Fevereiro*, *Março*, ..., *Novembro*)
 - **Cabeçalho Inteligente:** saudação dinâmica conforme o horário do dia (*Bom dia*, *Boa tarde*, *Boa noite*), data atual formatada em português, **Barra de Progresso Geral da Semana** e **Barra de Progresso do Dia Atual**.
 - **Agenda por Data & Horário:** agendamento de tarefas/compromissos para qualquer data do ano com horário opcional, edição, exclusão, opção de carregar a rotina base em semanas mensais e reset isolado por semana.
-- **Tags Coloridas por Categoria:**
-  - `CS50 Harvard` (Azul)
-  - `SaaS Prato em Ordem` (Verde Esmeralda)
-  - `Cursos Alura / DIO` (Roxo)
-  - `Faculdade / ADS` (Índigo)
-  - `Academia` (Laranja)
-  - `Compromissos & Pessoal` (Rosa)
-  - `Leitura & Descanso` (Teal / Ciano)
+- **Tags Coloridas & Categorias Personalizadas:** além das 7 categorias preexistentes (`CS50 Harvard`, `SaaS Prato em Ordem`, `Cursos Alura / DIO`, `Faculdade / ADS`, `Academia`, `Compromissos & Pessoal`, `Leitura & Descanso`), permite criar e remover categorias personalizadas com paleta de 9 cores adaptadas aos modos escuro e claro.
 - **Metas Mensais Dinâmicas (`Metas de <Mês>`):** checklist macro independente por mês (`YYYY-MM`), com navegação entre meses, barra de progresso própria e persistência preservada ao resetar semanas.
 - **Offline-First & Persistência Local:** todo o estado (semanas, datas, metas mensais, aba selecionada e tema) é salvo automaticamente no `localStorage`, sem dependências externas.
 
@@ -55,7 +48,7 @@ O projeto foi construído de forma incremental usando branches dedicadas por fun
 - `feat/gerenciamento-e-progresso`: barras de progresso, criação/edição/exclusão de tarefas e reset semanal com confirmação
 - `feat/metas-dezembro`: aba dedicada com checklist macro de dezembro e barra de progresso própria
 - `feat/calendario-anual-e-titulo`: calendário anual com datas reais da semana, navegação de datas e transição automática de título (*Férias* até 03/02 → *Mensal* a partir de 04/02)
-- `feat/agenda-por-data-e-metas-mensais`: agenda persistida por semana/data com horário opcional, categorias anuais e metas mensais independentes por mês
+- `feat/agenda-por-data-e-metas-mensais`: agenda persistida por semana/data com horário opcional, categorias anuais e personalizadas (com paleta de cores) e metas mensais independentes por mês
 
 ---
 
