@@ -373,7 +373,7 @@
       background: linear-gradient(90deg, #A855F7 0%, #0A84FF 55%, #10B981 100%);
     }
 
-    /* Metas de Dezembro View */
+    /* Metas Mensais View */
     .goals-wrapper {
       display: flex;
       flex-direction: column;
@@ -1188,6 +1188,43 @@
       border-color: var(--custom-cat-border);
     }
 
+    .category-tag.is-neutral-cat {
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border-color: var(--border-hairline);
+    }
+
+    .categories-manager-panel {
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+      animation: panelSlideIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .categories-manager-panel[hidden] {
+      display: none;
+    }
+
+    .categories-manager-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .categories-empty-hint {
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+    }
+
     /* Inline Custom Category Creator */
     .label-row {
       display: flex;
@@ -1500,6 +1537,11 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      animation: panelSlideIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-sheet.is-wide {
+      max-width: 520px;
     }
 
     .modal-title {
@@ -1775,7 +1817,7 @@
               <circle cx="12" cy="12" r="5"/>
               <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
             </svg>
-            <span id="goalsTabLabel">Metas de Dezembro</span>
+            <span id="goalsTabLabel">Metas do Mês</span>
           </button>
         </div>
 
@@ -1804,7 +1846,7 @@
               type="text"
               id="taskTitleInput"
               class="form-input"
-              placeholder="Ex.: Revisar exercícios do CS50, entrega da faculdade ou consulta"
+              placeholder="Ex.: Revisar conteúdo, reunião de projeto ou treino"
               maxlength="160"
               required
             />
@@ -1833,29 +1875,9 @@
           <div class="form-field">
             <div class="label-row">
               <label class="form-label" for="taskCategorySelect">Categoria</label>
-              <button type="button" class="inline-link-btn" id="toggleNewCategoryBtn">+ Nova categoria</button>
+              <button type="button" class="inline-link-btn" id="openCategoriesFromFormBtn">Personalizar</button>
             </div>
             <select id="taskCategorySelect" class="form-select"></select>
-          </div>
-
-          <div class="category-creator" id="categoryCreatorPanel" hidden>
-            <div class="label-row">
-              <span class="form-label">Criar nova categoria personalizada</span>
-              <button type="button" class="inline-link-btn" id="closeCategoryCreatorBtn">Fechar</button>
-            </div>
-            <div class="category-creator-row">
-              <input
-                type="text"
-                id="newCategoryNameInput"
-                class="form-input"
-                placeholder="Ex.: Inglês, Saúde, Finanças, Projetos..."
-                maxlength="40"
-                aria-label="Nome da nova categoria"
-              />
-              <div class="color-swatches" id="categoryColorSwatches" role="radiogroup" aria-label="Cor da nova categoria"></div>
-              <button type="button" class="primary-btn" id="createCategoryBtn" style="height: 35px; padding: 0 12px;">Criar categoria</button>
-            </div>
-            <div class="custom-cat-chips" id="customCategoriesList" hidden></div>
           </div>
         </div>
 
@@ -1898,6 +1920,39 @@
     </footer>
   </div>
 
+  <!-- Modal Flutuante: Personalize suas categorias -->
+  <div class="modal-backdrop" id="categoriesManagerPanel" role="dialog" aria-modal="true" aria-labelledby="categoriesModalTitle" hidden>
+    <div class="modal-sheet is-wide">
+      <div class="task-form-header">
+        <div>
+          <h2 class="modal-title" id="categoriesModalTitle">Personalize suas categorias</h2>
+          <p class="categories-empty-hint" style="margin-top: 3px;">Adicione novas categorias com cor ou clique no × para remover qualquer uma (inclusive as iniciais).</p>
+        </div>
+        <button type="button" class="inline-link-btn" id="closeCategoriesManagerBtn">Fechar</button>
+      </div>
+
+      <div class="category-creator-row">
+        <input
+          type="text"
+          id="newCategoryNameInput"
+          class="form-input"
+          placeholder="Nome da nova categoria (ex.: Inglês, Finanças, Faculdade...)"
+          maxlength="40"
+          aria-label="Nome da nova categoria"
+        />
+        <div class="color-swatches" id="categoryColorSwatches" role="radiogroup" aria-label="Cor da nova categoria"></div>
+        <button type="button" class="primary-btn" id="createCategoryBtn" style="height: 35px; padding: 0 14px;">Adicionar</button>
+      </div>
+
+      <div class="custom-cat-chips" id="allCategoriesList"></div>
+
+      <div class="categories-manager-footer">
+        <button type="button" class="inline-link-btn" id="restoreDefaultCategoriesBtn">Restaurar categorias iniciais</button>
+        <button type="button" class="primary-btn" id="doneCategoriesManagerBtn" style="height: 34px;">Concluir</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal de Confirmação: Resetar Semana -->
   <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" hidden>
     <div class="modal-sheet">
@@ -1907,7 +1962,7 @@
       </p>
       <label class="modal-option">
         <input type="checkbox" id="resetRemoveCustomCheck" />
-        <span>Restaurar apenas os itens padrão desta semana (remover extras)</span>
+        <span>Remover também todas as tarefas desta semana</span>
       </label>
       <div class="modal-actions">
         <button type="button" class="icon-btn" id="cancelResetBtn">Cancelar</button>
@@ -1923,8 +1978,8 @@
       'use strict';
 
       const STORAGE_KEYS = {
-        theme: 'cronograma_dezembro_theme_v1',
-        state: 'cronograma_dezembro_state_v1'
+        theme: 'cronograma_virtual_theme_v1',
+        state: 'cronograma_virtual_state_v1'
       };
 
       const DAYS = [
@@ -1937,15 +1992,13 @@
         { key: 'dom', short: 'Dom', label: 'Domingo', jsDay: 0 }
       ];
 
-      const CATEGORIES = {
-        cs50: { label: 'CS50 Harvard', className: 'cat-cs50' },
-        saas: { label: 'SaaS Prato em Ordem', className: 'cat-saas' },
-        cursos: { label: 'Cursos Alura / DIO', className: 'cat-cursos' },
-        faculdade: { label: 'Faculdade / ADS', className: 'cat-faculdade' },
-        academia: { label: 'Academia', className: 'cat-academia' },
-        pessoal: { label: 'Compromissos & Pessoal', className: 'cat-pessoal' },
-        descanso: { label: 'Leitura & Descanso', className: 'cat-descanso' }
-      };
+      const DEFAULT_CATEGORIES = [
+        { id: 'estudos', label: 'Estudos', color: '#3B82F6' },
+        { id: 'trabalho', label: 'Trabalho & Projetos', color: '#10B981' },
+        { id: 'saude', label: 'Saúde & Treino', color: '#F97316' },
+        { id: 'pessoal', label: 'Pessoal & Compromissos', color: '#EC4899' },
+        { id: 'lazer', label: 'Lazer & Descanso', color: '#06B6D4' }
+      ];
 
       const CATEGORY_COLOR_PALETTE = [
         { name: 'Azul', hex: '#3B82F6', lightHex: '#1D4ED8', rgb: '59, 130, 246' },
@@ -1966,52 +2019,29 @@
         'Dia Todo': 4
       };
 
-      const DEFAULT_TASKS = [
-        // Segunda-feira
-        { id: 'seg-1', day: 'seg', period: 'Manhã', category: 'cs50', title: 'Assistir 1h30 da aula atual + anotações', done: false, isDefault: true },
-        { id: 'seg-2', day: 'seg', period: 'Tarde', category: 'saas', title: 'Desenvolver funcionalidades principais', done: false, isDefault: true },
-        { id: 'seg-3', day: 'seg', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
-        { id: 'seg-4', day: 'seg', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
+      function createInitialExampleTask(todayDate) {
+        return {
+          id: 'example-task-1',
+          day: getDayKeyFromDate(todayDate),
+          dateIso: formatIsoDate(todayDate),
+          time: '09:00',
+          period: 'Manhã',
+          category: 'estudos',
+          title: 'Exemplo: clique no círculo para concluir, no lápis para editar, na lixeira para remover ou em "+ Nova tarefa" para criar as suas',
+          done: false,
+          isExample: true
+        };
+      }
 
-        // Terça-feira
-        { id: 'ter-1', day: 'ter', period: 'Manhã', category: 'cursos', title: 'Avançar no curso da semana (Alura: SDD ou Dev FullStack)', done: false, isDefault: true },
-        { id: 'ter-2', day: 'ter', period: 'Tarde', category: 'saas', title: 'Ajustes de UX, regras de negócio e listas/alertas', done: false, isDefault: true },
-        { id: 'ter-3', day: 'ter', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
-        { id: 'ter-4', day: 'ter', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
-
-        // Quarta-feira
-        { id: 'qua-1', day: 'qua', period: 'Manhã', category: 'cs50', title: 'Concluir aula da semana (1h30) + exercícios práticos', done: false, isDefault: true },
-        { id: 'qua-2', day: 'qua', period: 'Tarde', category: 'cursos', title: 'Avançar no curso da DIO (Criar Assistente de IA ou Java com IA)', done: false, isDefault: true },
-        { id: 'qua-3', day: 'qua', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
-        { id: 'qua-4', day: 'qua', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
-
-        // Quinta-feira
-        { id: 'qui-1', day: 'qui', period: 'Manhã', category: 'cursos', title: 'Avançar no curso da Alura (Power Automate ou Dev FullStack)', done: false, isDefault: true },
-        { id: 'qui-2', day: 'qui', period: 'Tarde', category: 'saas', title: 'Testes, revisão de fluxo e preparação para lançamento', done: false, isDefault: true },
-        { id: 'qui-3', day: 'qui', period: 'Noite', category: 'academia', title: 'Treino (~40 min, fora do horário de pico 17h–19h30)', done: false, isDefault: true },
-        { id: 'qui-4', day: 'qui', period: 'Noite', category: 'descanso', title: 'Leitura por lazer e descanso', done: false, isDefault: true },
-
-        // Sexta-feira
-        { id: 'sex-1', day: 'sex', period: 'Manhã', category: 'cs50', title: 'Iniciar próxima aula (~1h30) ou revisar exercícios', done: false, isDefault: true },
-        { id: 'sex-2', day: 'sex', period: 'Tarde', category: 'cursos', title: 'Bloco livre entre os cursos da Alura ou DIO em andamento', done: false, isDefault: true },
-        { id: 'sex-3', day: 'sex', period: 'Noite', category: 'descanso', title: 'Noite livre para descanso, lazer e leitura', done: false, isDefault: true },
-
-        // Sábado
-        { id: 'sab-1', day: 'sab', period: 'Manhã', category: 'saas', title: 'Sprint leve de polimento e melhorias visuais', done: false, isDefault: true },
-        { id: 'sab-2', day: 'sab', period: 'Tarde', category: 'descanso', title: 'Leitura por prazer + tempo livre / família', done: false, isDefault: true },
-
-        // Domingo
-        { id: 'dom-1', day: 'dom', period: 'Dia Todo', category: 'descanso', title: 'Folga total do cronograma técnico (descanso, violão, família e leitura livre)', done: false, isDefault: true }
-      ];
-
-      const DEFAULT_GOALS = [
-        { id: 'goal-1', category: 'cs50', title: 'Avançar no CS50 de Harvard até pelo menos a Aula 5', done: false, isDefault: true },
-        { id: 'goal-2', category: 'saas', title: 'Finalizar o fluxo principal e preparar o lançamento do SaaS de introdução alimentar', done: false, isDefault: true },
-        { id: 'goal-3', category: 'cursos', title: 'Concluir o curso de SDD (Alura)', done: false, isDefault: true },
-        { id: 'goal-4', category: 'cursos', title: 'Concluir o curso de Criar Assistente de IA (DIO)', done: false, isDefault: true },
-        { id: 'goal-5', category: 'cursos', title: 'Avançar nos cursos de Power Automate, Dev FullStack (Alura) e Java com IA (DIO)', done: false, isDefault: true },
-        { id: 'goal-6', category: 'descanso', title: 'Aproveitar os dias de folga de Natal (24 e 25/12) e Ano Novo (31/12) sem culpa', done: false, isDefault: true }
-      ];
+      function createInitialExampleGoal() {
+        return {
+          id: 'example-goal-1',
+          category: 'trabalho',
+          title: 'Exemplo de meta mensal: adicione seus objetivos do mês no campo abaixo e acompanhe o progresso',
+          done: false,
+          isExample: true
+        };
+      }
 
       const ICONS = {
         sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`,
@@ -2043,6 +2073,11 @@
         viewGoalsBtn: document.getElementById('viewGoalsBtn'),
         goalsTabLabel: document.getElementById('goalsTabLabel'),
         jumpTodayBtn: document.getElementById('jumpTodayBtn'),
+        categoriesManagerPanel: document.getElementById('categoriesManagerPanel'),
+        closeCategoriesManagerBtn: document.getElementById('closeCategoriesManagerBtn'),
+        doneCategoriesManagerBtn: document.getElementById('doneCategoriesManagerBtn'),
+        restoreDefaultCategoriesBtn: document.getElementById('restoreDefaultCategoriesBtn'),
+        allCategoriesList: document.getElementById('allCategoriesList'),
         toggleTaskFormBtn: document.getElementById('toggleTaskFormBtn'),
         calendarBar: document.getElementById('calendarBar'),
         prevWeekBtn: document.getElementById('prevWeekBtn'),
@@ -2057,13 +2092,10 @@
         taskTimeInput: document.getElementById('taskTimeInput'),
         taskPeriodSelect: document.getElementById('taskPeriodSelect'),
         taskCategorySelect: document.getElementById('taskCategorySelect'),
-        toggleNewCategoryBtn: document.getElementById('toggleNewCategoryBtn'),
-        closeCategoryCreatorBtn: document.getElementById('closeCategoryCreatorBtn'),
-        categoryCreatorPanel: document.getElementById('categoryCreatorPanel'),
+        openCategoriesFromFormBtn: document.getElementById('openCategoriesFromFormBtn'),
         newCategoryNameInput: document.getElementById('newCategoryNameInput'),
         categoryColorSwatches: document.getElementById('categoryColorSwatches'),
         createCategoryBtn: document.getElementById('createCategoryBtn'),
-        customCategoriesList: document.getElementById('customCategoriesList'),
         cancelTaskFormBtn: document.getElementById('cancelTaskFormBtn'),
         submitTaskFormBtn: document.getElementById('submitTaskFormBtn'),
         dayTabs: document.getElementById('dayTabs'),
@@ -2079,7 +2111,7 @@
       let editingTaskId = null;
       let editingTaskWeekIso = null;
       let selectedNewCategoryColor = CATEGORY_COLOR_PALETTE[0].hex;
-      let lastValidTaskCategory = 'saas';
+      let lastValidTaskCategory = 'estudos';
       let toastTimer = null;
       let lastKnownTodayIso = '';
 
@@ -2212,32 +2244,8 @@
         return formatIsoDate(getMondayOfWeek(date));
       }
 
-      function buildDefaultTasksForWeek(weekStartIso, forceAllDays = false) {
-        const start = parseIsoDate(weekStartIso) || getMondayOfWeek(getTodayDate());
-        const weekDays = getWeekDays(start);
-        const generated = [];
-
-        weekDays.forEach((dayMeta) => {
-          if (!forceAllDays && !isVacationActive()) return;
-          const dayDefaults = DEFAULT_TASKS.filter((t) => t.day === dayMeta.key);
-          dayDefaults.forEach((t) => {
-            generated.push({
-              ...t,
-              id: `${weekStartIso}-${t.id}`,
-              dateIso: dayMeta.iso,
-              time: ''
-            });
-          });
-        });
-
-        return generated;
-      }
-
-      function cloneDefaultGoalsForMonth(monthKey) {
-        if (monthKey.endsWith('-12')) {
-          return DEFAULT_GOALS.map((g) => ({ ...g }));
-        }
-        return [];
+      function cloneDefaultCategories() {
+        return DEFAULT_CATEGORIES.map((c) => ({ ...c }));
       }
 
       function loadState() {
@@ -2249,12 +2257,12 @@
 
         const fallback = {
           weeks: {
-            [currentWeekIso]: buildDefaultTasksForWeek(currentWeekIso)
+            [currentWeekIso]: [createInitialExampleTask(todayDate)]
           },
           goalsByMonth: {
-            [currentMonthKey]: cloneDefaultGoalsForMonth(currentMonthKey)
+            [currentMonthKey]: [createInitialExampleGoal()]
           },
-          customCategories: [],
+          categories: cloneDefaultCategories(),
           isVacationMode: false,
           activeView: 'day',
           selectedDay: todayKey,
@@ -2270,25 +2278,9 @@
           const validViews = new Set(['day', 'week', 'goals']);
 
           const weeks = parsed.weeks && typeof parsed.weeks === 'object' ? { ...parsed.weeks } : {};
-          // Migração automática do formato v1 (state.tasks -> state.weeks[currentWeekIso])
-          if (Object.keys(weeks).length === 0 && Array.isArray(parsed.tasks) && parsed.tasks.length > 0) {
-            const currentWeekDays = getWeekDays(todayDate);
-            const dayToIso = Object.fromEntries(currentWeekDays.map((d) => [d.key, d.iso]));
-            weeks[currentWeekIso] = parsed.tasks.map((t) => ({
-              ...t,
-              dateIso: t.dateIso || dayToIso[t.day] || todayIso,
-              time: t.time || ''
-            }));
-          }
-
           const goalsByMonth = parsed.goalsByMonth && typeof parsed.goalsByMonth === 'object'
             ? { ...parsed.goalsByMonth }
             : {};
-          // Migração automática do formato v1 (state.goals -> state.goalsByMonth[YYYY-12])
-          if (Object.keys(goalsByMonth).length === 0 && Array.isArray(parsed.goals) && parsed.goals.length > 0) {
-            const decKey = `${todayDate.getFullYear()}-12`;
-            goalsByMonth[decKey] = parsed.goals;
-          }
 
           const parsedDate = parseIsoDate(parsed.selectedDateIso);
           const selectedDateIso = parsedDate ? formatIsoDate(parsedDate) : todayIso;
@@ -2296,14 +2288,20 @@
             ? getDayKeyFromDate(parsedDate)
             : (validDays.has(parsed.selectedDay) ? parsed.selectedDay : todayKey);
 
-          const customCategories = Array.isArray(parsed.customCategories)
-            ? parsed.customCategories.filter((c) => c && c.id && c.label)
-            : [];
+          let categories;
+          if (Array.isArray(parsed.categories)) {
+            categories = parsed.categories.filter((c) => c && c.id && c.label);
+          } else {
+            const legacyCustom = Array.isArray(parsed.customCategories)
+              ? parsed.customCategories.filter((c) => c && c.id && c.label)
+              : [];
+            categories = [...cloneDefaultCategories(), ...legacyCustom];
+          }
 
           return {
             weeks,
             goalsByMonth,
-            customCategories,
+            categories,
             isVacationMode: Boolean(parsed.isVacationMode),
             activeView: validViews.has(parsed.activeView) ? parsed.activeView : 'day',
             selectedDay,
@@ -2316,14 +2314,14 @@
 
       function getWeekTasks(weekStartIso) {
         if (!Array.isArray(state.weeks[weekStartIso])) {
-          state.weeks[weekStartIso] = buildDefaultTasksForWeek(weekStartIso);
+          state.weeks[weekStartIso] = [];
         }
         return state.weeks[weekStartIso];
       }
 
       function getMonthGoals(monthKey) {
         if (!Array.isArray(state.goalsByMonth[monthKey])) {
-          state.goalsByMonth[monthKey] = cloneDefaultGoalsForMonth(monthKey);
+          state.goalsByMonth[monthKey] = [];
         }
         return state.goalsByMonth[monthKey];
       }
@@ -2472,38 +2470,20 @@
       }
 
       function getAllCategories() {
-        const list = Object.entries(CATEGORIES).map(([id, meta]) => ({
-          id,
-          label: meta.label,
-          className: meta.className,
-          isCustom: false
-        }));
-        const custom = Array.isArray(state.customCategories) ? state.customCategories : [];
-        custom.forEach((c) => {
-          list.push({
-            id: c.id,
-            label: c.label,
-            color: c.color || CATEGORY_COLOR_PALETTE[0].hex,
-            isCustom: true
-          });
-        });
-        return list;
+        return Array.isArray(state.categories) ? state.categories : [];
       }
 
       function getCategoryById(categoryId) {
-        if (CATEGORIES[categoryId]) {
-          return { id: categoryId, ...CATEGORIES[categoryId], isCustom: false };
-        }
-        const custom = (state.customCategories || []).find((c) => c.id === categoryId);
-        if (custom) {
+        const found = getAllCategories().find((c) => c.id === categoryId);
+        if (found) {
           return {
-            id: custom.id,
-            label: custom.label,
-            color: custom.color || CATEGORY_COLOR_PALETTE[0].hex,
-            isCustom: true
+            id: found.id,
+            label: found.label,
+            color: found.color || CATEGORY_COLOR_PALETTE[0].hex,
+            isMissing: false
           };
         }
-        return { id: 'descanso', ...CATEGORIES.descanso, isCustom: false };
+        return { id: '', label: 'Sem categoria', color: null, isMissing: true };
       }
 
       function getPaletteColor(hex) {
@@ -2512,9 +2492,9 @@
 
       function renderCategoryBadge(categoryId, extraContent = '') {
         const cat = getCategoryById(categoryId);
-        if (!cat.isCustom) {
+        if (cat.isMissing) {
           return `
-            <span class="category-tag ${cat.className}">
+            <span class="category-tag is-neutral-cat">
               <span class="category-dot" aria-hidden="true"></span>
               ${escapeHtml(cat.label)}${extraContent}
             </span>
@@ -2533,26 +2513,28 @@
         `;
       }
 
-      function renderCategoryOptionsHtml(includeAddNew = false) {
+      function renderCategoryOptionsHtml(includeManage = false) {
         const all = getAllCategories();
-        const options = all
-          .map((cat) => `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</option>`)
-          .join('');
-        return includeAddNew
-          ? `${options}<option value="__new__">+ Criar nova categoria...</option>`
+        const options = all.length > 0
+          ? all.map((cat) => `<option value="${escapeHtml(cat.id)}">${escapeHtml(cat.label)}</option>`).join('')
+          : '<option value="">Sem categoria</option>';
+        return includeManage
+          ? `${options}<option value="__manage__">⚙ Personalize suas categorias...</option>`
           : options;
       }
 
       function populateCategorySelect(selectedValue = null) {
-        const targetVal = selectedValue || dom.taskCategorySelect.value || lastValidTaskCategory || 'saas';
+        const all = getAllCategories();
+        const firstId = all[0] ? all[0].id : '';
+        const targetVal = selectedValue !== null ? selectedValue : (dom.taskCategorySelect.value || lastValidTaskCategory || firstId);
         dom.taskCategorySelect.innerHTML = renderCategoryOptionsHtml(true);
-        const exists = getAllCategories().some((c) => c.id === targetVal);
-        const finalVal = exists ? targetVal : 'saas';
+        const exists = all.some((c) => c.id === targetVal);
+        const finalVal = exists ? targetVal : firstId;
         dom.taskCategorySelect.value = finalVal;
         lastValidTaskCategory = finalVal;
       }
 
-      function renderCategoryCreatorControls() {
+      function renderCategoriesManager() {
         dom.categoryColorSwatches.innerHTML = CATEGORY_COLOR_PALETTE.map((c) => {
           const selected = c.hex === selectedNewCategoryColor;
           return `
@@ -2569,35 +2551,33 @@
           `;
         }).join('');
 
-        const custom = state.customCategories || [];
-        if (custom.length === 0) {
-          dom.customCategoriesList.hidden = true;
-          dom.customCategoriesList.innerHTML = '';
+        const all = getAllCategories();
+        if (all.length === 0) {
+          dom.allCategoriesList.innerHTML = '<span class="categories-empty-hint">Nenhuma categoria cadastrada. Adicione uma acima ou restaure as categorias iniciais.</span>';
         } else {
-          dom.customCategoriesList.hidden = false;
-          dom.customCategoriesList.innerHTML = custom
+          dom.allCategoriesList.innerHTML = all
             .map((c) =>
               renderCategoryBadge(
                 c.id,
-                `<button type="button" class="custom-cat-chip-remove" data-remove-custom-cat="${escapeHtml(c.id)}" aria-label="Remover categoria ${escapeHtml(c.label)}" title="Remover categoria">×</button>`
+                `<button type="button" class="custom-cat-chip-remove" data-remove-cat="${escapeHtml(c.id)}" aria-label="Excluir categoria ${escapeHtml(c.label)}" title="Excluir categoria">×</button>`
               )
             )
             .join('');
         }
       }
 
-      function openCategoryCreator() {
-        renderCategoryCreatorControls();
-        dom.categoryCreatorPanel.hidden = false;
+      function openCategoriesManager() {
+        renderCategoriesManager();
+        dom.categoriesManagerPanel.hidden = false;
         dom.newCategoryNameInput.focus();
       }
 
-      function closeCategoryCreator() {
-        dom.categoryCreatorPanel.hidden = true;
+      function closeCategoriesManager() {
+        dom.categoriesManagerPanel.hidden = true;
         dom.newCategoryNameInput.value = '';
       }
 
-      function createCustomCategory() {
+      function createCategory() {
         const label = dom.newCategoryNameInput.value.trim();
         if (!label) {
           dom.newCategoryNameInput.focus();
@@ -2608,37 +2588,57 @@
         );
         if (duplicate) {
           populateCategorySelect(duplicate.id);
-          closeCategoryCreator();
-          showToast(`Categoria "${duplicate.label}" selecionada`);
+          dom.newCategoryNameInput.value = '';
+          showToast(`Categoria "${duplicate.label}" já existe`);
           return;
         }
         const newCat = {
-          id: `custom-cat-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          id: `cat-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           label,
           color: selectedNewCategoryColor
         };
-        if (!Array.isArray(state.customCategories)) state.customCategories = [];
-        state.customCategories.push(newCat);
+        if (!Array.isArray(state.categories)) state.categories = [];
+        state.categories.push(newCat);
         saveState();
         populateCategorySelect(newCat.id);
-        renderCategoryCreatorControls();
+        renderCategoriesManager();
         dom.newCategoryNameInput.value = '';
-        dom.categoryCreatorPanel.hidden = true;
+        dom.newCategoryNameInput.focus();
         render();
-        showToast(`Categoria "${label}" criada`);
+        showToast(`Categoria "${label}" adicionada`);
       }
 
-      function removeCustomCategory(catId) {
-        if (!Array.isArray(state.customCategories)) return;
-        const idx = state.customCategories.findIndex((c) => c.id === catId);
+      function removeCategory(catId) {
+        if (!Array.isArray(state.categories)) return;
+        const idx = state.categories.findIndex((c) => c.id === catId);
         if (idx === -1) return;
-        const removedLabel = state.customCategories[idx].label;
-        state.customCategories.splice(idx, 1);
+        const removedLabel = state.categories[idx].label;
+        state.categories.splice(idx, 1);
         saveState();
-        populateCategorySelect(dom.taskCategorySelect.value === catId ? 'pessoal' : dom.taskCategorySelect.value);
-        renderCategoryCreatorControls();
+        populateCategorySelect(dom.taskCategorySelect.value === catId ? '' : dom.taskCategorySelect.value);
+        renderCategoriesManager();
         render();
         showToast(`Categoria "${removedLabel}" removida`);
+      }
+
+      function restoreDefaultCategories() {
+        const existingLower = new Set(getAllCategories().map((c) => c.label.toLowerCase()));
+        let added = 0;
+        DEFAULT_CATEGORIES.forEach((def) => {
+          if (!existingLower.has(def.label.toLowerCase())) {
+            state.categories.push({ ...def });
+            added += 1;
+          }
+        });
+        if (added === 0) {
+          showToast('As categorias iniciais já estão na lista');
+          return;
+        }
+        saveState();
+        populateCategorySelect();
+        renderCategoriesManager();
+        render();
+        showToast('Categorias iniciais restauradas');
       }
 
       function renderTaskCard(task, weekStartIso) {
@@ -2647,7 +2647,7 @@
         const timePill = task.time
           ? `<span class="time-pill">${escapeHtml(task.time)}</span>`
           : '';
-        const customBadge = task.isDefault ? '' : '<span class="custom-pill">Agendada</span>';
+        const customBadge = task.isExample ? '<span class="custom-pill">Exemplo</span>' : '';
 
         return `
           <li>
@@ -2756,7 +2756,6 @@
               <p>Nenhum compromisso agendado para <strong>${dayMeta.label}, ${dayMeta.fullDateLabel}</strong>.</p>
               <div class="empty-state-actions">
                 <button type="button" class="primary-btn" data-quick-add-day="true">Agendar neste dia</button>
-                <button type="button" class="icon-btn" data-load-template-week="${escapeHtml(weekStartIso)}">Carregar rotina base na semana</button>
               </div>
             </div>
           `;
@@ -2776,20 +2775,7 @@
       }
 
       function renderWeekView(weekDays, weekStartIso) {
-        const weekTasks = getWeekTasks(weekStartIso);
-        const loadTemplateBanner = weekTasks.length === 0
-          ? `
-            <div class="empty-state" style="margin-bottom: 14px;">
-              <p>Esta semana está livre no seu cronograma. Você pode agendar compromissos ou carregar sua rotina base.</p>
-              <div class="empty-state-actions">
-                <button type="button" class="icon-btn" data-load-template-week="${escapeHtml(weekStartIso)}">Carregar rotina base nesta semana</button>
-              </div>
-            </div>
-          `
-          : '';
-
         dom.scheduleContainer.innerHTML = `
-          ${loadTemplateBanner}
           <div class="week-grid">
             ${weekDays.map((day) => {
               const dayTasks = getTasksByDay(weekStartIso, day.key);
@@ -2833,7 +2819,7 @@
               ${goals.map((goal) => {
                 const checkedAttr = goal.done ? 'checked' : '';
                 const doneClass = goal.done ? 'is-done' : '';
-                const customBadge = goal.isDefault ? '' : '<span class="custom-pill">Meta</span>';
+                const customBadge = goal.isExample ? '<span class="custom-pill">Exemplo</span>' : '';
 
                 return `
                   <li>
@@ -2989,10 +2975,9 @@
           dom.taskDateInput.value = state.selectedDateIso || getTodayIso();
           dom.taskTimeInput.value = '';
           dom.taskPeriodSelect.value = 'Manhã';
-          populateCategorySelect(isVacationActive() ? 'descanso' : 'faculdade');
+          populateCategorySelect(isVacationActive() ? 'lazer' : 'estudos');
         }
 
-        closeCategoryCreator();
         dom.taskForm.hidden = false;
         dom.taskTitleInput.focus();
         dom.taskForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -3001,7 +2986,7 @@
       function closeTaskForm() {
         editingTaskId = null;
         editingTaskWeekIso = null;
-        closeCategoryCreator();
+        closeCategoriesManager();
         dom.taskForm.hidden = true;
         dom.taskForm.reset();
       }
@@ -3057,9 +3042,9 @@
 
       function performResetWeek() {
         const weekIso = getWeekStartIso(getSelectedDate());
-        const removeCustom = dom.resetRemoveCustomCheck.checked;
-        if (removeCustom) {
-          state.weeks[weekIso] = buildDefaultTasksForWeek(weekIso);
+        const clearAll = dom.resetRemoveCustomCheck.checked;
+        if (clearAll) {
+          state.weeks[weekIso] = [];
         } else {
           state.weeks[weekIso] = getWeekTasks(weekIso).map((t) => ({ ...t, done: false }));
         }
@@ -3067,7 +3052,7 @@
         closeResetModal();
         saveState();
         render();
-        showToast(removeCustom ? 'Semana restaurada para o padrão' : 'Semana resetada com sucesso');
+        showToast(clearAll ? 'Tarefas da semana removidas' : 'Semana resetada com sucesso');
       }
 
       function toggleVacationMode() {
@@ -3085,24 +3070,29 @@
           const next = dom.root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           applyTheme(next);
           saveTheme(next);
-          renderCategoryCreatorControls();
+          renderCategoriesManager();
           render();
         });
 
-        dom.toggleNewCategoryBtn.addEventListener('click', () => {
-          if (dom.categoryCreatorPanel.hidden) {
-            openCategoryCreator();
+        dom.openCategoriesFromFormBtn.addEventListener('click', () => {
+          if (dom.categoriesManagerPanel.hidden) {
+            openCategoriesManager();
           } else {
-            closeCategoryCreator();
+            closeCategoriesManager();
           }
         });
+        dom.closeCategoriesManagerBtn.addEventListener('click', closeCategoriesManager);
+        dom.doneCategoriesManagerBtn.addEventListener('click', closeCategoriesManager);
+        dom.restoreDefaultCategoriesBtn.addEventListener('click', restoreDefaultCategories);
 
-        dom.closeCategoryCreatorBtn.addEventListener('click', closeCategoryCreator);
+        dom.categoriesManagerPanel.addEventListener('click', (event) => {
+          if (event.target === dom.categoriesManagerPanel) closeCategoriesManager();
+        });
 
         dom.taskCategorySelect.addEventListener('change', () => {
-          if (dom.taskCategorySelect.value === '__new__') {
+          if (dom.taskCategorySelect.value === '__manage__') {
             dom.taskCategorySelect.value = lastValidTaskCategory;
-            openCategoryCreator();
+            openCategoriesManager();
           } else {
             lastValidTaskCategory = dom.taskCategorySelect.value;
           }
@@ -3112,22 +3102,22 @@
           const btn = event.target.closest('[data-pick-cat-color]');
           if (!btn) return;
           selectedNewCategoryColor = btn.getAttribute('data-pick-cat-color');
-          renderCategoryCreatorControls();
+          renderCategoriesManager();
         });
 
-        dom.createCategoryBtn.addEventListener('click', createCustomCategory);
+        dom.createCategoryBtn.addEventListener('click', createCategory);
 
         dom.newCategoryNameInput.addEventListener('keydown', (event) => {
           if (event.key === 'Enter') {
             event.preventDefault();
-            createCustomCategory();
+            createCategory();
           }
         });
 
-        dom.customCategoriesList.addEventListener('click', (event) => {
-          const removeBtn = event.target.closest('[data-remove-custom-cat]');
+        dom.allCategoriesList.addEventListener('click', (event) => {
+          const removeBtn = event.target.closest('[data-remove-cat]');
           if (!removeBtn) return;
-          removeCustomCategory(removeBtn.getAttribute('data-remove-custom-cat'));
+          removeCategory(removeBtn.getAttribute('data-remove-cat'));
         });
 
         dom.resetWeekBtn.addEventListener('click', openResetModal);
@@ -3141,6 +3131,7 @@
         document.addEventListener('keydown', (event) => {
           if (event.key === 'Escape') {
             if (!dom.resetModal.hidden) closeResetModal();
+            else if (!dom.categoriesManagerPanel.hidden) closeCategoriesManager();
             else if (!dom.taskForm.hidden) closeTaskForm();
           }
         });
@@ -3307,10 +3298,10 @@
           const monthKey = event.target.getAttribute('data-month-key') || getMonthKey(getSelectedDate());
           getMonthGoals(monthKey).push({
             id: `goal-custom-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            category: select ? select.value : 'descanso',
+            category: select ? select.value : 'pessoal',
             title,
             done: false,
-            isDefault: false
+            isExample: false
           });
           saveState();
           render();
@@ -3321,20 +3312,6 @@
           const quickAddBtn = event.target.closest('[data-quick-add-day]');
           if (quickAddBtn) {
             openTaskForm(null);
-            return;
-          }
-
-          const loadTemplateBtn = event.target.closest('[data-load-template-week]');
-          if (loadTemplateBtn) {
-            const weekIso = loadTemplateBtn.getAttribute('data-load-template-week');
-            if (weekIso) {
-              const existing = getWeekTasks(weekIso);
-              const template = buildDefaultTasksForWeek(weekIso, true);
-              state.weeks[weekIso] = [...existing, ...template];
-              saveState();
-              render();
-              showToast('Rotina base carregada nesta semana');
-            }
             return;
           }
 
@@ -3401,8 +3378,8 @@
 
       function init() {
         applyTheme(readTheme());
-        populateCategorySelect('saas');
-        renderCategoryCreatorControls();
+        populateCategorySelect();
+        renderCategoriesManager();
         updateGreetingAndDate();
         setInterval(updateGreetingAndDate, 30000);
         bindEvents();
