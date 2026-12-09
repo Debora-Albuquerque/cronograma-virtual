@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Agenda" />
-  <title>Cronograma &amp; Agenda Anual</title>
+  <meta name="apple-mobile-web-app-title" content="Cronograma Virtual" />
+  <title>Cronograma Virtual</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="icon" type="image/png" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
@@ -758,11 +758,28 @@
     .mode-pill {
       display: inline-flex;
       align-items: center;
-      font-size: 0.7rem;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 0.72rem;
       font-weight: 650;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: var(--radius-pill);
       border: 1px solid transparent;
+      cursor: pointer;
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth), transform 120ms ease;
+    }
+
+    .mode-pill:hover {
+      filter: brightness(1.08);
+    }
+
+    .mode-pill:active {
+      transform: scale(0.97);
+    }
+
+    .mode-pill:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
     }
 
     .mode-pill.is-vacation {
@@ -775,6 +792,67 @@
       color: var(--cat-cs50);
       background: var(--cat-cs50-bg);
       border-color: var(--cat-cs50-border);
+    }
+
+    .vacation-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth);
+    }
+
+    .vacation-switch-btn:hover {
+      background: var(--surface-card-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .vacation-switch-btn[aria-checked="true"] {
+      color: var(--cat-descanso);
+      background: var(--cat-descanso-bg);
+      border-color: var(--cat-descanso-border);
+    }
+
+    .switch-track {
+      position: relative;
+      width: 30px;
+      height: 18px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-track);
+      border: 1px solid var(--border-hairline);
+      transition: background var(--transition-smooth), border-color var(--transition-smooth);
+      flex-shrink: 0;
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      transition: transform var(--transition-smooth), background var(--transition-smooth);
+    }
+
+    .vacation-switch-btn[aria-checked="true"] .switch-track {
+      background: var(--cat-descanso);
+      border-color: transparent;
+    }
+
+    .vacation-switch-btn[aria-checked="true"] .switch-thumb {
+      transform: translateX(12px);
+      background: #FFFFFF;
     }
 
     .date-jump-wrap {
@@ -1594,19 +1672,34 @@
   </style>
 </head>
 <body>
-  <div class="widget-shell" role="application" aria-label="Cronograma de Férias de Dezembro">
+  <div class="widget-shell" role="application" aria-label="Cronograma Virtual">
     <header class="widget-header">
       <div class="header-top">
         <div class="greeting-block">
           <span class="widget-badge" id="scheduleBadge">
             <span class="status-dot" aria-hidden="true"></span>
-            <span id="scheduleBadgeText">Cronograma de Férias • Dezembro</span>
+            <span id="scheduleBadgeText">Cronograma Virtual</span>
           </span>
           <h1 class="greeting-title" id="greetingTitle">Olá!</h1>
           <p class="current-date" id="currentDate">Carregando data...</p>
         </div>
 
         <div class="header-actions">
+          <button
+            type="button"
+            class="vacation-switch-btn"
+            id="vacationModeToggle"
+            role="switch"
+            aria-checked="false"
+            aria-label="Ativar ou desativar modo férias"
+            title="Alternar entre Modo Férias e Rotina Normal"
+          >
+            <span class="btn-label-hide-sm">Férias</span>
+            <span class="switch-track" aria-hidden="true">
+              <span class="switch-thumb"></span>
+            </span>
+          </button>
+
           <button
             type="button"
             class="icon-btn is-danger-subtle"
@@ -1785,7 +1878,7 @@
               <polyline points="9 18 15 12 9 6"/>
             </svg>
           </button>
-          <span class="mode-pill is-vacation" id="scheduleModePill">Férias</span>
+          <button type="button" class="mode-pill is-monthly" id="scheduleModePill" title="Clique para alternar entre Modo Férias e Rotina Normal">Rotina normal</button>
         </div>
 
         <label class="date-jump-wrap">
@@ -1933,6 +2026,7 @@
         scheduleBadgeText: document.getElementById('scheduleBadgeText'),
         greetingTitle: document.getElementById('greetingTitle'),
         currentDate: document.getElementById('currentDate'),
+        vacationModeToggle: document.getElementById('vacationModeToggle'),
         themeToggle: document.getElementById('themeToggle'),
         themeIcon: document.getElementById('themeIcon'),
         themeLabel: document.getElementById('themeLabel'),
@@ -2042,12 +2136,8 @@
         return getDayKeyFromDate(getTodayDate());
       }
 
-      // Férias: dezembro inteiro, janeiro inteiro e dias 1 a 3 de fevereiro.
-      // Volta das férias em 4 de fevereiro -> a partir de 04/02 muda para Cronograma Mensal.
-      function isVacationDate(date) {
-        const month = date.getMonth();
-        const day = date.getDate();
-        return month === 11 || month === 0 || (month === 1 && day < 4);
+      function isVacationActive() {
+        return Boolean(state && state.isVacationMode);
       }
 
       function getMonthName(date) {
@@ -2063,17 +2153,17 @@
 
       function getScheduleContext(date) {
         const monthName = getMonthName(date);
-        const vacation = isVacationDate(date);
+        const vacation = isVacationActive();
         return {
           monthName,
           isVacation: vacation,
           badgeText: vacation
-            ? `Cronograma de Férias • ${monthName}`
-            : `Cronograma Mensal • ${monthName}`,
+            ? `Cronograma Virtual • Férias (${monthName})`
+            : `Cronograma Virtual • ${monthName}`,
           pageTitle: vacation
-            ? `Cronograma de Férias — ${monthName}`
-            : `Cronograma Mensal — ${monthName}`,
-          modeLabel: vacation ? 'Férias (até 03/02)' : 'Cronograma Mensal'
+            ? `Cronograma Virtual — ${monthName} (Férias)`
+            : `Cronograma Virtual — ${monthName}`,
+          modeLabel: vacation ? 'Modo Férias' : 'Rotina normal'
         };
       }
 
@@ -2090,8 +2180,7 @@
             iso,
             dayMonth: `${pad2(date.getDate())}/${pad2(date.getMonth() + 1)}`,
             fullDateLabel: `${date.getDate()} de ${getMonthName(date).toLowerCase()}`,
-            isToday: iso === todayIso,
-            isVacation: isVacationDate(date)
+            isToday: iso === todayIso
           };
         });
       }
@@ -2123,17 +2212,13 @@
         return formatIsoDate(getMondayOfWeek(date));
       }
 
-      function isReturnFromVacationDate(date) {
-        return date.getMonth() === 1 && date.getDate() === 4;
-      }
-
       function buildDefaultTasksForWeek(weekStartIso, forceAllDays = false) {
         const start = parseIsoDate(weekStartIso) || getMondayOfWeek(getTodayDate());
         const weekDays = getWeekDays(start);
         const generated = [];
 
         weekDays.forEach((dayMeta) => {
-          if (!forceAllDays && !dayMeta.isVacation) return;
+          if (!forceAllDays && !isVacationActive()) return;
           const dayDefaults = DEFAULT_TASKS.filter((t) => t.day === dayMeta.key);
           dayDefaults.forEach((t) => {
             generated.push({
@@ -2170,6 +2255,7 @@
             [currentMonthKey]: cloneDefaultGoalsForMonth(currentMonthKey)
           },
           customCategories: [],
+          isVacationMode: false,
           activeView: 'day',
           selectedDay: todayKey,
           selectedDateIso: todayIso
@@ -2218,6 +2304,7 @@
             weeks,
             goalsByMonth,
             customCategories,
+            isVacationMode: Boolean(parsed.isVacationMode),
             activeView: validViews.has(parsed.activeView) ? parsed.activeView : 'day',
             selectedDay,
             selectedDateIso
@@ -2615,6 +2702,7 @@
         dom.scheduleBadgeText.textContent = ctx.badgeText;
         document.title = ctx.pageTitle;
         dom.goalsTabLabel.textContent = `Metas de ${ctx.monthName}`;
+        dom.vacationModeToggle.setAttribute('aria-checked', String(ctx.isVacation));
 
         const showCalendarBar = state.activeView !== 'goals';
         dom.calendarBar.hidden = !showCalendarBar;
@@ -2660,7 +2748,6 @@
         const dayMeta = weekDays.find((d) => d.iso === state.selectedDateIso) || weekDays[0];
         const dayTasks = getTasksByDay(weekStartIso, dayMeta.key);
         const doneCount = dayTasks.filter((t) => t.done).length;
-        const isReturnDay = isReturnFromVacationDate(dayMeta.date);
 
         const listMarkup = dayTasks.length > 0
           ? `<ul class="task-list">${dayTasks.map((t) => renderTaskCard(t, weekStartIso)).join('')}</ul>`
@@ -2680,7 +2767,6 @@
               <div class="day-title-group">
                 <h2 class="day-heading">${dayMeta.label}, ${dayMeta.fullDateLabel}</h2>
                 ${dayMeta.isToday ? '<span class="today-pill">Hoje</span>' : ''}
-                ${isReturnDay ? '<span class="return-pill">Volta das férias</span>' : ''}
               </div>
               <span class="day-counter">${doneCount} de ${dayTasks.length} concluídas</span>
             </div>
@@ -2694,7 +2780,7 @@
         const loadTemplateBanner = weekTasks.length === 0
           ? `
             <div class="empty-state" style="margin-bottom: 14px;">
-              <p>Esta semana está livre na sua agenda mensal. Você pode agendar compromissos ou carregar sua rotina base.</p>
+              <p>Esta semana está livre no seu cronograma. Você pode agendar compromissos ou carregar sua rotina base.</p>
               <div class="empty-state-actions">
                 <button type="button" class="icon-btn" data-load-template-week="${escapeHtml(weekStartIso)}">Carregar rotina base nesta semana</button>
               </div>
@@ -2709,7 +2795,6 @@
               const dayTasks = getTasksByDay(weekStartIso, day.key);
               const doneCount = dayTasks.filter((t) => t.done).length;
               const fullSpan = day.key === 'dom' ? 'is-full-span' : '';
-              const isReturnDay = isReturnFromVacationDate(day.date);
 
               const itemsHtml = dayTasks.length > 0
                 ? `<ul class="task-list">${dayTasks.map((t) => renderTaskCard(t, weekStartIso)).join('')}</ul>`
@@ -2721,7 +2806,6 @@
                     <button type="button" class="week-day-btn" data-open-day="${day.key}" data-open-iso="${day.iso}" title="Abrir aba de ${day.label}, ${day.fullDateLabel}">
                       <span>${day.label} • ${day.dayMonth}</span>
                       ${day.isToday ? '<span class="today-pill">Hoje</span>' : ''}
-                      ${isReturnDay ? '<span class="return-pill">Volta das férias</span>' : ''}
                     </button>
                     <span class="day-counter">${doneCount}/${dayTasks.length}</span>
                   </header>
@@ -2905,7 +2989,7 @@
           dom.taskDateInput.value = state.selectedDateIso || getTodayIso();
           dom.taskTimeInput.value = '';
           dom.taskPeriodSelect.value = 'Manhã';
-          populateCategorySelect(isVacationDate(getSelectedDate()) ? 'saas' : 'faculdade');
+          populateCategorySelect(isVacationActive() ? 'descanso' : 'faculdade');
         }
 
         closeCategoryCreator();
@@ -2986,7 +3070,17 @@
         showToast(removeCustom ? 'Semana restaurada para o padrão' : 'Semana resetada com sucesso');
       }
 
+      function toggleVacationMode() {
+        state.isVacationMode = !state.isVacationMode;
+        saveState();
+        render();
+        showToast(state.isVacationMode ? 'Modo Férias ativado' : 'Modo Férias desativado');
+      }
+
       function bindEvents() {
+        dom.vacationModeToggle.addEventListener('click', toggleVacationMode);
+        dom.scheduleModePill.addEventListener('click', toggleVacationMode);
+
         dom.themeToggle.addEventListener('click', () => {
           const next = dom.root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           applyTheme(next);
