@@ -1225,6 +1225,169 @@
       color: var(--text-tertiary);
     }
 
+    /* Multi-date & Repeat Box inside Task Form */
+    .multi-date-box {
+      grid-column: 1 / -1;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .multi-date-box[hidden] {
+      display: none;
+    }
+
+    .multi-date-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .multi-date-summary {
+      font-size: 0.72rem;
+      font-weight: 650;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      border: 1px solid var(--cat-cs50-border);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weekday-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .weekday-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-smooth), transform 120ms ease;
+    }
+
+    .weekday-pill:hover {
+      background: var(--surface-card-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .weekday-pill:active {
+      transform: scale(0.96);
+    }
+
+    .weekday-pill.is-selected {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+    }
+
+    .weekday-pill.is-primary-date {
+      box-shadow: 0 0 0 2px var(--accent-primary-soft);
+    }
+
+    .weekday-shortcut-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-smooth), color var(--transition-smooth), border-color var(--transition-smooth);
+    }
+
+    .weekday-shortcut-btn:hover {
+      background: var(--surface-card);
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .extra-date-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .extra-date-controls .form-input,
+    .extra-date-controls .form-select {
+      height: 34px;
+      font-size: 0.82rem;
+    }
+
+    .extra-date-controls .form-input {
+      width: auto;
+      min-width: 155px;
+    }
+
+    .extra-date-controls .form-select {
+      width: auto;
+      min-width: 195px;
+    }
+
+    .extra-date-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .extra-date-chips[hidden] {
+      display: none;
+    }
+
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .date-chip-remove {
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      font-size: 0.92rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .date-chip-remove:hover {
+      color: var(--accent-danger);
+    }
+
     /* Inline Custom Category Creator */
     .label-row {
       display: flex;
@@ -1879,6 +2042,32 @@
             </div>
             <select id="taskCategorySelect" class="form-select"></select>
           </div>
+
+          <div class="multi-date-box" id="multiDateBox">
+            <div class="multi-date-header">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="form-label">Repetir / adicionar outras datas (opcional)</span>
+                <span class="multi-date-summary" id="multiDateSummary">1 data</span>
+              </div>
+              <button type="button" class="inline-link-btn" id="clearExtraDatesBtn" hidden>Limpar extras</button>
+            </div>
+
+            <div class="weekday-picker-row" id="weekdayPickerRow" aria-label="Selecionar outros dias da semana"></div>
+
+            <div class="extra-date-controls">
+              <input type="date" id="extraDateInput" class="form-input" aria-label="Escolher outra data para adicionar" />
+              <button type="button" class="icon-btn" id="addExtraDateBtn" style="height: 34px; padding: 0 12px;">+ Adicionar data</button>
+              <select id="taskRepeatWeeksSelect" class="form-select" aria-label="Repetir por semanas">
+                <option value="1">Apenas esta semana (1x)</option>
+                <option value="2">Repetir por 2 semanas</option>
+                <option value="4">Repetir por 4 semanas</option>
+                <option value="8">Repetir por 8 semanas</option>
+                <option value="12">Repetir por 12 semanas</option>
+              </select>
+            </div>
+
+            <div class="extra-date-chips" id="extraDatesChips" hidden></div>
+          </div>
         </div>
 
         <div class="task-form-actions">
@@ -2093,6 +2282,14 @@
         taskPeriodSelect: document.getElementById('taskPeriodSelect'),
         taskCategorySelect: document.getElementById('taskCategorySelect'),
         openCategoriesFromFormBtn: document.getElementById('openCategoriesFromFormBtn'),
+        multiDateBox: document.getElementById('multiDateBox'),
+        multiDateSummary: document.getElementById('multiDateSummary'),
+        clearExtraDatesBtn: document.getElementById('clearExtraDatesBtn'),
+        weekdayPickerRow: document.getElementById('weekdayPickerRow'),
+        extraDateInput: document.getElementById('extraDateInput'),
+        addExtraDateBtn: document.getElementById('addExtraDateBtn'),
+        taskRepeatWeeksSelect: document.getElementById('taskRepeatWeeksSelect'),
+        extraDatesChips: document.getElementById('extraDatesChips'),
         newCategoryNameInput: document.getElementById('newCategoryNameInput'),
         categoryColorSwatches: document.getElementById('categoryColorSwatches'),
         createCategoryBtn: document.getElementById('createCategoryBtn'),
@@ -2110,6 +2307,7 @@
 
       let editingTaskId = null;
       let editingTaskWeekIso = null;
+      let extraDates = new Set();
       let selectedNewCategoryColor = CATEGORY_COLOR_PALETTE[0].hex;
       let lastValidTaskCategory = 'estudos';
       let toastTimer = null;
@@ -2952,7 +3150,131 @@
         }
       }
 
+      function getPrimaryFormDateIso() {
+        const parsed = parseIsoDate(dom.taskDateInput.value);
+        return formatIsoDate(parsed || getSelectedDate());
+      }
+
+      function computeScheduledDatesIso() {
+        const primaryIso = getPrimaryFormDateIso();
+        const baseDates = new Set([primaryIso, ...extraDates]);
+        const repeatWeeks = Math.max(1, Number(dom.taskRepeatWeeksSelect.value) || 1);
+        const allDates = new Set();
+
+        baseDates.forEach((iso) => {
+          const dt = parseIsoDate(iso);
+          if (!dt) return;
+          for (let w = 0; w < repeatWeeks; w += 1) {
+            allDates.add(formatIsoDate(addDays(dt, w * 7)));
+          }
+        });
+
+        return Array.from(allDates).sort();
+      }
+
+      function formatShortChipDate(iso) {
+        const dt = parseIsoDate(iso);
+        if (!dt) return iso;
+        const dayKey = getDayKeyFromDate(dt);
+        const dayMeta = DAYS.find((d) => d.key === dayKey);
+        const prefix = dayMeta ? `${dayMeta.short}, ` : '';
+        return `${prefix}${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)}`;
+      }
+
+      function renderMultiDateControls() {
+        const isEditing = Boolean(editingTaskId);
+        dom.multiDateBox.hidden = isEditing;
+        if (isEditing) return;
+
+        const primaryIso = getPrimaryFormDateIso();
+        const primaryDate = parseIsoDate(primaryIso) || getSelectedDate();
+        const weekDays = getWeekDays(primaryDate);
+
+        // Remove primaryIso from extraDates if user changed main date to match an extra date
+        if (extraDates.has(primaryIso)) {
+          extraDates.delete(primaryIso);
+        }
+
+        const weekdayButtons = weekDays.map((day) => {
+          const isPrimary = day.iso === primaryIso;
+          const isSelected = isPrimary || extraDates.has(day.iso);
+          return `
+            <button
+              type="button"
+              class="weekday-pill ${isSelected ? 'is-selected' : ''} ${isPrimary ? 'is-primary-date' : ''}"
+              data-toggle-extra-iso="${day.iso}"
+              aria-pressed="${isSelected}"
+              title="${day.label}, ${day.fullDateLabel}${isPrimary ? ' (Data principal)' : ''}"
+            >${day.short} ${day.dayMonth}</button>
+          `;
+        }).join('');
+
+        dom.weekdayPickerRow.innerHTML = `
+          ${weekdayButtons}
+          <button type="button" class="weekday-shortcut-btn" data-select-preset="weekdays" title="Selecionar Segunda a Sexta desta semana">Seg–Sex</button>
+          <button type="button" class="weekday-shortcut-btn" data-select-preset="all" title="Selecionar todos os dias desta semana">Todos</button>
+        `;
+
+        const sortedExtras = Array.from(extraDates).sort();
+        const repeatWeeks = Math.max(1, Number(dom.taskRepeatWeeksSelect.value) || 1);
+        const totalDates = computeScheduledDatesIso().length;
+
+        dom.multiDateSummary.textContent = totalDates === 1
+          ? '1 data'
+          : `${totalDates} datas`;
+
+        dom.clearExtraDatesBtn.hidden = sortedExtras.length === 0 && repeatWeeks === 1;
+
+        if (sortedExtras.length === 0) {
+          dom.extraDatesChips.hidden = true;
+          dom.extraDatesChips.innerHTML = '';
+        } else {
+          dom.extraDatesChips.hidden = false;
+          dom.extraDatesChips.innerHTML = sortedExtras
+            .map(
+              (iso) => `
+                <span class="date-chip">
+                  ${escapeHtml(formatShortChipDate(iso))}
+                  <button
+                    type="button"
+                    class="date-chip-remove"
+                    data-remove-extra-iso="${escapeHtml(iso)}"
+                    aria-label="Remover data ${escapeHtml(formatShortChipDate(iso))}"
+                    title="Remover data"
+                  >×</button>
+                </span>
+              `
+            )
+            .join('');
+        }
+
+        dom.submitTaskFormBtn.textContent = totalDates > 1
+          ? `Adicionar em ${totalDates} datas`
+          : 'Adicionar à agenda';
+      }
+
+      function addExtraDateFromInput() {
+        const picked = parseIsoDate(dom.extraDateInput.value);
+        if (!picked) {
+          dom.extraDateInput.focus();
+          return;
+        }
+        const iso = formatIsoDate(picked);
+        const primaryIso = getPrimaryFormDateIso();
+        if (iso === primaryIso) {
+          showToast('Essa já é a data principal da tarefa');
+          return;
+        }
+        extraDates.add(iso);
+        dom.extraDateInput.value = '';
+        renderMultiDateControls();
+      }
+
       function openTaskForm(taskToEdit = null, weekIso = null) {
+        extraDates.clear();
+        dom.extraDateInput.value = '';
+        dom.taskRepeatWeeksSelect.value = '1';
+
         if (taskToEdit) {
           editingTaskId = taskToEdit.id;
           editingTaskWeekIso = weekIso || getWeekStartIso(getSelectedDate());
@@ -2978,6 +3300,7 @@
           populateCategorySelect(isVacationActive() ? 'lazer' : 'estudos');
         }
 
+        renderMultiDateControls();
         dom.taskForm.hidden = false;
         dom.taskTitleInput.focus();
         dom.taskForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2986,6 +3309,7 @@
       function closeTaskForm() {
         editingTaskId = null;
         editingTaskWeekIso = null;
+        extraDates.clear();
         closeCategoriesManager();
         dom.taskForm.hidden = true;
         dom.taskForm.reset();
@@ -3198,6 +3522,56 @@
 
         dom.cancelTaskFormBtn.addEventListener('click', closeTaskForm);
 
+        dom.taskDateInput.addEventListener('change', renderMultiDateControls);
+        dom.taskRepeatWeeksSelect.addEventListener('change', renderMultiDateControls);
+        dom.addExtraDateBtn.addEventListener('click', addExtraDateFromInput);
+
+        dom.extraDateInput.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            addExtraDateFromInput();
+          }
+        });
+
+        dom.clearExtraDatesBtn.addEventListener('click', () => {
+          extraDates.clear();
+          dom.taskRepeatWeeksSelect.value = '1';
+          renderMultiDateControls();
+        });
+
+        dom.weekdayPickerRow.addEventListener('click', (event) => {
+          const presetBtn = event.target.closest('[data-select-preset]');
+          if (presetBtn) {
+            const preset = presetBtn.getAttribute('data-select-preset');
+            const primaryIso = getPrimaryFormDateIso();
+            const weekDays = getWeekDays(parseIsoDate(primaryIso) || getSelectedDate());
+            const subset = preset === 'weekdays' ? weekDays.slice(0, 5) : weekDays;
+            subset.forEach((d) => {
+              if (d.iso !== primaryIso) extraDates.add(d.iso);
+            });
+            renderMultiDateControls();
+            return;
+          }
+
+          const dayBtn = event.target.closest('[data-toggle-extra-iso]');
+          if (!dayBtn) return;
+          const iso = dayBtn.getAttribute('data-toggle-extra-iso');
+          if (!iso || iso === getPrimaryFormDateIso()) return;
+          if (extraDates.has(iso)) {
+            extraDates.delete(iso);
+          } else {
+            extraDates.add(iso);
+          }
+          renderMultiDateControls();
+        });
+
+        dom.extraDatesChips.addEventListener('click', (event) => {
+          const removeBtn = event.target.closest('[data-remove-extra-iso]');
+          if (!removeBtn) return;
+          extraDates.delete(removeBtn.getAttribute('data-remove-extra-iso'));
+          renderMultiDateControls();
+        });
+
         dom.taskForm.addEventListener('submit', (event) => {
           event.preventDefault();
           const title = dom.taskTitleInput.value.trim();
@@ -3236,21 +3610,32 @@
             }
             showToast('Compromisso atualizado');
           } else {
-            const newTask = {
-              id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-              day: targetDayKey,
-              dateIso: targetDateIso,
-              time,
-              period,
-              category,
-              title,
-              done: false,
-              isDefault: false
-            };
-            getWeekTasks(targetWeekIso).push(newTask);
+            const datesToSchedule = computeScheduledDatesIso();
+            const baseStamp = Date.now();
+            datesToSchedule.forEach((iso, idx) => {
+              const dt = parseIsoDate(iso);
+              if (!dt) return;
+              const weekIso = getWeekStartIso(dt);
+              const dayKey = getDayKeyFromDate(dt);
+              getWeekTasks(weekIso).push({
+                id: `custom-${baseStamp}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+                day: dayKey,
+                dateIso: iso,
+                time,
+                period,
+                category,
+                title,
+                done: false,
+                isExample: false
+              });
+            });
             state.selectedDateIso = targetDateIso;
             state.selectedDay = targetDayKey;
-            showToast('Agendado com sucesso');
+            showToast(
+              datesToSchedule.length > 1
+                ? `Agendado em ${datesToSchedule.length} datas`
+                : 'Agendado com sucesso'
+            );
           }
 
           closeTaskForm();
