@@ -1388,6 +1388,40 @@
       color: var(--accent-danger);
     }
 
+    .form-dates-preview {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .form-dates-preview[hidden] {
+      display: none;
+    }
+
+    .form-dates-preview-label {
+      font-size: 0.74rem;
+      font-weight: 650;
+      color: var(--text-secondary);
+      margin-right: 2px;
+    }
+
+    .repeat-summary-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 650;
+      color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      border: 1px solid var(--cat-cs50-border);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
     /* Inline Custom Category Creator */
     .label-row {
       display: flex;
@@ -2047,6 +2081,8 @@
           </div>
         </div>
 
+        <div class="form-dates-preview" id="formDatesPreview" aria-live="polite" hidden></div>
+
         <div class="task-form-actions">
           <button type="button" class="icon-btn" id="cancelTaskFormBtn">Cancelar</button>
           <button type="submit" class="primary-btn" id="submitTaskFormBtn">Adicionar à agenda</button>
@@ -2309,6 +2345,7 @@
         addExtraDateBtn: document.getElementById('addExtraDateBtn'),
         taskRepeatWeeksSelect: document.getElementById('taskRepeatWeeksSelect'),
         extraDatesChips: document.getElementById('extraDatesChips'),
+        formDatesPreview: document.getElementById('formDatesPreview'),
         newCategoryNameInput: document.getElementById('newCategoryNameInput'),
         categoryColorSwatches: document.getElementById('categoryColorSwatches'),
         createCategoryBtn: document.getElementById('createCategoryBtn'),
@@ -3278,6 +3315,46 @@
             .join('');
         }
 
+        // Compact summary right below the form fields
+        if (sortedExtras.length === 0 && repeatWeeks === 1) {
+          dom.formDatesPreview.hidden = true;
+          dom.formDatesPreview.innerHTML = '';
+        } else {
+          const maxVisible = 6;
+          const visibleExtras = sortedExtras.slice(0, maxVisible);
+          const hiddenCount = sortedExtras.length - visibleExtras.length;
+          const chipsHtml = visibleExtras
+            .map(
+              (iso) => `
+                <span class="date-chip">
+                  ${escapeHtml(formatShortChipDate(iso))}
+                  <button
+                    type="button"
+                    class="date-chip-remove"
+                    data-remove-extra-iso="${escapeHtml(iso)}"
+                    aria-label="Remover data ${escapeHtml(formatShortChipDate(iso))}"
+                    title="Remover data"
+                  >×</button>
+                </span>
+              `
+            )
+            .join('');
+          const moreChip = hiddenCount > 0
+            ? `<span class="repeat-summary-chip">+${hiddenCount} ${hiddenCount === 1 ? 'data' : 'datas'}</span>`
+            : '';
+          const repeatChip = repeatWeeks > 1
+            ? `<span class="repeat-summary-chip">Repete por ${repeatWeeks} semanas (${totalDates} datas)</span>`
+            : '';
+
+          dom.formDatesPreview.hidden = false;
+          dom.formDatesPreview.innerHTML = `
+            <span class="form-dates-preview-label">${sortedExtras.length > 0 ? 'Outras datas:' : 'Repetição:'}</span>
+            ${chipsHtml}
+            ${moreChip}
+            ${repeatChip}
+          `;
+        }
+
         if (isEditing) {
           dom.submitTaskFormBtn.textContent = extraCount > 0
             ? `Salvar e adicionar em +${extraCount} ${extraCount === 1 ? 'data' : 'datas'}`
@@ -3611,6 +3688,13 @@
         });
 
         dom.extraDatesChips.addEventListener('click', (event) => {
+          const removeBtn = event.target.closest('[data-remove-extra-iso]');
+          if (!removeBtn) return;
+          extraDates.delete(removeBtn.getAttribute('data-remove-extra-iso'));
+          renderMultiDateControls();
+        });
+
+        dom.formDatesPreview.addEventListener('click', (event) => {
           const removeBtn = event.target.closest('[data-remove-extra-iso]');
           if (!removeBtn) return;
           extraDates.delete(removeBtn.getAttribute('data-remove-extra-iso'));
