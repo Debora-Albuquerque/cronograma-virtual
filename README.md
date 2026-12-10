@@ -24,7 +24,7 @@ Aplicação web minimalista de planejamento pessoal inspirada em **widgets do ma
 - **Toggle de Modo Férias:** ative ou desative o **Modo Férias** a qualquer momento direto no cabeçalho ou na barra de calendário, ajustando automaticamente o título e o status do cronograma.
 - **Calendário Anual Real:** navegação por semanas de **Segunda a Domingo** (`‹` / `›`), seletor **Ir para data**, botão **Ir para hoje**, visão **Dia a Dia** e visão **Semana Completa**.
 - **Cabeçalho Inteligente:** saudação dinâmica conforme o horário do dia (*Bom dia*, *Boa tarde*, *Boa noite*), data atual formatada em português, **Barra de Progresso Geral da Semana** e **Barra de Progresso do Dia Atual**.
-- **Agenda por Data, Horário & Múltiplas Datas:** agendamento de tarefas/compromissos para qualquer data do ano com horário opcional, seleção de **múltiplas datas** (dias da semana, atalhos *Seg–Sex*/*Todos*, datas extras específicas e repetição por 2, 4, 8 ou 12 semanas), edição, exclusão e modal de confirmação para **Resetar Semana**.
+- **Agenda por Data, Horário & Múltiplas Datas:** agendamento de tarefas/compromissos para qualquer data do ano com horário opcional, janela flutuante **`+ Mais datas`** (disponível tanto na criação quanto na edição, com dias da semana, atalhos *Seg–Sex*/*Todos*, datas extras específicas, repetição por 2, 4, 8 ou 12 semanas e resumo compacto em chips removíveis abaixo do formulário), edição, exclusão e modal de confirmação para **Resetar Semana**.
 - **Personalize suas categorias:** janela flutuante estilo macOS (acessível em *Nova tarefa → Personalizar*) para criar categorias com paleta de 9 cores e remover qualquer categoria — inclusive as 5 iniciais (`Estudos`, `Trabalho & Projetos`, `Saúde & Treino`, `Pessoal & Compromissos`, `Lazer & Descanso`) — com opção para restaurar o padrão.
 - **Metas Mensais (`Metas de <Mês>`):** checklist macro independente por mês (`YYYY-MM`), com navegação entre meses, barra de progresso própria e persistência preservada ao resetar semanas.
 - **Pronto para começar (limpo + exemplo):** inicia apenas com 1 tarefa e 1 meta de exemplo demonstrando como usar o app, sem dados pessoais pré-carregados.
@@ -60,7 +60,7 @@ O projeto foi construído de forma incremental usando branches dedicadas por fun
 - `feat/agenda-por-data-e-metas-mensais`: agenda persistida por semana/data com horário opcional, categorias personalizadas e metas independentes por mês
 - `feat/rebrand-cronograma-virtual-e-modo-ferias`: nova identidade **Cronograma Virtual** e switch interativo de **Modo Férias**
 - `feat/limpeza-dados-e-docs-cronograma-virtual`: remoção de dados pessoais preexistentes, exemplo único didático de uso e atualização completa da documentação
-- `feat/multiplas-datas-nova-tarefa`: agendamento em múltiplas datas, atalhos de dias da semana e repetição por múltiplas semanas no formulário *Nova tarefa*
+- `feat/multiplas-datas-nova-tarefa`: janela flutuante `+ Mais datas` (criação e edição), atalhos de dias da semana, repetição por múltiplas semanas e resumo compacto de datas no formulário
 
 ---
 
