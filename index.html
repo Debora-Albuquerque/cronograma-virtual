@@ -2016,7 +2016,10 @@
           </div>
 
           <div class="form-field">
-            <label class="form-label" for="taskDateInput">Data</label>
+            <div class="label-row">
+              <label class="form-label" for="taskDateInput">Data</label>
+              <button type="button" class="inline-link-btn" id="openMultiDateModalBtn">+ Mais datas</button>
+            </div>
             <input type="date" id="taskDateInput" class="form-input" required />
           </div>
 
@@ -2041,32 +2044,6 @@
               <button type="button" class="inline-link-btn" id="openCategoriesFromFormBtn">Personalizar</button>
             </div>
             <select id="taskCategorySelect" class="form-select"></select>
-          </div>
-
-          <div class="multi-date-box" id="multiDateBox">
-            <div class="multi-date-header">
-              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <span class="form-label">Repetir / adicionar outras datas (opcional)</span>
-                <span class="multi-date-summary" id="multiDateSummary">1 data</span>
-              </div>
-              <button type="button" class="inline-link-btn" id="clearExtraDatesBtn" hidden>Limpar extras</button>
-            </div>
-
-            <div class="weekday-picker-row" id="weekdayPickerRow" aria-label="Selecionar outros dias da semana"></div>
-
-            <div class="extra-date-controls">
-              <input type="date" id="extraDateInput" class="form-input" aria-label="Escolher outra data para adicionar" />
-              <button type="button" class="icon-btn" id="addExtraDateBtn" style="height: 34px; padding: 0 12px;">+ Adicionar data</button>
-              <select id="taskRepeatWeeksSelect" class="form-select" aria-label="Repetir por semanas">
-                <option value="1">Apenas esta semana (1x)</option>
-                <option value="2">Repetir por 2 semanas</option>
-                <option value="4">Repetir por 4 semanas</option>
-                <option value="8">Repetir por 8 semanas</option>
-                <option value="12">Repetir por 12 semanas</option>
-              </select>
-            </div>
-
-            <div class="extra-date-chips" id="extraDatesChips" hidden></div>
           </div>
         </div>
 
@@ -2107,6 +2084,45 @@
       <span class="footer-pill">Offline-first • Salvo automaticamente no navegador</span>
       <span id="footerClock" aria-live="off"></span>
     </footer>
+  </div>
+
+  <!-- Modal Flutuante: Repetir / Mais datas -->
+  <div class="modal-backdrop" id="multiDateModal" role="dialog" aria-modal="true" aria-labelledby="multiDateModalTitle" hidden>
+    <div class="modal-sheet is-wide">
+      <div class="task-form-header">
+        <div>
+          <h2 class="modal-title" id="multiDateModalTitle">Repetir / adicionar outras datas</h2>
+          <p class="categories-empty-hint" style="margin-top: 3px;">Selecione outros dias da semana, datas específicas ou repita por várias semanas.</p>
+        </div>
+        <button type="button" class="inline-link-btn" id="closeMultiDateModalBtn">Fechar</button>
+      </div>
+
+      <div class="multi-date-header">
+        <span class="form-label">Dias da mesma semana</span>
+        <span class="multi-date-summary" id="multiDateSummary">1 data</span>
+      </div>
+
+      <div class="weekday-picker-row" id="weekdayPickerRow" aria-label="Selecionar outros dias da semana"></div>
+
+      <div class="extra-date-controls">
+        <input type="date" id="extraDateInput" class="form-input" aria-label="Escolher outra data para adicionar" />
+        <button type="button" class="icon-btn" id="addExtraDateBtn" style="height: 34px; padding: 0 12px;">+ Adicionar data</button>
+        <select id="taskRepeatWeeksSelect" class="form-select" aria-label="Repetir por semanas">
+          <option value="1">Apenas esta semana (1x)</option>
+          <option value="2">Repetir por 2 semanas</option>
+          <option value="4">Repetir por 4 semanas</option>
+          <option value="8">Repetir por 8 semanas</option>
+          <option value="12">Repetir por 12 semanas</option>
+        </select>
+      </div>
+
+      <div class="extra-date-chips" id="extraDatesChips" hidden></div>
+
+      <div class="categories-manager-footer">
+        <button type="button" class="inline-link-btn" id="clearExtraDatesBtn" hidden>Limpar datas extras</button>
+        <button type="button" class="primary-btn" id="doneMultiDateModalBtn" style="height: 34px; margin-left: auto;">Concluir</button>
+      </div>
+    </div>
   </div>
 
   <!-- Modal Flutuante: Personalize suas categorias -->
@@ -2282,7 +2298,10 @@
         taskPeriodSelect: document.getElementById('taskPeriodSelect'),
         taskCategorySelect: document.getElementById('taskCategorySelect'),
         openCategoriesFromFormBtn: document.getElementById('openCategoriesFromFormBtn'),
-        multiDateBox: document.getElementById('multiDateBox'),
+        openMultiDateModalBtn: document.getElementById('openMultiDateModalBtn'),
+        multiDateModal: document.getElementById('multiDateModal'),
+        closeMultiDateModalBtn: document.getElementById('closeMultiDateModalBtn'),
+        doneMultiDateModalBtn: document.getElementById('doneMultiDateModalBtn'),
         multiDateSummary: document.getElementById('multiDateSummary'),
         clearExtraDatesBtn: document.getElementById('clearExtraDatesBtn'),
         weekdayPickerRow: document.getElementById('weekdayPickerRow'),
@@ -3181,16 +3200,22 @@
         return `${prefix}${pad2(dt.getDate())}/${pad2(dt.getMonth() + 1)}`;
       }
 
+      function openMultiDateModal() {
+        renderMultiDateControls();
+        dom.multiDateModal.hidden = false;
+        dom.extraDateInput.focus();
+      }
+
+      function closeMultiDateModal() {
+        dom.multiDateModal.hidden = true;
+      }
+
       function renderMultiDateControls() {
         const isEditing = Boolean(editingTaskId);
-        dom.multiDateBox.hidden = isEditing;
-        if (isEditing) return;
-
         const primaryIso = getPrimaryFormDateIso();
         const primaryDate = parseIsoDate(primaryIso) || getSelectedDate();
         const weekDays = getWeekDays(primaryDate);
 
-        // Remove primaryIso from extraDates if user changed main date to match an extra date
         if (extraDates.has(primaryIso)) {
           extraDates.delete(primaryIso);
         }
@@ -3218,10 +3243,15 @@
         const sortedExtras = Array.from(extraDates).sort();
         const repeatWeeks = Math.max(1, Number(dom.taskRepeatWeeksSelect.value) || 1);
         const totalDates = computeScheduledDatesIso().length;
+        const extraCount = Math.max(0, totalDates - 1);
 
         dom.multiDateSummary.textContent = totalDates === 1
           ? '1 data'
           : `${totalDates} datas`;
+
+        dom.openMultiDateModalBtn.textContent = extraCount > 0
+          ? `+ Mais datas (${totalDates})`
+          : '+ Mais datas';
 
         dom.clearExtraDatesBtn.hidden = sortedExtras.length === 0 && repeatWeeks === 1;
 
@@ -3248,9 +3278,15 @@
             .join('');
         }
 
-        dom.submitTaskFormBtn.textContent = totalDates > 1
-          ? `Adicionar em ${totalDates} datas`
-          : 'Adicionar à agenda';
+        if (isEditing) {
+          dom.submitTaskFormBtn.textContent = extraCount > 0
+            ? `Salvar e adicionar em +${extraCount} ${extraCount === 1 ? 'data' : 'datas'}`
+            : 'Salvar alterações';
+        } else {
+          dom.submitTaskFormBtn.textContent = totalDates > 1
+            ? `Adicionar em ${totalDates} datas`
+            : 'Adicionar à agenda';
+        }
       }
 
       function addExtraDateFromInput() {
@@ -3310,6 +3346,7 @@
         editingTaskId = null;
         editingTaskWeekIso = null;
         extraDates.clear();
+        closeMultiDateModal();
         closeCategoriesManager();
         dom.taskForm.hidden = true;
         dom.taskForm.reset();
@@ -3455,6 +3492,7 @@
         document.addEventListener('keydown', (event) => {
           if (event.key === 'Escape') {
             if (!dom.resetModal.hidden) closeResetModal();
+            else if (!dom.multiDateModal.hidden) closeMultiDateModal();
             else if (!dom.categoriesManagerPanel.hidden) closeCategoriesManager();
             else if (!dom.taskForm.hidden) closeTaskForm();
           }
@@ -3521,6 +3559,13 @@
         });
 
         dom.cancelTaskFormBtn.addEventListener('click', closeTaskForm);
+
+        dom.openMultiDateModalBtn.addEventListener('click', openMultiDateModal);
+        dom.closeMultiDateModalBtn.addEventListener('click', closeMultiDateModal);
+        dom.doneMultiDateModalBtn.addEventListener('click', closeMultiDateModal);
+        dom.multiDateModal.addEventListener('click', (event) => {
+          if (event.target === dom.multiDateModal) closeMultiDateModal();
+        });
 
         dom.taskDateInput.addEventListener('change', renderMultiDateControls);
         dom.taskRepeatWeeksSelect.addEventListener('change', renderMultiDateControls);
@@ -3608,7 +3653,32 @@
                 getWeekTasks(targetWeekIso).push(updated);
               }
             }
-            showToast('Compromisso atualizado');
+
+            const extraDatesToAdd = computeScheduledDatesIso().filter((iso) => iso !== targetDateIso);
+            const baseStamp = Date.now();
+            extraDatesToAdd.forEach((iso, idx) => {
+              const dt = parseIsoDate(iso);
+              if (!dt) return;
+              const weekIso = getWeekStartIso(dt);
+              const dayKey = getDayKeyFromDate(dt);
+              getWeekTasks(weekIso).push({
+                id: `custom-${baseStamp}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+                day: dayKey,
+                dateIso: iso,
+                time,
+                period,
+                category,
+                title,
+                done: false,
+                isExample: false
+              });
+            });
+
+            showToast(
+              extraDatesToAdd.length > 0
+                ? `Compromisso atualizado e replicado em +${extraDatesToAdd.length} ${extraDatesToAdd.length === 1 ? 'data' : 'datas'}`
+                : 'Compromisso atualizado'
+            );
           } else {
             const datesToSchedule = computeScheduledDatesIso();
             const baseStamp = Date.now();
